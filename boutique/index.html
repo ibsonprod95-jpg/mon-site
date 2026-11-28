@@ -96,14 +96,14 @@ section{padding:64px 0}
 .nb-resultats{color:var(--gris);font-size:.92rem;font-weight:600;margin-bottom:16px;min-height:1.6em}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .produit{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
-.produit:hover{border-color:var(--vert)}
+@media (hover:hover){.produit:hover{border-color:var(--vert)}}
 .visuel{background:#EEF1EF;display:grid;place-items:center;aspect-ratio:1/1;position:relative;overflow:hidden}
-.visuel img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .visuel svg{width:50%}
 .photo-note{position:absolute;bottom:10px;background:rgba(255,255,255,.92);color:var(--gris);font-size:.78rem;padding:3px 10px;border-radius:999px}
 .badge{position:absolute;top:12px;left:12px;background:var(--rouge);color:#fff;font-size:.8rem;font-weight:800;padding:4px 11px;border-radius:999px;z-index:1}
 .infos{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.infos h3{font-size:1.08rem}
+.infos h3{font-size:1.08rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{color:var(--gris);font-size:.9rem}
 .prix{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.45rem;color:var(--encre);margin-top:auto;padding-top:10px}
 .stock-info{font-size:.88rem;font-weight:700;color:var(--vert-fonce)}
@@ -221,6 +221,8 @@ aside.ouvert{transform:none}
   .direct{font-size:.82rem}
   aside{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   .etapes ol{grid-template-columns:1fr}
+  .wa-flottant{width:48px;height:48px;right:12px;bottom:12px}
+  .wa-flottant svg{width:26px;height:26px}
 }
 @media (max-width:380px){
   .marque{font-size:.9rem}
@@ -509,6 +511,8 @@ function afficherFiltres(){
   $("filtres").querySelectorAll("button").forEach(b => b.onclick = () => { filtre = b.dataset.t; afficherFiltres(); afficherProduits(); });
 }
 
+const descPropre = d => (d && !/à confirmer/i.test(d)) ? d : "";
+
 function afficherProduits(){
   const terme = recherche.trim().toLocaleLowerCase("fr");
   const l = PRODUITS.filter(p =>
@@ -520,7 +524,7 @@ function afficherProduits(){
   <article class="produit">
     <div class="visuel">${p.badge ? `<span class="badge">${echapperHTML(p.badge)}</span>` : ""}${urlImageSure(p.image) || imageLocaleProduit(p) ? `<img src="${echapperHTML(urlImageSure(p.image) || imageLocaleProduit(p))}" data-fallback="${echapperHTML(urlImageSure(p.image) ? imageLocaleProduit(p) : "")}" data-color="${echapperHTML(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}" alt="${echapperHTML(p.nom)}" loading="lazy">` : `${dessin(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}<span class="photo-note">Photo bientôt disponible</span>`}</div>
     <div class="infos">
-      <h3>${echapperHTML(p.nom)}</h3><p class="meta">${echapperHTML(p.taille)}${p.desc ? ", " + echapperHTML(p.desc) : ""}</p><p class="prix">${p.prix == null ? "Prix à confirmer" : fcfa(p.prix)}</p>
+      <h3 title="${echapperHTML(p.nom)}">${echapperHTML(p.nom)}</h3><p class="meta">${echapperHTML(p.taille)}${descPropre(p.desc) ? ", " + echapperHTML(descPropre(p.desc)) : ""}</p><p class="prix">${p.prix == null ? "Prix à confirmer" : fcfa(p.prix)}</p>
       ${catalogueConnecte ? `<p class="stock-info${p.stock < 1 ? " epuise" : p.stock <= 3 ? " peu" : ""}">${p.stock < 1 ? "Épuisé" : p.stock <= 3 ? `Plus que ${p.stock} en stock` : "En stock"}</p>` : ""}
       <div class="actions">
         <button class="ajouter" data-id="${echapperHTML(p.id)}" ${catalogueConnecte && p.stock < 1 ? "disabled" : ""}>${catalogueConnecte && p.stock < 1 ? "Indisponible" : "Ajouter au panier"}</button>
