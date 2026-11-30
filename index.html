@@ -676,6 +676,38 @@ main.wrap{padding-block:clamp(40px,4vw,64px) 0}
  .assistant-panel .assistant-privacy{max-height:3em;overflow:auto}
 }
 </style>
+<style id="production-spacing-overflow-fix">
+/* Resserre la page et garde chaque grille dans la largeur de l’écran. */
+:root{--section:clamp(28px,3vw,48px);--gutter:clamp(16px,3vw,36px)}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.wrap,.section,.actions-band,.actions,.how-list,.navette-details{min-width:0}
+.hero{width:100%;max-width:100%;padding-inline:var(--gutter)}
+.hero-media{width:min(100%,1560px)}
+.hero-info{padding-block:clamp(24px,3vw,40px) clamp(28px,3vw,44px)}
+.hero-info>.wrap{width:min(1120px,calc(100% - (var(--gutter)*2)))}
+.actions-band.wrap{width:min(1480px,calc(100% - (var(--gutter)*2)));margin-inline:auto;padding-top:0}
+.actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.action{min-width:0}
+.action>span,.action strong,.action small{min-width:0;overflow-wrap:anywhere}
+.section{padding-block:clamp(28px,3vw,48px)}
+.how-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.how-list li{min-width:0;padding:22px}
+main.wrap{padding-block:clamp(32px,3vw,48px) 0}
+.site-footer{margin-top:clamp(28px,3vw,48px)}
+.assistant-panel{grid-template-rows:auto minmax(0,1fr) auto auto;min-width:0;max-height:calc(100dvh - 2rem);overflow-y:auto}
+.assistant-messages{min-height:0}
+@media(max-width:900px){
+ .actions-band.wrap{width:min(720px,calc(100% - 32px))}
+ .actions,.how-list,.navette-details{grid-template-columns:1fr}
+ .section{padding-block:28px}
+ main.wrap{padding-top:28px}
+ .site-footer{margin-top:28px}
+}
+@media(max-height:560px){
+ .assistant-panel{position:fixed;right:16px;bottom:76px;width:min(23rem,calc(100vw - 32px));height:calc(100dvh - 92px);max-height:calc(100dvh - 92px);padding:12px;gap:8px}
+ .assistant-panel .assistant-privacy{max-height:3em;overflow:auto}
+}
+</style>
 </head>
 <body>
 
