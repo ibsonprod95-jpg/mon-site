@@ -647,6 +647,35 @@ dd{font-weight:600;overflow-wrap:anywhere}
  #accueil .hero-cta .btn{flex:1 1 100%}
 }
 </style>
+<style id="full-layout-repair">
+/* Espacement plus régulier, sans débordement horizontal. */
+:root{--section:clamp(40px,4vw,64px);--gutter:clamp(16px,3vw,36px)}
+html,body{max-width:100%;overflow-x:clip}
+.wrap{width:min(1120px,calc(100% - (var(--gutter)*2)))}
+.hero-media{width:min(100%,1560px)}
+.actions-band.wrap{width:min(1560px,calc(100% - (var(--gutter)*2)));margin-inline:auto}
+.actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.action{min-width:0}
+.action>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.section{padding-block:clamp(40px,4vw,64px)}
+.how-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
+.how-list li{gap:12px;padding:24px 22px}
+main.wrap{padding-block:clamp(40px,4vw,64px) 0}
+.site-footer{margin-top:clamp(40px,4vw,64px)}
+.assistant-panel{height:min(34rem,calc(100dvh - 2rem));max-height:calc(100dvh - 2rem);grid-template-rows:auto minmax(0,1fr) auto auto;overflow-y:auto;overscroll-behavior:contain}
+.assistant-messages{min-height:0;overscroll-behavior:contain}
+@media(max-width:900px){
+ .actions-band.wrap{width:min(720px,calc(100% - 32px))}
+ .actions,.how-list,.navette-details{grid-template-columns:1fr}
+ .section{padding-block:36px}
+ main.wrap{padding-top:36px}
+ .site-footer{margin-top:36px}
+}
+@media(max-height:560px){
+ .assistant-panel{bottom:calc(100% + 8px);height:calc(100dvh - 1rem);max-height:calc(100dvh - 1rem);padding:12px;gap:8px}
+ .assistant-panel .assistant-privacy{max-height:3em;overflow:auto}
+}
+</style>
 </head>
 <body>
 
