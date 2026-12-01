@@ -542,6 +542,20 @@ dd{font-weight:600;overflow-wrap:anywhere}
     max-height:none;
   }
 }
+/* Assistant sur ordinateur : le panneau reste visible, sous la barre du haut */
+.assistant-widget{z-index:2147483000!important}
+@media (min-width:821px){
+  .assistant-panel{
+    position:fixed;
+    top:auto;
+    left:auto;
+    right:24px;
+    bottom:92px;
+    width:min(23rem,calc(100vw - 2rem));
+    height:min(34rem,calc(100vh - 270px));
+    max-height:none;
+  }
+}
 
 /* ---------- Champ lieu ---------- */
 .combo{position:relative}
