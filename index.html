@@ -2272,27 +2272,6 @@ var mainLanguageSelect=document.getElementById("language-select");if(mainLanguag
   new MutationObserver(function(){if(!created.hidden)created.scrollIntoView({block:"center"})}).observe(created,{attributes:true,attributeFilter:["hidden"]});
 })();
 </script>
-<script type="module">
-  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
-
-  createChat({
-    webhookUrl: 'https://ibsonprod95.app.n8n.cloud/webhook/9a4121de-27b6-431d-8ec8-263888a45c9b/chat',
-    mode: 'window',
-    showWelcomeScreen: false,
-    initialMessages: [
-      'Bonjour ! Je suis l\'assistant Dem Dikk. Comment puis-je vous aider ?'
-    ],
-    i18n: {
-      en: {
-        title: 'Assistant Dem Dikk',
-        subtitle: '',
-        footer: '',
-        getStarted: 'Nouvelle conversation',
-        inputPlaceholder: 'Écrivez votre message...',
-      },
-    },
-  });
-</script>
 </body>
 </html>
 
