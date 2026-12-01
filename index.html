@@ -528,6 +528,20 @@ dd{font-weight:600;overflow-wrap:anywhere}
 .assistant-actions button#assistant-send:hover{background:var(--accent-dark)}
 .assistant-privacy{color:var(--muted);font-size:.72rem;line-height:1.45}
 .assistant-realtime-audio{display:none}
+/* Assistant : sur téléphone, le panneau reste dans l'écran, au-dessus de la barre */
+@media (max-width:820px){
+  .assistant-widget{z-index:2000}
+  .assistant-panel{
+    position:fixed;
+    top:max(12px,env(safe-area-inset-top));
+    left:12px;
+    right:12px;
+    bottom:84px;
+    width:auto;
+    height:auto;
+    max-height:none;
+  }
+}
 
 /* ---------- Champ lieu ---------- */
 .combo{position:relative}
