@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TD-SHOP | Valises de qualité à Dakar</title>
-<meta name="description" content="TD-SHOP : valises cabine, moyennes, grandes et sets. Livraison à Dakar, commande simple sur WhatsApp, paiement par Wave ou Orange Money.">
+<meta name="description" content="Trouvez votre valise cabine, moyenne, grande ou un ensemble chez TD-SHOP à Dakar. Découvrez les modèles et commandez avec notre équipe sur WhatsApp.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="logo-maguette-td-shop.png">
 <meta property="og:type" content="website">
@@ -62,8 +62,11 @@ header.nav{background:#fff;color:var(--encre);position:sticky;top:0;z-index:5;bo
 /* Accueil */
 .hero{background:var(--carte);border-bottom:1px solid var(--ligne);padding:64px 0}
 .hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--vert-fonce);font-size:.86rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.hero-kicker::before{content:"";width:22px;height:3px;border-radius:99px;background:var(--or)}
 .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.01em;max-width:16ch}
 .hero p{margin:18px 0 28px;color:var(--gris);font-size:1.1rem;max-width:48ch}
+.hero .hero-note{margin:16px 0 0;font-size:.88rem;max-width:none}
 .boutons{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:14px 26px;font-weight:800;text-decoration:none;border:2px solid transparent;min-height:48px}
 .btn-vert{background:var(--vert);color:#fff}
@@ -72,7 +75,12 @@ header.nav{background:#fff;color:var(--encre);position:sticky;top:0;z-index:5;bo
 .btn-or:hover{background:#f3c24f}
 .btn-contour{border-color:var(--encre);color:var(--encre)}
 .btn-contour:hover{background:var(--encre);color:#fff}
-.logo-hero{width:100%;height:auto;max-width:260px;justify-self:center;object-fit:cover;aspect-ratio:1/1;border-radius:50%;background:#F1F2EE;box-shadow:0 12px 36px rgba(11,61,26,.16)}
+.logo-hero{width:100%;height:auto;max-width:360px;justify-self:center;object-fit:cover;aspect-ratio:1/1;border-radius:24px;background:#F1F2EE;box-shadow:0 18px 42px rgba(11,61,26,.16)}
+.categories{padding:34px 0 10px}
+.categories .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--ligne);border-radius:12px;text-decoration:none;font-weight:800;transition:border-color .2s,transform .2s}
+.category-link:hover{border-color:var(--vert);transform:translateY(-2px)}
+.category-link span:last-child{color:var(--vert-fonce);font-size:1.2rem}
 
 .garanties{border-bottom:1px solid var(--ligne)}
 .garanties .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:22px;padding-bottom:22px}
@@ -206,6 +214,9 @@ aside.ouvert{transform:none}
   .hero{padding:40px 0 44px}
   .hero h1{font-size:clamp(2rem,9vw,2.8rem)}
   .logo-hero{display:none}
+  .categories{padding:24px 0 0}
+  .categories .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .category-link{padding:13px 14px;font-size:.92rem}
   .garanties .wrap{grid-template-columns:1fr 1fr;gap:16px}
   section{padding:44px 0}
   .outils{align-items:stretch}
@@ -260,14 +271,16 @@ aside.ouvert{transform:none}
 <div class="hero" id="haut">
   <div class="wrap">
     <div>
-      <h1>Des valises solides, livrées à Dakar.</h1>
-      <p>Choisissez votre valise, ajoutez-la au panier et confirmez votre commande sur WhatsApp. Vous payez par Wave ou Orange Money après confirmation du prix.</p>
+      <span class="hero-kicker">TD-SHOP · Dakar</span>
+      <h1>La bonne valise pour chacun de vos voyages.</h1>
+      <p>Valises cabine, formats moyens et grands, et ensembles assortis. Choisissez votre modèle puis échangez avec notre équipe avant de confirmer votre commande.</p>
       <div class="boutons">
-        <a class="btn btn-vert" href="#produits">Voir les valises</a>
-        <a class="btn btn-contour" id="hero-wa" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+        <a class="btn btn-vert" href="#produits">Découvrir les valises</a>
+        <a class="btn btn-contour" id="hero-wa" href="#" target="_blank" rel="noopener">Conseil sur WhatsApp</a>
       </div>
+      <p class="hero-note">Prix en FCFA · Wave ou Orange Money après confirmation de la commande</p>
     </div>
-    <img class="logo-hero" src="logo-maguette-td-shop.png" alt="Logo officiel TD-SHOP : toujours à votre disposition" width="500" height="500" fetchpriority="high">
+    <img class="logo-hero" src="./ensemble-fuchsia.jpg" alt="Ensemble fuchsia de trois valises avec vanity case" width="700" height="700" fetchpriority="high">
   </div>
 </div>
 
@@ -280,9 +293,18 @@ aside.ouvert{transform:none}
   </div>
 </div>
 
+<section class="categories" aria-label="Parcourir les catégories">
+  <div class="wrap">
+    <a class="category-link" href="#produits"><span>Valises cabine</span><span aria-hidden="true">↗</span></a>
+    <a class="category-link" href="#produits"><span>Formats moyens</span><span aria-hidden="true">↗</span></a>
+    <a class="category-link" href="#produits"><span>Grands formats</span><span aria-hidden="true">↗</span></a>
+    <a class="category-link" href="#produits"><span>Ensembles</span><span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
 <section id="produits">
   <div class="wrap">
-    <div class="titre"><h2>Nos valises</h2><p>Choisissez votre taille et votre coloris. Le prix exact est confirmé avant tout paiement.</p></div>
+    <div class="titre"><h2>Choisissez votre compagnon de voyage</h2><p>Parcourez nos valises et ensembles disponibles. Chaque modèle affiche son format et son prix en FCFA.</p></div>
     <div class="outils">
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer par taille"></div>
       <label><span class="sr-only">Rechercher un modèle</span><input class="recherche" id="recherche" type="search" placeholder="Rechercher un coloris…" autocomplete="off"></label>
@@ -296,7 +318,7 @@ aside.ouvert{transform:none}
 
 <section class="etapes" id="commande">
   <div class="wrap">
-    <div class="titre"><h2>Comment commander</h2><p>Pas de compte à créer. Trois étapes suffisent.</p></div>
+    <div class="titre"><h2>Commander en toute simplicité</h2><p>Notre équipe vous accompagne avant la confirmation de votre commande.</p></div>
     <ol>
       <li><h3>Choisissez</h3><p>Ajoutez au panier les valises qui vous plaisent, dans la taille et le coloris de votre choix.</p></li>
       <li><h3>Remplissez vos informations</h3><p>Indiquez votre nom, votre téléphone et votre adresse de livraison, puis choisissez Wave ou Orange Money.</p></li>
