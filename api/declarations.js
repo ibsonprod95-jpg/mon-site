@@ -11,8 +11,7 @@ const BUCKET = 'declaration-photos';
 const MAX_IMAGE_BYTES = 1024 * 1024;
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
 const STATUSES = new Set(['received', 'searching', 'found', 'closed']);
-const LOCATIONS = new Set(['AIBD', 'HLM GRAND YOFF', 'TERMINUS GUEDIAWAYE']);
-const LOST_TIME_SLOTS = new Set(['07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00']);
+const LOST_TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 function respond(res, status, body) {
   return res.status(status).json(body);
@@ -187,9 +186,12 @@ async function submit(config, body) {
   if (color !== 'Non précisée' && !/^#[0-9a-f]{6}$/i.test(color)) {
     throw new HttpError(400, 'Couleur invalide.');
   }
-  if (!LOCATIONS.has(body.location)) throw new HttpError(400, 'Lieu de perte invalide.');
+  const lostLocation = requiredText(body.location, 'Le lieu de perte', 120);
   const lostTimeSlot = requiredText(body.lostTimeSlot, 'Le créneau horaire', 32);
-  if (!LOST_TIME_SLOTS.has(lostTimeSlot)) throw new HttpError(400, 'Créneau horaire invalide.');
+  if (!LOST_TIME_PATTERN.test(lostTimeSlot) &&
+      !['07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00'].includes(lostTimeSlot)) {
+    throw new HttpError(400, 'Heure de perte invalide.');
+  }
   const parsedDate = typeof body.lostDate === 'string'
     ? new Date(`${body.lostDate}T00:00:00Z`)
     : null;
@@ -198,6 +200,11 @@ async function submit(config, body) {
       !parsedDate || Number.isNaN(parsedDate.getTime()) ||
       parsedDate.toISOString().slice(0, 10) !== body.lostDate) {
     throw new HttpError(400, 'Date de perte invalide.');
+  }
+  const today = new Date();
+  const todayIso = `${today.getUTCFullYear()}-${String(today.getUTCMonth() + 1).padStart(2, '0')}-${String(today.getUTCDate()).padStart(2, '0')}`;
+  if (body.lostDate > todayIso) {
+    throw new HttpError(400, 'La date de perte ne peut pas être dans le futur.');
   }
   const busNumber = typeof body.busNumber === 'string' ? body.busNumber.trim() : '';
   if (busNumber.length > 80) throw new HttpError(400, 'Le numéro du bus est trop long.');
@@ -225,7 +232,7 @@ async function submit(config, body) {
         p_phone: phone,
         p_description: description,
         p_color: color,
-        p_lost_location: body.location,
+        p_lost_location: lostLocation,
         p_lost_date: body.lostDate,
         p_lost_time_slot: lostTimeSlot,
         p_bus_number: busNumber || null,

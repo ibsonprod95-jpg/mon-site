@@ -497,11 +497,13 @@ dd{font-weight:600;overflow-wrap:anywhere}
 /* ---------- Assistant ---------- */
 .assistant-widget{position:fixed;right:24px;bottom:24px;z-index:30;font-family:var(--font-body)}
 .assistant-toggle{
-  min-height:52px;padding:0 24px;border:0;border-radius:var(--r-pill);
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:0 22px;border:0;border-radius:var(--r-pill);
   background:var(--accent);color:#fff;font-weight:700;
   box-shadow:0 10px 30px rgba(10,84,80,.32);
   transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
 }
+.assistant-toggle svg{width:20px;height:20px;flex:none}
 .assistant-toggle:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 14px 36px rgba(10,84,80,.38)}
 .assistant-panel{
   position:absolute;right:0;bottom:calc(100% + 14px);
@@ -625,7 +627,9 @@ dd{font-weight:600;overflow-wrap:anywhere}
   dt{margin-top:10px}
   .step-actions .btn{flex:1}
   .assistant-widget{right:16px;bottom:16px}
-  .assistant-toggle{min-height:48px;padding:0 20px;font-size:.92rem}
+  .assistant-toggle{width:56px;height:56px;min-height:56px;padding:0;border-radius:50%}
+  .assistant-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .assistant-toggle svg{width:23px;height:23px}
   .foot-grid{grid-template-columns:1fr;gap:32px}
   .foot-bottom{flex-direction:column;align-items:flex-start}
 }
@@ -1153,7 +1157,10 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     <audio class="assistant-realtime-audio" id="assistant-realtime-audio"></audio>
     <p class="assistant-privacy" data-i18n="assistantPrivacy">Vos messages sont envoyés au service d’IA du site. Si vous démarrez une conversation vocale, votre audio est transmis à OpenAI. Ne partagez aucune donnée personnelle.</p>
   </div>
-  <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel" data-i18n="needHelp">Besoin d’aide ?</button>
+  <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel" data-i18n-aria="needHelp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+    <span data-i18n="needHelp">Besoin d’aide ?</span>
+  </button>
 </section>
 
 
