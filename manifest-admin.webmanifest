@@ -1,0 +1,22 @@
+{
+  "name": "Admin – Dem Dikk Bagages",
+  "short_name": "Admin Bagages",
+  "description": "Espace administrateur Dem Dikk : gestion des déclarations d'objets et de bagages perdus.",
+  "lang": "fr",
+  "id": "/admin.html",
+  "start_url": "/admin.html?source=pwa",
+  "scope": "/admin.html",
+  "display": "standalone",
+  "background_color": "#fedc00",
+  "theme_color": "#0a6a66",
+  "categories": [
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
