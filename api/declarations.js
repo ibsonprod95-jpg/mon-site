@@ -176,6 +176,10 @@ async function submit(config, body) {
   if (!['lost', 'confused'].includes(declarationType)) throw new HttpError(400, 'Type de déclaration invalide.');
   const ownerName = requiredText(body.ownerName, 'Le nom', 120);
   const phone = requiredText(body.phone, 'Le téléphone', 40);
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    throw new HttpError(400, 'Le téléphone doit contenir entre 7 et 15 chiffres.');
+  }
   const description = requiredText(body.description, 'La description', 1200);
   const takenDescription = declarationType === 'confused'
     ? requiredText(body.takenDescription, 'La description du bagage pris par erreur', 1200)
@@ -209,9 +213,8 @@ async function submit(config, body) {
   const busNumber = typeof body.busNumber === 'string' ? body.busNumber.trim() : '';
   if (busNumber.length > 80) throw new HttpError(400, 'Le numéro du bus est trop long.');
   const id = crypto.randomUUID();
-  const trackingCode = `BG-${crypto.randomInt(1000, 10000)}`;
-  const accessSecret = String(crypto.randomInt(100000, 1000000));
-  const accessSecretHash = crypto.createHash('sha256').update(accessSecret).digest('hex');
+  const ownerWords = ownerName.trim().split(/\s+/);
+  const ownerInitial = Array.from(ownerWords[ownerWords.length - 1])[0].toLocaleUpperCase();
   const photos = [
     parseImage(body.photo, 'baggage'),
     parseImage(body.ticketPhoto, 'ticket')
@@ -222,30 +225,41 @@ async function submit(config, body) {
     if (photoPath) uploaded.push(photoPath);
     const ticketPath = await uploadImage(config, id, photos[1]);
     if (ticketPath) uploaded.push(ticketPath);
-    const rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration`, {
-      method: 'POST',
-      body: JSON.stringify({
-        p_id: id,
-        p_tracking_code: trackingCode,
-        p_access_secret_hash: accessSecretHash,
-        p_owner_name: ownerName,
-        p_phone: phone,
-        p_description: description,
-        p_color: color,
-        p_lost_location: lostLocation,
-        p_lost_date: body.lostDate,
-        p_lost_time_slot: lostTimeSlot,
-        p_bus_number: busNumber || null,
-        p_photo_path: photoPath,
-        p_ticket_path: ticketPath,
-        p_declaration_type: declarationType,
-        p_taken_description: takenDescription || null
-      })
-    });
+    let rows;
+    let trackingCode;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      trackingCode = `BG-${phoneDigits}${ownerInitial}-${crypto.randomBytes(9).toString('hex').toUpperCase()}`;
+      const accessSecretHash = crypto.createHash('sha256').update(trackingCode).digest('hex');
+      try {
+        rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration`, {
+          method: 'POST',
+          body: JSON.stringify({
+            p_id: id,
+            p_tracking_code: trackingCode,
+            p_access_secret_hash: accessSecretHash,
+            p_owner_name: ownerName,
+            p_phone: phone,
+            p_description: description,
+            p_color: color,
+            p_lost_location: lostLocation,
+            p_lost_date: body.lostDate,
+            p_lost_time_slot: body.lostTimeSlot,
+            p_bus_number: busNumber || null,
+            p_photo_path: photoPath,
+            p_ticket_path: ticketPath,
+            p_declaration_type: declarationType,
+            p_taken_description: takenDescription || null
+          })
+        });
+        break;
+      } catch (error) {
+        if (error.status !== 409 || attempt === 3) throw error;
+      }
+    }
     const declaration = Array.isArray(rows) ? rows[0] : rows;
     return {
       trackingCode,
-      accessSecret,
+      accessSecret: trackingCode,
       status: declaration.status,
       createdAt: declaration.created_at
     };

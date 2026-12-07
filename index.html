@@ -1060,8 +1060,6 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     <form id="track-form">
       <div class="field"><label for="tracking-code" data-track-key="trackingCodeLabel">Code de suivi</label>
         <input id="tracking-code" name="trackingCode" autocomplete="off" required maxlength="40"></div>
-      <div class="field"><label for="tracking-secret" data-track-key="trackingSecretLabel">Code privé</label>
-        <input id="tracking-secret" name="accessSecret" type="password" autocomplete="off" required maxlength="100"></div>
       <div class="step-actions"><button id="track-button" class="btn primary" type="submit" disabled data-track-key="trackButton">Consulter le dossier</button></div>
     </form>
     <p id="track-status" class="tracking-status" role="status" aria-live="polite"></p>
@@ -1228,6 +1226,15 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.fr.privacyHeading="Informations sur le traitement des données";
   copy.en.privacyHeading="Information about personal data";
   copy.wo.privacyHeading="Xibaar ci denc xibaar yi";
+  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Ma référence contient mon numéro de téléphone, l’initiale de mon nom et une partie aléatoire. Je la garderai confidentielle.";
+  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. My reference contains my phone number, surname initial and a random part. I will keep it confidential.";
+  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Sama kodu toppandoo am na nimero telefon, njëkkitu turu njaboot ak benn xaaj bu random. Dencal ko ci sir.";
+  copy.fr.trackIntro="Saisissez l’unique référence reçue lors de l’enregistrement. Elle contient votre numéro de téléphone, l’initiale de votre nom et une partie aléatoire.";
+  copy.en.trackIntro="Enter the single reference received when submitting the report. It contains your phone number, surname initial and a random part.";
+  copy.wo.trackIntro="Dugalal benn kodu toppandoo bi nga jot bi nga yónnee kayit bi. Am na nimero telefon, njëkkitu turu njaboot ak benn xaaj bu random.";
+  copy.fr.created="Déclaration enregistrée. Conservez cette référence confidentielle : elle ne sera affichée qu’une seule fois.";
+  copy.en.created="Report saved. Keep this reference private: it will only be shown once.";
+  copy.wo.created="Kayit bi denc nañu ko. Dencal kodu toppandoo bi ci sir: kenn du la ko wone beneen yoon.";
   copy.fr.navReport="Signaler un bagage";
   copy.en.navReport="Report baggage";
   copy.wo.navReport="Yónnee xibaar ci yëkkatu";
@@ -1261,7 +1268,6 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
       element.textContent=text(element.getAttribute("data-track-key"));
     });
     document.getElementById("tracking-code").setAttribute("aria-label",text("trackingCodeLabel"));
-    document.getElementById("tracking-secret").setAttribute("aria-label",text("trackingSecretLabel"));
     document.querySelectorAll("[data-track-placeholder]").forEach(function(element){element.placeholder=text(element.getAttribute("data-track-placeholder"))});
   }
   window.addEventListener("aibd-language-changed",applyLanguage);
@@ -1532,12 +1538,6 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
       code.textContent=result.trackingCode;
       code.setAttribute("aria-label",text("trackingCodeLabel"));
       createdResult.appendChild(code);
-      var label=document.createElement("p");
-      label.textContent=text("secretLabel");
-      createdResult.appendChild(label);
-      var secret=document.createElement("code");
-      secret.textContent=result.accessSecret;
-      createdResult.appendChild(secret);
       createdResult.hidden=false;
       submitStatus.textContent="";
       document.getElementById("declaration-consent").checked=false;
@@ -1555,10 +1555,11 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     trackStatus.textContent=text("loading");
     trackResult.replaceChildren();
     try{
+      var trackingCode=document.getElementById("tracking-code").value.trim();
       var result=await api({
         action:"track",
-        trackingCode:document.getElementById("tracking-code").value.trim(),
-        accessSecret:document.getElementById("tracking-secret").value
+        trackingCode:trackingCode,
+        accessSecret:trackingCode
       });
       renderTracking(result);
       trackStatus.textContent="";

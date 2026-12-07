@@ -102,9 +102,9 @@ async function signedPhoto(path: string | null) {
   return error ? null : data.signedUrl;
 }
 function privacyNotice(language: unknown) {
-  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. Optional image files are stored privately. Keep your tracking code and private code safe; anyone with both can view the report.";
-  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Foto yi ñu yokk dañu leen di denc ci anam bu wóor. Dencal kodu toppandoo ak kodu sir: ku am ñaar ñépp mën na gis kayit bi.";
-  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Les images facultatives sont stockées dans un espace privé. Gardez vos codes de suivi et privé : ils permettent ensemble de consulter le dossier.";
+  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The tracking code contains your phone number, surname initial and a random suffix. Keep it private: anyone with it can view the report. Optional image files are stored privately.";
+  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bi am na nimero telefon, njëkkitu turu njaboot ak benn suffix bu random. Dencal ko ci sir: ku ko am mën na gis kayit bi. Foto yi dañu leen di denc ci anam bu wóor.";
+  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. La référence contient votre numéro de téléphone, l’initiale de votre nom et une partie aléatoire. Gardez-la confidentielle : toute personne qui la détient peut consulter le dossier. Les images facultatives sont stockées dans un espace privé.";
 }
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Une erreur est survenue.";
@@ -182,6 +182,7 @@ Deno.serve(async (request: Request) => {
       if (body.consent !== true) return json(400, { error: "Le consentement est requis." }, origin);
       const ownerName = typeof body.ownerName === "string" ? body.ownerName.trim() : "";
       const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+      const phoneDigits = phone.replace(/\D/g, "");
       const description = typeof body.description === "string" ? body.description.trim() : "";
       const declarationType = typeof body.declarationType === "string" ? body.declarationType : "lost";
       const takenDescription = typeof body.takenDescription === "string" ? body.takenDescription.trim() : "";
@@ -191,6 +192,7 @@ Deno.serve(async (request: Request) => {
       const lostTimeSlot = typeof body.lostTimeSlot === "string" ? body.lostTimeSlot : "";
       const busNumber = typeof body.busNumber === "string" ? body.busNumber.trim() : "";
       if (!ownerName || ownerName.length > 120 || !phone || phone.length > 40 ||
+          phoneDigits.length < 7 || phoneDigits.length > 15 ||
           !description || description.length > 1200 || !["lost", "confused"].includes(declarationType) ||
           (declarationType === "confused" && (!takenDescription || takenDescription.length > 1200)) ||
           (color !== "Non précisée" && !/^#[0-9a-f]{6}$/i.test(color)) ||
@@ -213,13 +215,14 @@ Deno.serve(async (request: Request) => {
         if (uploaded.length) await supabase.storage.from(bucket).remove(uploaded);
         throw error;
       }
-const accessSecret = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
-      const accessSecretHash = await hashSecret(accessSecret);
       let created: Record<string, unknown> | null = null;
       let finalCode = "";
       let dbError: unknown = null;
+      const ownerWords = ownerName.trim().split(/\s+/);
+      const ownerInitial = Array.from(ownerWords[ownerWords.length - 1])[0].toLocaleUpperCase();
       for (let attempt = 0; attempt < 4; attempt++) {
-        finalCode = "BG-" + String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9000));
+        finalCode = `BG-${phoneDigits}${ownerInitial}-${randomHex(9).toUpperCase()}`;
+        const accessSecretHash = await hashSecret(finalCode);
         const { data, error } = await supabase.rpc("create_lost_declaration", {
           p_id: crypto.randomUUID(),
           p_tracking_code: finalCode,
@@ -248,7 +251,7 @@ const accessSecret = String(100000 + (crypto.getRandomValues(new Uint32Array(1))
         console.error("create_lost_declaration failed", dbError);
         return json(500, { error: "Impossible d’enregistrer la déclaration pour le moment." }, origin);
       }
-      return json(200, { trackingCode: finalCode, accessSecret }, origin);
+      return json(200, { trackingCode: finalCode, accessSecret: finalCode }, origin);
     }
 
     if (action === "track") {
