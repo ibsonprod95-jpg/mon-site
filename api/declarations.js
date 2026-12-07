@@ -12,6 +12,17 @@ const MAX_IMAGE_BYTES = 1024 * 1024;
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
 const STATUSES = new Set(['received', 'searching', 'found', 'closed']);
 const LOST_TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+const TRACKING_CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+function randomTrackingCode() {
+  let suffix = '';
+  while (suffix.length < 8) {
+    for (const byte of crypto.randomBytes(8 - suffix.length)) {
+      if (byte < 224) suffix += TRACKING_CODE_ALPHABET[byte % TRACKING_CODE_ALPHABET.length];
+    }
+  }
+  return `BG-${suffix}`;
+}
 
 function respond(res, status, body) {
   return res.status(status).json(body);
@@ -218,11 +229,6 @@ async function submit(config, body) {
   const busNumber = typeof body.busNumber === 'string' ? body.busNumber.trim() : '';
   if (busNumber.length > 80) throw new HttpError(400, 'Le numéro du bus est trop long.');
   const id = crypto.randomUUID();
-  const ownerWords = ownerName.trim().split(/\s+/);
-  const ownerFamilyName = Array.from(
-    ownerWords[ownerWords.length - 1].normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '').toUpperCase()
-  ).slice(0, 28).join('');
-  if (!ownerFamilyName) throw new HttpError(400, 'Le nom de famille doit contenir au moins une lettre ou un chiffre.');
   const photos = [
     parseImage(body.photo, 'baggage'),
     parseImage(body.ticketPhoto, 'ticket')
@@ -236,7 +242,7 @@ async function submit(config, body) {
     let rows;
     let trackingCode;
     for (let attempt = 0; attempt < 4; attempt++) {
-      trackingCode = `BG-${phoneDigits}${ownerFamilyName}-${crypto.randomBytes(9).toString('hex').toUpperCase()}`;
+      trackingCode = randomTrackingCode();
       const accessSecretHash = crypto.createHash('sha256').update(trackingCode).digest('hex');
       try {
         rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration`, {
