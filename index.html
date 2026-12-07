@@ -441,7 +441,14 @@ dd{font-weight:600;overflow-wrap:anywhere}
   background:var(--surface);border:1px solid var(--line);
   font:700 1.3rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;
 }
+.private-tracking-code{margin:18px 0}
+.private-tracking-code>strong{display:block}
+.private-tracking-code p{margin:8px 0;color:var(--ink-2);font-size:.95rem}
+.tracking-code-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tracking-code-actions .btn{width:100%}
+.private-tracking-code .tracking-status:not(.error){color:var(--ok)}
 .shareable-ticket{display:grid;gap:8px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.shareable-ticket p{margin:0;color:var(--muted);font-size:.9rem}
 .shareable-ticket code{
   display:block;margin:0;padding:10px 12px;border-radius:var(--r-sm);
   background:var(--surface);border:1px solid var(--line);
@@ -449,6 +456,7 @@ dd{font-weight:600;overflow-wrap:anywhere}
 }
 .shareable-ticket .tracking-status{margin:0;color:var(--ok)}
 .shareable-ticket .tracking-status.error{color:var(--danger)}
+@media(max-width:520px){.tracking-code-actions{grid-template-columns:1fr}}
 
 /* ---------- Suivi ---------- */
 .tracking-section{width:auto;max-width:800px;margin:clamp(40px,5vw,64px) auto 0}
@@ -1260,9 +1268,14 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.en.lostTimeSlot="Time of loss (approximate)";
   copy.wo.lostTimeSlot="Waxtu bi";
   Object.assign(copy.fr,{
-    created:"Déclaration enregistrée. Partagez la référence publique ci-dessous ; gardez votre code de suivi secret.",
-    publicReferenceLabel:"Référence publique du ticket",
-    privateCodeLabel:"Code de suivi (confidentiel)",
+    created:"Déclaration enregistrée. Utilisez le code de suivi ci-dessous pour consulter votre dossier.",
+    privateCodeLabel:"Votre code de suivi (confidentiel)",
+    privateCodeHelp:"Ce code complet est nécessaire pour consulter votre déclaration. Gardez-le secret.",
+    copyTrackingCode:"Copier mon code de suivi",
+    trackingCodeCopied:"Code copié. Gardez-le confidentiel.",
+    trackingCodeCopyError:"Copie impossible. Sélectionnez le code affiché pour le copier manuellement.",
+    trackNow:"Consulter mon dossier maintenant",
+    shareTicketHelp:"Partagez le ticket sans communiquer votre code de suivi confidentiel.",
     shareTicketButton:"Partager le ticket",
     ticketShareTitle:"Ticket de réclamation Dem Dikk",
     ticketShareText:"Dakar Dem Dikk — Ticket de réclamation\nRéférence publique : {reference}\nCette référence identifie la réclamation, mais ne permet pas d’accéder au dossier.",
@@ -1273,9 +1286,14 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     trackIntro:"Saisissez votre code de suivi confidentiel pour consulter le dossier. Il contient votre numéro de téléphone et ne doit pas être partagé."
   });
   Object.assign(copy.en,{
-    created:"Report saved. Share the public reference below; keep your tracking code secret.",
-    publicReferenceLabel:"Public ticket reference",
-    privateCodeLabel:"Tracking code (private)",
+    created:"Report saved. Use the tracking code below to view your report.",
+    privateCodeLabel:"Your tracking code (private)",
+    privateCodeHelp:"You need this full code to view your report. Keep it secret.",
+    copyTrackingCode:"Copy my tracking code",
+    trackingCodeCopied:"Code copied. Keep it private.",
+    trackingCodeCopyError:"Could not copy. Select the code above to copy it manually.",
+    trackNow:"View my report now",
+    shareTicketHelp:"Share the ticket without revealing your private tracking code.",
     shareTicketButton:"Share ticket",
     ticketShareTitle:"Dem Dikk report ticket",
     ticketShareText:"Dakar Dem Dikk — Report ticket\nPublic reference: {reference}\nThis reference identifies the report but does not provide access to it.",
@@ -1286,9 +1304,14 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     trackIntro:"Enter your private tracking code to view the report. It contains your phone number and must not be shared."
   });
   Object.assign(copy.wo,{
-    created:"Kayit bi denc nañu ko. Yónnee kodu tiket bu ñépp mën a gis ci suuf; dencal kodu toppandoo bi ci sir.",
-    publicReferenceLabel:"Kodu tiket bu ñépp mën a gis",
-    privateCodeLabel:"Kodu toppandoo (bu sutura)",
+    created:"Kayit bi denc nañu ko. Jëfandikool kodu toppandoo bi ci suuf ngir seet sa kayit.",
+    privateCodeLabel:"Sa kodu toppandoo (bu sutura)",
+    privateCodeHelp:"Kodu toppandoo bii la soxla ngir seet sa kayit. Denc ko ci sir.",
+    copyTrackingCode:"Kopiye kodu toppandoo bi",
+    trackingCodeCopied:"Kopiye nañu kodu bi. Denc ko ci sir.",
+    trackingCodeCopyError:"Mëneesula kopiye. Tànnal kodu bi ci kaw ngir kopiye ko.",
+    trackNow:"Seetal sama kayit léegi",
+    shareTicketHelp:"Yónnee tiket bi te bul séddoo sa kodu toppandoo bu sutura.",
     shareTicketButton:"Yónnee tiket bi",
     ticketShareTitle:"Tiketu kayitu Dem Dikk",
     ticketShareText:"Dakar Dem Dikk — Tiketu kayit\nKodu tiket bu ñépp mën a gis: {reference}\nKodu bii dafay xam kayit bi waaye du may gis dosiye bi.",
@@ -1351,10 +1374,8 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     }
     var ticket=document.createElement("section");
     ticket.className="shareable-ticket";
-    var label=document.createElement("strong");
-    label.textContent=text("publicReferenceLabel");
-    var reference=document.createElement("code");
-    reference.textContent=publicRef;
+    var help=document.createElement("p");
+    help.textContent=text("shareTicketHelp");
     var button=document.createElement("button");
     button.type="button";
     button.className="btn quiet";
@@ -1364,8 +1385,52 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     status.setAttribute("role","status");
     status.setAttribute("aria-live","polite");
     button.addEventListener("click",function(){shareTicket(publicRef,status)});
-    ticket.append(label,reference,button,status);
+    ticket.append(help,button,status);
     container.appendChild(ticket);
+  }
+  function appendPrivateTrackingCode(container,trackingCode){
+    var section=document.createElement("section");
+    section.className="private-tracking-code";
+    var label=document.createElement("strong");
+    label.textContent=text("privateCodeLabel");
+    var help=document.createElement("p");
+    help.textContent=text("privateCodeHelp");
+    var code=document.createElement("code");
+    code.textContent=trackingCode;
+    code.setAttribute("aria-label",text("privateCodeLabel"));
+    var actions=document.createElement("div");
+    actions.className="tracking-code-actions";
+    var copyButton=document.createElement("button");
+    copyButton.type="button";
+    copyButton.className="btn quiet";
+    copyButton.textContent=text("copyTrackingCode");
+    var trackNowButton=document.createElement("button");
+    trackNowButton.type="button";
+    trackNowButton.className="btn primary";
+    trackNowButton.textContent=text("trackNow");
+    var status=document.createElement("p");
+    status.className="tracking-status";
+    status.setAttribute("role","status");
+    status.setAttribute("aria-live","polite");
+    copyButton.addEventListener("click",async function(){
+      try{
+        if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(trackingCode);
+        status.classList.remove("error");
+        status.textContent=text("trackingCodeCopied");
+      }catch(error){
+        status.classList.add("error");
+        status.textContent=text("trackingCodeCopyError");
+      }
+    });
+    trackNowButton.addEventListener("click",function(){
+      document.getElementById("tracking-code").value=trackingCode;
+      document.getElementById("suivi").scrollIntoView({behavior:"smooth",block:"start"});
+      trackButton.click();
+    });
+    actions.append(copyButton,trackNowButton);
+    section.append(label,help,code,actions,status);
+    container.appendChild(section);
   }
   function applyLanguage(){
     document.querySelectorAll("[data-track-key]").forEach(function(element){
@@ -1639,14 +1704,8 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
       var heading=document.createElement("h3");
       heading.textContent=text("created");
       createdResult.appendChild(heading);
+      appendPrivateTrackingCode(createdResult,result.trackingCode);
       appendShareableTicket(createdResult,result.publicReference);
-      var privateLabel=document.createElement("strong");
-      privateLabel.textContent=text("privateCodeLabel");
-      createdResult.appendChild(privateLabel);
-      var code=document.createElement("code");
-      code.textContent=result.trackingCode;
-      code.setAttribute("aria-label",text("privateCodeLabel"));
-      createdResult.appendChild(code);
       createdResult.hidden=false;
       submitStatus.textContent="";
       document.getElementById("declaration-consent").checked=false;
