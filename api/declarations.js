@@ -219,7 +219,10 @@ async function submit(config, body) {
   if (busNumber.length > 80) throw new HttpError(400, 'Le numéro du bus est trop long.');
   const id = crypto.randomUUID();
   const ownerWords = ownerName.trim().split(/\s+/);
-  const ownerInitial = Array.from(ownerWords[ownerWords.length - 1])[0].toLocaleUpperCase();
+  const ownerFamilyName = Array.from(
+    ownerWords[ownerWords.length - 1].normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '').toUpperCase()
+  ).slice(0, 28).join('');
+  if (!ownerFamilyName) throw new HttpError(400, 'Le nom de famille doit contenir au moins une lettre ou un chiffre.');
   const photos = [
     parseImage(body.photo, 'baggage'),
     parseImage(body.ticketPhoto, 'ticket')
@@ -233,7 +236,7 @@ async function submit(config, body) {
     let rows;
     let trackingCode;
     for (let attempt = 0; attempt < 4; attempt++) {
-      trackingCode = `BG-${phoneDigits}${ownerInitial}-${crypto.randomBytes(9).toString('hex').toUpperCase()}`;
+      trackingCode = `BG-${phoneDigits}${ownerFamilyName}-${crypto.randomBytes(9).toString('hex').toUpperCase()}`;
       const accessSecretHash = crypto.createHash('sha256').update(trackingCode).digest('hex');
       try {
         rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration`, {
@@ -279,7 +282,7 @@ async function submit(config, body) {
 }
 
 async function track(config, body) {
-  const trackingCode = requiredText(body.trackingCode, 'Le code de suivi', 40).toUpperCase();
+  const trackingCode = requiredText(body.trackingCode, 'Le code de suivi', 100).toUpperCase();
   const secret = requiredText(body.accessSecret, 'Le code privé', 100);
   const declaration = await findDeclaration(config, trackingCode);
   if (!declaration) throw new HttpError(404, 'Dossier introuvable ou codes incorrects.');

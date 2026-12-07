@@ -108,9 +108,9 @@ async function signedPhoto(path: string | null) {
   return error ? null : data.signedUrl;
 }
 function privacyNotice(language: unknown) {
-  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The private tracking code contains your phone number, surname initial and a random suffix; keep it secret because it grants access to the report. The separate public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
-  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bu sutura bi am na nimero telefon ak benn xaaj bu random; dencal ko ci sir ndax ku ko am mën na gis kayit bi. Kodu tiket bu ñépp mën a gis bokkul ak moom te amul xibaaru bopp. Foto yi dañu leen di denc ci anam bu wóor.";
-  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi confidentiel contient votre numéro de téléphone et une partie aléatoire : gardez-le secret, car il permet d’accéder au dossier. La référence publique du ticket est distincte, ne contient aucune donnée personnelle et ne permet pas d’accéder au dossier. Les images facultatives sont stockées dans un espace privé.";
+  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The private tracking code contains your phone number, family name and a random suffix; keep it secret because it grants access to the report. The separate public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
+  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bu sutura bi am na nimero telefon, turu njaboot ak benn xaaj bu random; dencal ko ci sir ndax ku ko am mën na gis kayit bi. Kodu tiket bu ñépp mën a gis bokkul ak moom te amul xibaaru bopp. Foto yi dañu leen di denc ci anam bu wóor.";
+  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi confidentiel contient votre numéro de téléphone, votre nom de famille et une partie aléatoire : gardez-le secret, car il permet d’accéder au dossier. La référence publique du ticket est distincte, ne contient aucune donnée personnelle et ne permet pas d’accéder au dossier. Les images facultatives sont stockées dans un espace privé.";
 }
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Une erreur est survenue.";
@@ -206,6 +206,13 @@ Deno.serve(async (request: Request) => {
           busNumber.length > 80) {
         return json(400, { error: "Vérifiez les renseignements obligatoires." }, origin);
       }
+      const ownerWords = ownerName.split(/\s+/);
+      const ownerFamilyName = Array.from(
+        ownerWords[ownerWords.length - 1].normalize("NFC").replace(/[^\p{L}\p{N}]/gu, "").toUpperCase(),
+      ).slice(0, 28).join("");
+      if (!ownerFamilyName) {
+        return json(400, { error: "Le nom de famille doit contenir au moins une lettre ou un chiffre." }, origin);
+      }
 
       let photoPath: string | null = null;
       let takenPhotoPath: string | null = null;
@@ -224,10 +231,8 @@ Deno.serve(async (request: Request) => {
       let created: Record<string, unknown> | null = null;
       let finalCode = "";
       let dbError: unknown = null;
-      const ownerWords = ownerName.trim().split(/\s+/);
-      const ownerInitial = Array.from(ownerWords[ownerWords.length - 1])[0].toLocaleUpperCase();
       for (let attempt = 0; attempt < 4; attempt++) {
-        finalCode = `BG-${phoneDigits}${ownerInitial}-${randomHex(9).toUpperCase()}`;
+        finalCode = `BG-${phoneDigits}${ownerFamilyName}-${randomHex(9).toUpperCase()}`;
         const accessSecretHash = await hashSecret(finalCode);
         const { data, error } = await supabase.rpc("create_lost_declaration", {
           p_id: crypto.randomUUID(),
@@ -276,7 +281,7 @@ Deno.serve(async (request: Request) => {
     if (action === "track") {
       const trackingCode = typeof body.trackingCode === "string" ? body.trackingCode.trim().toUpperCase() : "";
       const accessSecret = typeof body.accessSecret === "string" ? body.accessSecret.trim() : "";
-      if (!trackingCode || trackingCode.length > 40 || !accessSecret || accessSecret.length > 100) {
+      if (!trackingCode || trackingCode.length > 100 || !accessSecret || accessSecret.length > 100) {
         return json(404, { error: "Dossier introuvable ou codes incorrects." }, origin);
       }
       const { data: row, error } = await supabase.from("declarations")
