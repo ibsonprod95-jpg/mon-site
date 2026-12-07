@@ -36,6 +36,12 @@ function randomHex(bytes: number) {
   const data = crypto.getRandomValues(new Uint8Array(bytes));
   return Array.from(data, (v) => v.toString(16).padStart(2, "0")).join("");
 }
+function publicReference(id: unknown) {
+  if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+    throw new Error("Impossible de créer la référence publique.");
+  }
+  return `DD-${id.toUpperCase()}`;
+}
 function validDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + "T00:00:00Z");
@@ -102,9 +108,9 @@ async function signedPhoto(path: string | null) {
   return error ? null : data.signedUrl;
 }
 function privacyNotice(language: unknown) {
-  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The tracking code contains your phone number, surname initial and a random suffix. Keep it private: anyone with it can view the report. Optional image files are stored privately.";
-  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bi am na nimero telefon, njëkkitu turu njaboot ak benn suffix bu random. Dencal ko ci sir: ku ko am mën na gis kayit bi. Foto yi dañu leen di denc ci anam bu wóor.";
-  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. La référence contient votre numéro de téléphone, l’initiale de votre nom et une partie aléatoire. Gardez-la confidentielle : toute personne qui la détient peut consulter le dossier. Les images facultatives sont stockées dans un espace privé.";
+  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The private tracking code contains your phone number, surname initial and a random suffix; keep it secret because it grants access to the report. The separate public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
+  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bu sutura bi am na nimero telefon ak benn xaaj bu random; dencal ko ci sir ndax ku ko am mën na gis kayit bi. Kodu tiket bu ñépp mën a gis bokkul ak moom te amul xibaaru bopp. Foto yi dañu leen di denc ci anam bu wóor.";
+  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi confidentiel contient votre numéro de téléphone et une partie aléatoire : gardez-le secret, car il permet d’accéder au dossier. La référence publique du ticket est distincte, ne contient aucune donnée personnelle et ne permet pas d’accéder au dossier. Les images facultatives sont stockées dans un espace privé.";
 }
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Une erreur est survenue.";
@@ -241,9 +247,18 @@ Deno.serve(async (request: Request) => {
           p_taken_description: declarationType === "confused" ? takenDescription : null,
           p_taken_photo_path: takenPhotoPath,
         });
-        if (!error) { created = data as Record<string, unknown>; dbError = null; break; }
+        const createdRow = Array.isArray(data) ? data[0] : data;
+        if (!error && createdRow && typeof createdRow === "object") {
+          created = createdRow as Record<string, unknown>;
+          dbError = null;
+          break;
+        }
+        if (!error) {
+          dbError = new Error("Database returned no created declaration.");
+          break;
+        }
         dbError = error;
-        if ((error as { code?: string }).code !== "23505") break;
+        if (error.code !== "23505") break;
       }
       if (!created) {
         const paths = [photoPath, takenPhotoPath, ticketPath].filter(Boolean) as string[];
@@ -251,7 +266,11 @@ Deno.serve(async (request: Request) => {
         console.error("create_lost_declaration failed", dbError);
         return json(500, { error: "Impossible d’enregistrer la déclaration pour le moment." }, origin);
       }
-      return json(200, { trackingCode: finalCode, accessSecret: finalCode }, origin);
+      return json(200, {
+        trackingCode: finalCode,
+        accessSecret: finalCode,
+        publicReference: publicReference(created.id),
+      }, origin);
     }
 
     if (action === "track") {
@@ -274,6 +293,7 @@ Deno.serve(async (request: Request) => {
       ]);
       return json(200, {
         trackingCode: row.tracking_code,
+        publicReference: publicReference(row.id),
         declarationType: row.declaration_type || "lost",
         description: row.description,
         color: row.color,

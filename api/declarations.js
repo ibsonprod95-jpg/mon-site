@@ -54,6 +54,11 @@ function validUuid(value) {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
+function publicReference(id) {
+  if (!validUuid(id)) throw new HttpError(502, 'Impossible de créer la référence publique.');
+  return `DD-${id.toUpperCase()}`;
+}
+
 function parseImage(dataUrl, prefix) {
   if (dataUrl === null || dataUrl === undefined || dataUrl === '') return null;
   if (typeof dataUrl !== 'string') throw new HttpError(400, 'Photo invalide.');
@@ -260,6 +265,7 @@ async function submit(config, body) {
     return {
       trackingCode,
       accessSecret: trackingCode,
+      publicReference: publicReference(declaration.id),
       status: declaration.status,
       createdAt: declaration.created_at
     };
@@ -290,6 +296,7 @@ async function track(config, body) {
   const history = await supabase(config, `/rest/v1/declaration_status_history?${params}`);
   return {
     trackingCode: declaration.tracking_code,
+    publicReference: publicReference(declaration.id),
     declarationType: declaration.declaration_type || 'lost',
     description: declaration.description,
     color: declaration.color,

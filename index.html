@@ -439,6 +439,14 @@ dd{font-weight:600;overflow-wrap:anywhere}
   background:var(--surface);border:1px solid var(--line);
   font:700 1.3rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;
 }
+.shareable-ticket{display:grid;gap:8px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper)}
+.shareable-ticket code{
+  display:block;margin:0;padding:10px 12px;border-radius:var(--r-sm);
+  background:var(--surface);border:1px solid var(--line);
+  font:700 1rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.03em;overflow-wrap:anywhere;
+}
+.shareable-ticket .tracking-status{margin:0;color:var(--ok)}
+.shareable-ticket .tracking-status.error{color:var(--danger)}
 
 /* ---------- Suivi ---------- */
 .tracking-section{width:auto;max-width:800px;margin:clamp(40px,5vw,64px) auto 0}
@@ -1226,9 +1234,9 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.fr.privacyHeading="Informations sur le traitement des données";
   copy.en.privacyHeading="Information about personal data";
   copy.wo.privacyHeading="Xibaar ci denc xibaar yi";
-  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Ma référence contient mon numéro de téléphone, l’initiale de mon nom et une partie aléatoire. Je la garderai confidentielle.";
-  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. My reference contains my phone number, surname initial and a random part. I will keep it confidential.";
-  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Sama kodu toppandoo am na nimero telefon, njëkkitu turu njaboot ak benn xaaj bu random. Dencal ko ci sir.";
+  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Mon code de suivi contient mon numéro de téléphone : je le garderai secret. Le ticket partageable contient une référence publique distincte qui ne donne pas accès au dossier.";
+  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. My tracking code contains my phone number, so I will keep it secret. The shareable ticket has a separate public reference that does not provide access to the report.";
+  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Kodu toppandoo bi am na nimero telefon, dencal ko ci sir. Tiketu yónnee bi am na kodu bu ñu séparé te du may gis dosiye bi.";
   copy.fr.trackIntro="Saisissez l’unique référence reçue lors de l’enregistrement. Elle contient votre numéro de téléphone, l’initiale de votre nom et une partie aléatoire.";
   copy.en.trackIntro="Enter the single reference received when submitting the report. It contains your phone number, surname initial and a random part.";
   copy.wo.trackIntro="Dugalal benn kodu toppandoo bi nga jot bi nga yónnee kayit bi. Am na nimero telefon, njëkkitu turu njaboot ak benn xaaj bu random.";
@@ -1244,6 +1252,45 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.fr.lostTimeSlot="Heure de la perte (approximative)";
   copy.en.lostTimeSlot="Time of loss (approximate)";
   copy.wo.lostTimeSlot="Waxtu bi";
+  Object.assign(copy.fr,{
+    created:"Déclaration enregistrée. Partagez la référence publique ci-dessous ; gardez votre code de suivi secret.",
+    publicReferenceLabel:"Référence publique du ticket",
+    privateCodeLabel:"Code de suivi (confidentiel)",
+    shareTicketButton:"Partager le ticket",
+    ticketShareTitle:"Ticket de réclamation Dem Dikk",
+    ticketShareText:"Dakar Dem Dikk — Ticket de réclamation\nRéférence publique : {reference}\nCette référence identifie la réclamation, mais ne permet pas d’accéder au dossier.",
+    ticketShared:"Ticket partagé.",
+    ticketCopied:"Ticket copié. Vous pouvez le coller dans votre message.",
+    ticketShareError:"Le partage a échoué. Vous pouvez copier la référence publique affichée.",
+    publicReferenceUnavailable:"La référence publique du ticket n’est pas disponible. Gardez votre code de suivi et contactez le service.",
+    trackIntro:"Saisissez votre code de suivi confidentiel pour consulter le dossier. Il contient votre numéro de téléphone et ne doit pas être partagé."
+  });
+  Object.assign(copy.en,{
+    created:"Report saved. Share the public reference below; keep your tracking code secret.",
+    publicReferenceLabel:"Public ticket reference",
+    privateCodeLabel:"Tracking code (private)",
+    shareTicketButton:"Share ticket",
+    ticketShareTitle:"Dem Dikk report ticket",
+    ticketShareText:"Dakar Dem Dikk — Report ticket\nPublic reference: {reference}\nThis reference identifies the report but does not provide access to it.",
+    ticketShared:"Ticket shared.",
+    ticketCopied:"Ticket copied. You can paste it into your message.",
+    ticketShareError:"Sharing failed. You can copy the public reference shown.",
+    publicReferenceUnavailable:"The public ticket reference is unavailable. Keep your tracking code and contact the service.",
+    trackIntro:"Enter your private tracking code to view the report. It contains your phone number and must not be shared."
+  });
+  Object.assign(copy.wo,{
+    created:"Kayit bi denc nañu ko. Yónnee kodu tiket bu ñépp mën a gis ci suuf; dencal kodu toppandoo bi ci sir.",
+    publicReferenceLabel:"Kodu tiket bu ñépp mën a gis",
+    privateCodeLabel:"Kodu toppandoo (bu sutura)",
+    shareTicketButton:"Yónnee tiket bi",
+    ticketShareTitle:"Tiketu kayitu Dem Dikk",
+    ticketShareText:"Dakar Dem Dikk — Tiketu kayit\nKodu tiket bu ñépp mën a gis: {reference}\nKodu bii dafay xam kayit bi waaye du may gis dosiye bi.",
+    ticketShared:"Yónnee nañu tiket bi.",
+    ticketCopied:"Kopiye nañu tiket bi. Mën nga ko dugal ci sa bataaxal.",
+    ticketShareError:"Yónnee bi antuwul. Mën nga kopiye kodu tiket bi.",
+    publicReferenceUnavailable:"Kodu tiket bu ñépp mën a gis amul. Dencal kodu toppandoo te jokkoo ak sarwiis bi.",
+    trackIntro:"Dugalal kodu toppandoo bu sutura ngir gis dosiye bi. Am na nimero telefon te warul nga ko yónnee."
+  });
   Object.assign(copy.fr,{baggagePhotoUploadLabel:"Photo de votre bagage (facultatif)",takenBaggagePhotoUploadLabel:"Photo du bagage pris par erreur (facultatif)",imageUploadHelp:"Ajoutez une photo pour aider le service à reconnaître le bagage.",takenBaggagePhoto:"Photo du bagage pris par erreur"});
   Object.assign(copy.en,{baggagePhotoUploadLabel:"Photo of your baggage (optional)",takenBaggagePhotoUploadLabel:"Photo of the bag taken by mistake (optional)",imageUploadHelp:"Add a photo to help the service identify the bag.",takenBaggagePhoto:"Photo of the bag taken by mistake"});
   Object.assign(copy.wo,{baggagePhotoUploadLabel:"Nataalu sa yëkkatu (amul solo)",takenBaggagePhotoUploadLabel:"Nataalu yëkkatu bi ñu jël ci njuumte (amul solo)",imageUploadHelp:"Yokk nataal ngir sarwiis bi mën xam yëkkatu bi.",takenBaggagePhoto:"Nataalu yëkkatu bi ñu jël ci njuumte"});
@@ -1262,6 +1309,56 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   function text(key){
     var language=window.siteLanguage||"fr";
     return (copy[language]&&copy[language][key])||copy.fr[key]||key;
+  }
+  async function shareTicket(publicRef,status){
+    var title=text("ticketShareTitle");
+    var receipt=text("ticketShareText").replace("{reference}",publicRef);
+    try{
+      if(typeof navigator.share==="function"){
+        try{
+          await navigator.share({title:title,text:receipt});
+          status.classList.remove("error");
+          status.textContent=text("ticketShared");
+          return;
+        }catch(error){
+          if(error&&error.name==="AbortError")return;
+        }
+      }
+      if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(receipt);
+      status.classList.remove("error");
+      status.textContent=text("ticketCopied");
+    }catch(error){
+      if(error&&error.name==="AbortError")return;
+      status.classList.add("error");
+      status.textContent=text("ticketShareError");
+    }
+  }
+  function appendShareableTicket(container,publicRef){
+    if(typeof publicRef!=="string"||!/^DD-[0-9A-F]{8}-[0-9A-F]{4}-[1-8][0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/.test(publicRef)){
+      var unavailable=document.createElement("p");
+      unavailable.className="tracking-status";
+      unavailable.textContent=text("publicReferenceUnavailable");
+      container.appendChild(unavailable);
+      return;
+    }
+    var ticket=document.createElement("section");
+    ticket.className="shareable-ticket";
+    var label=document.createElement("strong");
+    label.textContent=text("publicReferenceLabel");
+    var reference=document.createElement("code");
+    reference.textContent=publicRef;
+    var button=document.createElement("button");
+    button.type="button";
+    button.className="btn quiet";
+    button.textContent=text("shareTicketButton");
+    var status=document.createElement("p");
+    status.className="tracking-status";
+    status.setAttribute("role","status");
+    status.setAttribute("aria-live","polite");
+    button.addEventListener("click",function(){shareTicket(publicRef,status)});
+    ticket.append(label,reference,button,status);
+    container.appendChild(ticket);
   }
   function applyLanguage(){
     document.querySelectorAll("[data-track-key]").forEach(function(element){
@@ -1418,8 +1515,9 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     var card=document.createElement("article");
     card.className="tracking-card";
     var heading=document.createElement("h3");
-    heading.textContent=text("trackingResult")+" — "+result.trackingCode;
+    heading.textContent=text("trackingResult");
     card.appendChild(heading);
+    appendShareableTicket(card,result.publicReference);
     if(result.declarationType==="confused"){
       var report=document.createElement("p");
       report.textContent=text("reportedBag")+": "+(result.description||"");
@@ -1534,9 +1632,13 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
       var heading=document.createElement("h3");
       heading.textContent=text("created");
       createdResult.appendChild(heading);
+      appendShareableTicket(createdResult,result.publicReference);
+      var privateLabel=document.createElement("strong");
+      privateLabel.textContent=text("privateCodeLabel");
+      createdResult.appendChild(privateLabel);
       var code=document.createElement("code");
       code.textContent=result.trackingCode;
-      code.setAttribute("aria-label",text("trackingCodeLabel"));
+      code.setAttribute("aria-label",text("privateCodeLabel"));
       createdResult.appendChild(code);
       createdResult.hidden=false;
       submitStatus.textContent="";
