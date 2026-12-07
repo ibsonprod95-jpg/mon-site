@@ -251,6 +251,8 @@ a.tb-item:hover{opacity:1;text-decoration:underline}
 .settings-panel .settings-check{display:flex;align-items:flex-start;gap:10px}
 .settings-panel .settings-check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
 .settings-help{color:var(--muted);font-size:var(--fs-small)}
+.app-share{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.app-share .btn{width:100%}
 .utility-contact,.install-panel{display:grid;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
 .install-panel[hidden],.install-panel [hidden]{display:none}
 .utility-contact p{color:var(--ink-2);font-size:.95rem}
@@ -856,6 +858,11 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
         <label class="settings-check"><input id="voice-setting" type="checkbox" checked><span data-i18n="voiceSetting">Autoriser la dictée vocale</span></label>
         <label class="settings-check"><input id="reading-comfort-setting" type="checkbox"><span data-i18n="readingComfort">Confort de lecture (espacement accru)</span></label>
         <p class="settings-help" data-i18n="settingsSaved">Ces préférences sont enregistrées uniquement dans ce navigateur.</p>
+        <div class="app-share">
+          <p class="settings-help" data-i18n="shareAppText">Envoyez le lien du service à vos proches pour qu’ils puissent le découvrir et l’utiliser.</p>
+          <button type="button" class="btn quiet" id="share-app" data-i18n="shareAppButton">Partager l’application</button>
+          <p class="settings-help" id="share-app-status" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <section class="install-panel" id="install-panel" hidden aria-label="Installer l’application" data-i18n-aria="installTitle">
@@ -1706,10 +1713,13 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   Object.assign(t.wo,{whatsapp:"Bindal nu ci WhatsApp",call:"Woo nu",whatsappAria:"Jokkoo ak nun ci WhatsApp",callAria:"Woo sarwiis bi"});
   Object.assign(t.fr,{utilityTitle:"Paramètres et contact"});
   Object.assign(t.fr,{installTitle:"Installer l’application",installText:"Ajoutez le site à l’écran d’accueil de votre téléphone pour l’ouvrir comme une application.",installButton:"Installer l’application",installIos:"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil »."});
+  Object.assign(t.fr,{shareAppButton:"Partager l’application",shareAppText:"Envoyez le lien du service de réclamations Dem Dikk à vos proches.",shareAppTitle:"Service de réclamations Dem Dikk",shareAppMessage:"Découvrez le service Dem Dikk pour déclarer et suivre les objets et bagages perdus.",shareAppDone:"Partage effectué.",shareAppCopied:"Lien copié. Vous pouvez l’envoyer à vos proches.",shareAppFallback:"Copiez ce lien pour le partager : {url}",shareAppError:"Le lien du service est temporairement indisponible."});
   Object.assign(t.en,{utilityTitle:"Settings & contact"});
   Object.assign(t.en,{installTitle:"Install the app",installText:"Add this site to your phone’s home screen to open it like an app.",installButton:"Install the app",installIos:"On iPhone: tap Safari’s Share button, then “Add to Home Screen”."});
+  Object.assign(t.en,{shareAppButton:"Share the app",shareAppText:"Send the Dem Dikk claims service link to your friends and family.",shareAppTitle:"Dem Dikk claims service",shareAppMessage:"Discover Dem Dikk’s service for reporting and tracking lost property and baggage.",shareAppDone:"Share complete.",shareAppCopied:"Link copied. You can send it to your friends.",shareAppFallback:"Copy this link to share it: {url}",shareAppError:"The service link is temporarily unavailable."});
   Object.assign(t.wo,{utilityTitle:"Toppatoo ak jokkoo"});
   Object.assign(t.wo,{installTitle:"Installer l’application",installText:"Ajoutez le site à l’écran d’accueil de votre téléphone pour l’ouvrir comme une application.",installButton:"Installer l’application",installIos:"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil »."});
+  Object.assign(t.wo,{shareAppButton:"Yónnee site bi",shareAppText:"Yónneeel sa xarit yi linku sarwiisu jokkoo Dem Dikk.",shareAppTitle:"Sarwiisu jokkoo Dem Dikk",shareAppMessage:"Xoolal sarwiisu Dem Dikk ngir yónnee xibaar ci yëkkatu yi ñu réer.",shareAppDone:"Yónnee nañu ko.",shareAppCopied:"Kopiye nañu link bi. Mën nga ko yónnee sa xarit yi.",shareAppFallback:"Kopiyel link bii ngir yónnee ko: {url}",shareAppError:"Le lien du service est temporairement indisponible."});
   t.en.pdfBrandTitle="Dem Dikk — Lost property and baggage";
   t.wo.pdfBrandTitle="Dem Dikk — Yëkkatu yi ñu réer";
   Object.assign(t.fr,{heroImageLabel:"Navette Express AIBD"});
@@ -1829,6 +1839,37 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   window.siteLanguage=language;
   window.siteTranslations=t;
   window.siteText=function(key){return t[window.siteLanguage][key]||t.fr[key]||key};
+  var shareAppButton=document.getElementById("share-app");
+  var shareAppStatus=document.getElementById("share-app-status");
+  shareAppButton.addEventListener("click",async function(){
+    var canonical=document.querySelector('link[rel="canonical"]');
+    if(!canonical||!canonical.href){
+      shareAppStatus.textContent=window.siteText("shareAppError");
+      return;
+    }
+    var url=canonical.href;
+    shareAppButton.disabled=true;
+    shareAppStatus.textContent="";
+    try{
+      if(typeof navigator.share==="function"){
+        try{
+          await navigator.share({title:window.siteText("shareAppTitle"),text:window.siteText("shareAppMessage"),url:url});
+          shareAppStatus.textContent=window.siteText("shareAppDone");
+          return;
+        }catch(error){
+          if(error&&error.name==="AbortError")return;
+        }
+      }
+      if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(url);
+      shareAppStatus.textContent=window.siteText("shareAppCopied");
+    }catch(error){
+      if(error&&error.name==="AbortError")return;
+      shareAppStatus.textContent=window.siteText("shareAppFallback").replace("{url}",url);
+    }finally{
+      shareAppButton.disabled=false;
+    }
+  });
   function applyLanguage(){
     language=select.value;
     window.siteLanguage=language;
