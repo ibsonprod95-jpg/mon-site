@@ -200,7 +200,7 @@
       <section class="kpis" id="kpis" aria-label="Filtrer par statut"></section>
       <section class="toolbar" aria-label="Recherche et filtres">
         <div class="field"><label for="search-input">Rechercher</label>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Référence publique, code, nom, téléphone, lieu…"></div>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Code, nom, téléphone, lieu…"></div>
         <div class="field"><label for="type-filter">Type</label>
           <select id="type-filter"><option value="">Tous les types</option><option value="lost">Bagage ou objet perdu</option><option value="confused">Bagage confondu</option></select></div>
         <div class="field"><label for="place-filter">Lieu</label>
@@ -390,7 +390,7 @@
         if(type&&(r.declaration_type||"lost")!==type)return false;
         if(place&&r.lost_location!==place)return false;
         if(!q)return true;
-        var text=norm([publicReference(r.id),r.tracking_code,r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,r.bus_number].join(" "));
+        var text=norm([r.tracking_code,r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,r.bus_number].join(" "));
         return text.indexOf(q)!==-1||(qd.length>=3&&digits(r.phone).indexOf(qd)!==-1);
       });
       list.sort(function(a,b){var d=new Date(a.created_at)-new Date(b.created_at);return asc?d:-d});
@@ -420,7 +420,7 @@
         chev.setAttribute("viewBox","0 0 24 24");chev.setAttribute("class","chev");chev.setAttribute("fill","none");chev.setAttribute("stroke","currentColor");chev.setAttribute("stroke-width","2");chev.setAttribute("aria-hidden","true");
         var path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","m9 6 6 6-6 6");chev.appendChild(path);
         var b=el("button",{type:"button",class:"row","data-id":r.id,"aria-label":"Ouvrir le dossier "+r.tracking_code},[
-          el("span",{class:"cell c-code"},[el("span",{class:"code",text:r.tracking_code}),el("small",{text:"Réf. publique : "+publicReference(r.id)}),el("small",{text:fmtStamp(r.created_at)}),confused?el("span",{class:"tag",text:"Bagage confondu"}):null]),
+          el("span",{class:"cell c-code"},[el("span",{class:"code",text:r.tracking_code}),el("small",{text:fmtStamp(r.created_at)}),confused?el("span",{class:"tag",text:"Bagage confondu"}):null]),
           el("span",{class:"cell c-owner"},[el("span",{text:r.owner_name||"—"}),el("small",{text:r.phone||"—"})]),
           el("span",{class:"cell c-bag"},[/^#[0-9a-f]{6}$/i.test(r.color||"")?colorNode(r.color):null,document.createTextNode(r.description||"—")]),
           el("span",{class:"cell c-where"},[el("span",{text:r.lost_location||"—"}),el("small",{text:fmtDate(r.lost_date)+" · "+fmtTime(r.lost_time_slot)})]),
@@ -475,8 +475,6 @@
       var wa=waNumber(r.phone);
       if(wa)contact.appendChild(el("a",{class:"btn small",href:"https://wa.me/"+wa,target:"_blank",rel:"noopener noreferrer",text:"WhatsApp"}));
       drawerBody.appendChild(section("Propriétaire",el("div",null,[kv([["Nom",r.owner_name],["Téléphone",r.phone]]),contact])));
-      drawerBody.appendChild(section("Référence publique du ticket",kv([["Référence",publicReference(r.id)]])));
-
       drawerBody.appendChild(section("Bagage",kv([
         ["Type",confused?"Bagage confondu":"Bagage ou objet perdu"],
         ["Description",r.description],
@@ -565,14 +563,13 @@
       if(/^[=+\-@\t\r]/.test(s)&&!/^\+?[\d\s().-]+$/.test(s))s="'"+s;
       return '"'+s.replace(/"/g,'""')+'"';
     }
-    function publicReference(id){return "DD-"+String(id||"").toUpperCase()}
     $("export-button").addEventListener("click",function(){
       var list=filtered();
       if(!list.length){setDash("Aucun dossier à exporter.",true);return}
-      var head=["Référence publique","Code","Reçu le","Type","Propriétaire","Téléphone","Description","Bagage pris par erreur","Couleur","Lieu","Date de perte","Heure de la perte","Bus","Statut"];
+      var head=["Code","Reçu le","Type","Propriétaire","Téléphone","Description","Bagage pris par erreur","Couleur","Lieu","Date de perte","Heure de la perte","Bus","Statut"];
       var lines=[head.map(csvCell).join(";")];
       list.forEach(function(r){
-        lines.push([publicReference(r.id),r.tracking_code,fmtStamp(r.created_at),r.declaration_type==="confused"?"Bagage confondu":"Perdu",r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,fmtDate(r.lost_date),fmtTime(r.lost_time_slot),r.bus_number,statusLabel(r.status)].map(csvCell).join(";"));
+        lines.push([r.tracking_code,fmtStamp(r.created_at),r.declaration_type==="confused"?"Bagage confondu":"Perdu",r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,fmtDate(r.lost_date),fmtTime(r.lost_time_slot),r.bus_number,statusLabel(r.status)].map(csvCell).join(";"));
       });
       var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
       var a=el("a",{href:URL.createObjectURL(blob),download:"declarations-dem-dikk-"+new Date().toISOString().slice(0,10)+".csv"});
