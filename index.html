@@ -1341,9 +1341,9 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.fr.privacyHeading="Informations sur le traitement des données";
   copy.en.privacyHeading="Information about personal data";
   copy.wo.privacyHeading="Xibaar ci denc xibaar yi";
-  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je garderai mon code de suivi confidentiel. Le ticket partageable contient une référence publique distincte qui ne donne pas accès au dossier.";
-  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. I will keep my tracking code private. The shareable ticket has a separate public reference that does not provide access to the report.";
-  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Dencal kodu toppandoo bi ci sir. Tiketu yónnee bi am na kodu bu ñu séparé te du may gis dosiye bi.";
+  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je garderai mon code de suivi confidentiel.";
+  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. I will keep my tracking code private.";
+  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Dencal kodu toppandoo bi ci sir.";
   copy.fr.trackIntro="Saisissez le code confidentiel reçu après votre déclaration pour consulter le dossier.";
   copy.en.trackIntro="Enter the private code you received after submitting your report to view it.";
   copy.wo.trackIntro="Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko.";
@@ -1681,7 +1681,6 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     var heading=document.createElement("h3");
     heading.textContent=text("trackingResult");
     card.appendChild(heading);
-    appendShareableTicket(card,result.publicReference);
     if(result.declarationType==="confused"){
       var report=document.createElement("p");
       report.textContent=text("reportedBag")+": "+(result.description||"");
@@ -1797,7 +1796,6 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
       heading.textContent=text("created");
       createdResult.appendChild(heading);
       appendPrivateTrackingCode(createdResult,result.trackingCode);
-      appendShareableTicket(createdResult,result.publicReference);
       createdResult.hidden=false;
       submitStatus.textContent="";
       document.getElementById("declaration-consent").checked=false;
