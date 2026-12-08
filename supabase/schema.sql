@@ -7,10 +7,13 @@ create table if not exists public.declarations (
   description text not null,
   color text not null,
   lost_location text not null
-    check (lost_location in ('AIBD', 'HLM GRAND YOFF', 'TERMINUS GUEDIAWAYE')),
+    check (char_length(btrim(lost_location)) between 1 and 120),
   lost_date date not null,
   lost_time_slot text not null
-    check (lost_time_slot in ('07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00')),
+    check (
+      lost_time_slot in ('07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00')
+      or lost_time_slot ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+    ),
   bus_number text,
   photo_path text,
   taken_photo_path text,
@@ -40,9 +43,13 @@ alter table public.declarations
 
 alter table public.declarations
   add constraint declarations_lost_location_check
-    check (lost_location in ('AIBD', 'HLM GRAND YOFF', 'TERMINUS GUEDIAWAYE')),
+    check (char_length(btrim(lost_location)) between 1 and 120),
   add constraint declarations_lost_time_slot_check
-    check (lost_time_slot is null or lost_time_slot in ('07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00')),
+    check (
+      lost_time_slot is null
+      or lost_time_slot in ('07h00 – 15h00', '15h00 – 23h00', '23h00 – 07h00')
+      or lost_time_slot ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+    ),
   add constraint declarations_declaration_type_check
     check (declaration_type in ('lost', 'confused')),
   add constraint declarations_confused_description_check

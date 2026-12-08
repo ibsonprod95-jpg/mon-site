@@ -83,9 +83,17 @@ Le suivi reste désactivé tant que Supabase, Upstash Redis et les informations 
 
 1. Créez un projet Supabase et gardez son URL et ses clés dans un gestionnaire sécurisé.
 2. Dans **SQL Editor**, exécutez le contenu de [`schema.sql`](./schema.sql).
-   Si le schéma a déjà été installé, exécutez aussi les migrations [`20261028_add_terminus_guediawaye.sql`](./migrations/20261028_add_terminus_guediawaye.sql) et [`20261028_add_lost_time_slot.sql`](./migrations/20261028_add_lost_time_slot.sql) pour appliquer les changements correspondants.
+   Si le schéma a déjà été installé, exécutez aussi les migrations [`20261028_add_terminus_guediawaye.sql`](./migrations/20261028_add_terminus_guediawaye.sql), [`20261028_add_lost_time_slot.sql`](./migrations/20261028_add_lost_time_slot.sql), [`20261207000000_allow_exact_lost_time.sql`](./migrations/20261207000000_allow_exact_lost_time.sql) et [`20261207010000_allow_custom_lost_location.sql`](./migrations/20261207010000_allow_custom_lost_location.sql) pour appliquer les changements correspondants.
+   Après une mise à jour de `supabase/functions/declarations/index.ts`, redéployez la fonction Edge `declarations`.
 3. Vérifiez que le bucket `declaration-photos` existe et qu’il est privé.
 4. Dans **Authentication**, créez le compte du personnel qui administrera les déclarations. Désactivez les inscriptions publiques et n’autorisez que les comptes du service.
+
+### Déployer avec le CLI
+
+1. À la racine du dépôt, lancez `supabase login --no-browser` et saisissez un jeton d’accès personnel uniquement dans l’invite locale. Le CLI le conserve dans le trousseau du système.
+2. Vérifiez l’accès avec `supabase projects list`, puis liez le projet avec `supabase link --project-ref <project-ref>`.
+3. Comparez l’historique avec `supabase migration list --remote`, puis prévisualisez avec `supabase db push --dry-run --remote`. N’appliquez pas `db push` si d’anciennes migrations déjà présentes dans la base apparaissent comme en attente : réconciliez d’abord l’historique après avoir vérifié le schéma distant.
+4. Une fois les migrations validées, lancez `supabase db push --remote`, puis `supabase functions deploy declarations --remote=<project-ref> --use-api`.
 
 Le navigateur public n’accède jamais directement aux tables ni au bucket. Les fonctions Vercel utilisent la clé privée côté serveur ; les photos sont consultables à l’aide de liens temporaires après vérification des codes ou de la session du personnel. Upstash Redis applique des limites horaires aux envois, aux consultations et aux actions du personnel ; si sa protection n’est pas disponible, l’API refuse les requêtes.
 

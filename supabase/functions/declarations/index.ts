@@ -16,8 +16,8 @@ const corsHeaders = (origin: string) => {
   return headers;
 };
 
-const locations = new Set(["AIBD", "HLM GRAND YOFF", "TERMINUS GUEDIAWAYE"]);
 const timeSlots = new Set(["07h00 – 15h00", "15h00 – 23h00", "23h00 – 07h00"]);
+const lostTimePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 const states = new Set(["received", "searching", "found", "closed"]);
 const bucket = "declaration-photos";
 const maxImageBytes = 1024 * 1024;
@@ -203,7 +203,7 @@ Deno.serve(async (request: Request) => {
       const declarationType = typeof body.declarationType === "string" ? body.declarationType : "lost";
       const takenDescription = typeof body.takenDescription === "string" ? body.takenDescription.trim() : "";
       const color = typeof body.color === "string" && body.color.trim() ? body.color.trim() : "Non précisée";
-      const location = typeof body.location === "string" ? body.location : "";
+      const location = typeof body.location === "string" ? body.location.trim() : "";
       const lostDate = body.lostDate;
       const lostTimeSlot = typeof body.lostTimeSlot === "string" ? body.lostTimeSlot : "";
       const busNumber = typeof body.busNumber === "string" ? body.busNumber.trim() : "";
@@ -212,7 +212,8 @@ Deno.serve(async (request: Request) => {
           !description || description.length > 1200 || !["lost", "confused"].includes(declarationType) ||
           (declarationType === "confused" && (!takenDescription || takenDescription.length > 1200)) ||
           (color !== "Non précisée" && !/^#[0-9a-f]{6}$/i.test(color)) ||
-          !locations.has(location) || !validDate(lostDate) || !timeSlots.has(lostTimeSlot) ||
+          !location || location.length > 120 || !validDate(lostDate) ||
+          (!timeSlots.has(lostTimeSlot) && !lostTimePattern.test(lostTimeSlot)) ||
           busNumber.length > 80) {
         return json(400, { error: "Vérifiez les renseignements obligatoires." }, origin);
       }
