@@ -670,13 +670,13 @@ dialog{border-radius:14px}
 
       /* Feuille 1 : tableau des déclarations */
       var cols=[
-        ["Reçu le",17,3,function(x){return x.recu}],["Type",17,2,function(x){return x.type}],
-        ["Propriétaire",22,2,function(x){return x.owner}],["Téléphone",19,5,function(x){return x.phone}],
-        ["Description",30,2,function(x){return x.desc}],["Lieu",22,2,function(x){return x.place}],
+        ["Reçu le",17,3,function(x){return x.recu}],["Type",10,2,function(x){return x.type}],
+        ["Propriétaire",18,2,function(x){return x.owner}],["Téléphone",18,5,function(x){return x.phone}],
+        ["Description",19,2,function(x){return x.desc}],["Lieu",16.3,2,function(x){return x.place}],
         ["Date de perte",13,4,function(x){return x.day}],["Heure précise",12,5,function(x){return x.hour}]
       ];
-      cols.push(["Bus",13,5,function(x){return x.bus}],["Bagage pris par erreur",26,2,function(x){return x.taken}],
-        ["Statut",20,2,function(x){return x.status}],["Numero CNI",18,5,function(){return""}]);
+      cols.push(["Bus",14,5,function(x){return x.bus}],["Bagage pris par erreur",13,2,function(x){return x.taken}],
+        ["Statut",11,2,function(x){return x.status}],["Numero CNI",20.2,5,function(){return""}]);
       var last=xlCol(cols.length-1),total=N+1;
       var sd='<row r="1" ht="32" customHeight="1">'+cols.map(function(c,i){return cell(xlCol(i)+"1",c[0],1)}).join("")+"</row>";
       rows.forEach(function(x,k){
