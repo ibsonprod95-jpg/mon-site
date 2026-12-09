@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TD-SHOP · Valises & bagagerie à Dakar</title>
+<meta name="description" content="TD-SHOP, Marché Grand Yoff : valises rigides 4 roulettes 360°, vanity et ensembles 3+1. Livraison express à Dakar, paiement Wave ou Orange Money." />
+<meta name="theme-color" content="#0F172A" />
+<link rel="icon" type="image/png" href="./logo-maguette-td-shop.png" />
+<link rel="apple-touch-icon" href="./logo-maguette-td-shop.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,7 +30,10 @@
   @keyframes up { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+  .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 </head>
 <body class="bg-cream font-sans text-night antialiased">
 
@@ -39,7 +46,7 @@
 <header class="sticky top-0 z-30 border-b border-line bg-cream/90 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#" class="flex items-center gap-2.5" aria-label="TD-SHOP, accueil">
-      <img src="./img/logo.png" alt="" class="h-11 w-11 rounded-xl border border-line object-cover sm:h-12 sm:w-12" />
+      <img src="./logo-maguette-td-shop.png" alt="" width="48" height="48" class="h-11 w-11 rounded-xl border border-line object-cover sm:h-12 sm:w-12" />
       <span class="flex flex-col leading-none">
         <span class="font-display text-lg font-extrabold tracking-tight text-night">TD<span class="text-copper">-</span>SHOP</span>
         <span class="mt-1 hidden text-[10px] font-medium uppercase tracking-widest text-muted sm:block">Toujours à votre disposition</span>
@@ -82,14 +89,14 @@
   </div>
   <div class="reveal relative" style="animation-delay:.2s">
     <div class="overflow-hidden rounded-3xl border border-line bg-cream">
-      <img src="./img/hero.png" alt="Ensemble de trois valises rigides rose fuchsia avec vanity assorti" class="aspect-[4/5] w-full object-cover sm:aspect-square" />
+      <img src="./ensemble-fuchsia.jpg" alt="Ensemble de valises rigides rose fuchsia avec vanity assorti" fetchpriority="high" class="aspect-[4/5] w-full object-cover sm:aspect-square" />
     </div>
     <div class="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-cream/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-6 sm:w-80">
       <div>
         <p class="text-xs font-medium text-muted">Ensemble Voyage Complet (3+1)</p>
-        <p class="font-display text-xl font-extrabold text-copper">35 000 FCFA</p>
+        <p class="font-display text-xl font-extrabold text-copper"><span data-min="ensemble">35 000 FCFA</span></p>
       </div>
-      <button data-add="set-fuchsia" class="rounded-xl bg-night px-3 py-2 text-xs font-semibold text-cream hover:bg-night/90">Ajouter</button>
+      <button data-jump="ensemble" class="rounded-xl bg-night px-3 py-2 text-xs font-semibold text-cream hover:bg-night/90">Voir les ensembles</button>
     </div>
   </div>
 </section>
@@ -99,19 +106,19 @@
   <div class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
     <button data-jump="cabine" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
       <span class="font-display text-base font-bold">Vanity & Cabine</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper">4 000 FCFA</b></span>
+      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="cabine">4 000 FCFA</b></span>
     </button>
     <button data-jump="moyen" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
       <span class="font-display text-base font-bold">Format Moyen</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper">13 000 FCFA</b></span>
+      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="moyen">13 000 FCFA</b></span>
     </button>
     <button data-jump="grand" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
       <span class="font-display text-base font-bold">Grand Format</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper">15 000 FCFA</b></span>
+      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="grand">15 000 FCFA</b></span>
     </button>
     <button data-jump="ensemble" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl bg-night p-5 text-left text-cream">
       <span class="font-display text-base font-bold">Ensembles 3+1</span>
-      <span class="text-sm text-cream/70"><b class="text-cream">35 000 FCFA</b> · le plus vendu</span>
+      <span class="text-sm text-cream/70"><b class="text-cream" data-min="ensemble">35 000 FCFA</b> · le plus vendu</span>
     </button>
   </div>
 </section>
@@ -136,8 +143,13 @@
     <button role="tab" data-filter="moyen" class="tab">Moyen</button>
     <button role="tab" data-filter="grand" class="tab">Grand</button>
   </div>
-  <div id="grid" class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3"></div>
+  <div id="grid" class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3" aria-live="polite" aria-busy="true">
+    <div class="aspect-[3/4] animate-pulse rounded-3xl bg-line"></div>
+    <div class="aspect-[3/4] animate-pulse rounded-3xl bg-line"></div>
+    <div class="hidden aspect-[3/4] animate-pulse rounded-3xl bg-line lg:block"></div>
+  </div>
   <p id="empty" class="hidden py-12 text-center text-muted">Aucune valise ne correspond à votre recherche.</p>
+  <p id="loadError" class="hidden py-12 text-center text-muted">Le catalogue est momentanément indisponible. <a class="font-semibold text-wa underline" href="https://wa.me/221763801947" target="_blank" rel="noopener">Demandez nos modèles sur WhatsApp</a>.</p>
 </section>
 
 <!-- 6. Confiance -->
@@ -218,7 +230,7 @@
 <footer id="contact" class="border-t border-line">
   <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
     <div>
-      <img src="./img/logo.png" alt="Logo TD-SHOP — Toujours à votre disposition" class="h-28 w-28 rounded-2xl border border-line object-cover" />
+      <img src="./logo-maguette-td-shop.png" loading="lazy" alt="Logo TD-SHOP — Toujours à votre disposition" class="h-28 w-28 rounded-2xl border border-line object-cover" />
       <p class="mt-3 text-sm leading-relaxed text-muted">Valises & bagagerie de qualité à Dakar.</p>
     </div>
     <div class="text-sm">
@@ -290,15 +302,51 @@
 
 <script>
   const WA = '221763801947';
-  const products = [
-    { id: 'set-fuchsia', name: 'Ensemble Voyage Fuchsia 3+1', cat: 'ensemble', price: 35000, img: './img/hero.png', badge: 'Best-seller', tags: 'rose fuchsia ensemble vanity' },
-    { id: 'set-navy', name: 'Ensemble Bleu Nuit 3+1', cat: 'ensemble', price: 35000, img: './img/set-navy.png', badge: 'Complet', tags: 'bleu marine ensemble vanity' },
-    { id: 'vanity-black', name: 'Vanity Rigide Noir', cat: 'cabine', price: 4000, img: './img/vanity-black.png', badge: 'Petit prix', tags: 'noir vanity trousse beauté' },
-    { id: 'cabin-champagne', name: 'Valise Cabine Champagne', cat: 'cabine', price: 10000, img: './img/cabin-champagne.png', badge: 'Cabine', tags: 'or doré champagne cabine bagage main' },
-    { id: 'medium-green', name: 'Valise Moyenne Émeraude', cat: 'moyen', price: 13000, img: './img/medium-green.png', badge: 'Nouveau', tags: 'vert émeraude moyen' },
-    { id: 'large-grey', name: 'Grande Valise Anthracite', cat: 'grand', price: 15000, img: './img/large-grey.png', badge: 'Soute', tags: 'gris anthracite grand soute' },
-  ];
+  let products = [];
   const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' FCFA';
+  const priceLabel = p => p.price == null ? 'Prix sur WhatsApp' : fmt(p.price);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^(https:\/\/|\.\/|\/)/.test(u || '') ? u : './logo-maguette-td-shop.png';
+  const sizeLabel = { ensemble: 'Ensemble', cabine: 'Cabine', moyen: 'Moyen', grand: 'Grand', autre: '' };
+
+  function categoryOf(size) {
+    const s = (size || '').toLowerCase();
+    if (s.includes('set') || s.includes('ensemble')) return 'ensemble';
+    if (s.includes('cabine') || s.includes('vanity') || s.includes('petit')) return 'cabine';
+    if (s.includes('moy')) return 'moyen';
+    if (s.includes('grand')) return 'grand';
+    return 'autre';
+  }
+
+  async function loadProducts() {
+    const cfg = window.TD_SHOP_CONFIG || {};
+    if (!window.supabase?.createClient || !cfg.supabaseUrl || !cfg.supabaseAnonKey) throw new Error('config');
+    const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    const { data, error } = await client.from('products')
+      .select('id,name,size,description,price_xof,stock,badge,image_url,position')
+      .eq('active', true)
+      .order('position', { ascending: true })
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    return data.map(p => ({
+      id: p.id,
+      name: (p.name || '').trim(),
+      cat: categoryOf(p.size),
+      size: p.size,
+      price: p.price_xof,
+      stock: p.stock,
+      img: safeUrl(p.image_url),
+      badge: (p.badge || '').trim() || (p.stock > 0 ? '' : 'Rupture'),
+      tags: `${p.size} ${p.description || ''}`,
+    }));
+  }
+
+  function renderMinPrices() {
+    document.querySelectorAll('[data-min]').forEach(el => {
+      const prices = products.filter(p => p.cat === el.dataset.min && p.price != null).map(p => p.price);
+      if (prices.length) el.textContent = fmt(Math.min(...prices));
+    });
+  }
   const cart = {};
   let filter = 'all';
 
@@ -314,33 +362,42 @@
   }
 
   function renderGrid() {
+    if (!products.length && grid.getAttribute('aria-busy') === 'true') return;
     const q = document.getElementById('search').value.trim().toLowerCase();
     const list = products.filter(p => (filter === 'all' || p.cat === filter) && (!q || (p.name + ' ' + p.tags).toLowerCase().includes(q)));
     document.getElementById('empty').classList.toggle('hidden', list.length > 0);
-    grid.innerHTML = list.map(p => `
+    grid.setAttribute('aria-busy', 'false');
+    grid.innerHTML = list.map(p => {
+      const inStock = p.stock > 0;
+      const size = sizeLabel[p.cat] || esc(p.size);
+      const waText = encodeURIComponent(`Bonjour TD-SHOP, je suis intéressé(e) par : ${p.name} (${size}, ${priceLabel(p)})`);
+      return `
       <article class="flex flex-col overflow-hidden rounded-3xl border border-line bg-cream">
         <div class="relative">
-          <img src="${p.img}" alt="${p.name}" class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <span class="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-1 text-[11px] font-semibold text-night">${p.badge}</span>
+          <img src="${esc(p.img)}" alt="${esc(p.name)}" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <span class="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-1 text-[11px] font-semibold text-night">${esc(p.badge || size)}</span>
         </div>
         <div class="flex flex-1 flex-col gap-2 p-3 sm:p-5">
-          <h3 class="font-display text-sm font-bold leading-snug sm:text-base">${p.name}</h3>
+          <h3 class="clamp-2 font-display text-sm font-bold leading-snug sm:text-base" title="${esc(p.name)}">${esc(p.name)}</h3>
           <div class="flex flex-wrap items-center justify-between gap-1">
-            <p class="font-display text-base font-extrabold text-copper sm:text-lg">${fmt(p.price)}</p>
-            <p class="flex items-center gap-1 text-xs font-medium text-wa"><span class="h-1.5 w-1.5 rounded-full bg-wa"></span>En stock</p>
+            <p class="font-display text-base font-extrabold text-copper sm:text-lg">${priceLabel(p)}</p>
+            ${inStock
+              ? '<p class="flex items-center gap-1 text-xs font-medium text-wa"><span class="h-1.5 w-1.5 rounded-full bg-wa"></span>En stock</p>'
+              : '<p class="text-xs font-medium text-muted">Rupture</p>'}
           </div>
           <div class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row">
-            <button data-add="${p.id}" class="flex-1 rounded-xl bg-copper px-3 py-2.5 text-xs font-semibold text-cream hover:bg-copper/90 sm:text-sm">Ajouter au panier</button>
-            <a href="https://wa.me/${WA}?text=${encodeURIComponent('Bonjour TD-SHOP, je suis intéressé(e) par : ' + p.name + ' (' + fmt(p.price) + ')')}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-wa/30 px-3 py-2.5 text-xs font-semibold text-wa hover:bg-wa/5 sm:text-sm" aria-label="Demander ${p.name} sur WhatsApp">WhatsApp</a>
+            <button data-add="${esc(p.id)}" ${inStock ? '' : 'disabled'} class="flex-1 rounded-xl bg-copper px-3 py-2.5 text-xs font-semibold text-cream hover:bg-copper/90 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm">Ajouter au panier</button>
+            <a href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-wa/30 px-3 py-2.5 text-xs font-semibold text-wa hover:bg-wa/5 sm:text-sm" aria-label="Demander ce modèle sur WhatsApp">WhatsApp</a>
           </div>
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
   }
 
   function renderCart() {
     const ids = Object.keys(cart);
     const count = ids.reduce((s, id) => s + cart[id], 0);
-    const total = ids.reduce((s, id) => s + cart[id] * products.find(p => p.id === id).price, 0);
+    const total = ids.reduce((s, id) => s + cart[id] * (products.find(p => p.id === id).price || 0), 0);
     document.getElementById('cartCount').textContent = count;
     document.getElementById('cartTotal').textContent = fmt(total);
     const empty = ids.length === 0;
@@ -351,15 +408,15 @@
     document.getElementById('cartItems').innerHTML = ids.map(id => {
       const p = products.find(x => x.id === id);
       return `<li class="flex items-center gap-3 rounded-2xl border border-line p-2">
-        <img src="${p.img}" alt="" class="h-16 w-16 rounded-xl object-cover" />
-        <div class="flex-1">
-          <p class="text-sm font-semibold leading-snug">${p.name}</p>
-          <p class="text-sm font-bold text-copper">${fmt(p.price)}</p>
+        <img src="${esc(p.img)}" alt="" class="h-16 w-16 rounded-xl object-cover" />
+        <div class="min-w-0 flex-1">
+          <p class="clamp-2 text-sm font-semibold leading-snug">${esc(p.name)}</p>
+          <p class="text-sm font-bold text-copper">${priceLabel(p)}</p>
         </div>
         <div class="flex items-center gap-1">
-          <button data-dec="${id}" class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Retirer un ${p.name}">−</button>
+          <button data-dec="${esc(id)}" class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Retirer un exemplaire">−</button>
           <span class="w-6 text-center text-sm font-semibold">${cart[id]}</span>
-          <button data-add="${id}" data-silent class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Ajouter un ${p.name}">+</button>
+          <button data-add="${esc(id)}" data-silent class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Ajouter un exemplaire">+</button>
         </div>
       </li>`;
     }).join('');
@@ -402,8 +459,10 @@
     err.classList.add('hidden');
     let total = 0;
     const lines = Object.keys(cart).map(id => {
-      const p = products.find(x => x.id === id); total += p.price * cart[id];
-      return `• ${cart[id]} × ${p.name} — ${fmt(p.price * cart[id])}`;
+      const p = products.find(x => x.id === id); total += (p.price || 0) * cart[id];
+      const short = p.name.length > 70 ? p.name.slice(0, 70).trim() + '…' : p.name;
+      const sub = p.price == null ? 'prix à confirmer' : fmt(p.price * cart[id]);
+      return `• ${cart[id]} × ${short} [${sizeLabel[p.cat] || p.size}] — ${sub}`;
     });
     const msg = ['Bonjour TD-SHOP, je souhaite commander :', '', ...lines, '', `Total : ${fmt(total)}`, '',
       `Nom : ${nom}`, `Téléphone : ${tel}`, `Adresse : ${adresse}`, `Paiement souhaité : ${f.get('paiement')}`, '',
@@ -411,7 +470,14 @@
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
 
-  renderTabs(); renderGrid(); renderCart();
+  renderTabs(); renderCart();
+  loadProducts()
+    .then(list => { products = list; renderMinPrices(); renderGrid(); })
+    .catch(() => {
+      grid.innerHTML = '';
+      grid.setAttribute('aria-busy', 'false');
+      document.getElementById('loadError').classList.remove('hidden');
+    });
 </script>
 </body>
 </html>
