@@ -155,6 +155,51 @@
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
+<style id="refonte-sobre">
+/* =====================================================================
+   Harmonisation avec la nouvelle page publique (décembre 2026)
+   Mêmes couleurs : jaune du logo pour l'action principale, vert profond
+   pour les liens et la sélection. Polices et textes inchangés.
+   Seule l'apparence change : aucun script ni identifiant n'est modifié.
+   ===================================================================== */
+:root{
+  --brand:#0E6E68;--brand-strong:#0A5450;--brand-soft:#EDF5F3;
+  --accent:#FEDC00;--accent-strong:#E8C700;--on-accent:#14201F;
+  --text:#14201F;--muted:#5E6E6B;--line:#E2E8E6;--line-strong:#C7D1CE;
+  --shadow:none;
+}
+
+/* ---------- Boutons : action principale en jaune ---------- */
+.btn{border-radius:10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted)}
+
+/* ---------- Connexion ---------- */
+.login-card{border-radius:16px;box-shadow:0 1px 2px rgba(20,32,31,.05)}
+.login-brand .logo{width:48px;height:48px;border-radius:11px}
+.login-brand strong{font-size:1.25rem}
+
+/* ---------- En-tête et compteurs ---------- */
+.topbar{border-top-width:4px}
+.kpi{border-radius:12px;box-shadow:none;background:var(--surface)}
+.kpi:hover{border-color:var(--brand)}
+.kpi[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);box-shadow:none}
+.kpi .n{font-size:2rem}
+
+/* ---------- Recherche et filtres regroupés dans une carte ---------- */
+.toolbar{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+/* ---------- Liste ---------- */
+.row{border-radius:12px;padding:15px 18px}
+.row:hover{border-color:var(--brand);box-shadow:none;background:var(--brand-soft)}
+.row .code{color:var(--brand-strong)}
+
+/* ---------- Fiche détaillée ---------- */
+.drawer{box-shadow:-12px 0 40px rgba(20,32,31,.2)}
+.drawer-head h2{color:var(--brand-strong)}
+dialog{border-radius:14px}
+</style>
 </head>
 <body>
   <div class="login-wrap" id="login-panel">
