@@ -602,25 +602,249 @@ dialog{border-radius:14px}
       }finally{$("refresh-button").disabled=false}
     }
 
-    /* ---------- Export Excel (CSV) ---------- */
-    function csvCell(v){
-      var s=String(v==null?"":v);
-      if(/^[=+\-@\t\r]/.test(s)&&!/^\+?[\d\s().-]+$/.test(s))s="'"+s;
-      return '"'+s.replace(/"/g,'""')+'"';
+    /* ---------- Export Excel (.xlsx) : fichier mis en forme, sans bibliothèque externe ---------- */
+    /* XLSX-START */
+    function xlEsc(s){return String(s==null?"":s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+    function xlCol(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+    function xlSerial(y,mo,d,h,mi){return Date.UTC(y,mo-1,d,h||0,mi||0)/86400000+25569}
+    function serialStamp(v){var x=new Date(v);return isNaN(x)?null:xlSerial(x.getFullYear(),x.getMonth()+1,x.getDate(),x.getHours(),x.getMinutes())}
+    function serialDay(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?xlSerial(+m[1],+m[2],+m[3]):null}
+
+    /* Mise en forme des textes (les données enregistrées ne sont pas modifiées) */
+    var ACRONYMS={AIBD:1,UCAD:1,HLM:1,BRT:1,TER:1,DDD:1,ZAC:1,CNI:1};
+    var SMALL_WORDS={de:1,du:1,des:1,la:1,le:1,les:1,et:1,"à":1,au:1,aux:1,sur:1,en:1};
+    function caseInfo(t){var l=t.replace(/[^A-Za-zÀ-ÿ]/g,"");return{up:l.length>1&&l===l.toUpperCase(),low:l.length>0&&l===l.toLowerCase()}}
+    function titleWords(t,keepAcronyms){
+      return t.toLowerCase().split(" ").map(function(w,i){
+        if(keepAcronyms&&ACRONYMS[w.toUpperCase()])return w.toUpperCase();
+        if(i>0&&SMALL_WORDS[w])return w;
+        return w.replace(/(^|[\-'’])([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()});
+      }).join(" ");
     }
+    function fixCase(text,mode){
+      var t=String(text==null?"":text).replace(/\s+/g," ").trim();
+      if(!t||t==="—")return "";
+      var c=caseInfo(t);
+      if(mode==="name")return(c.up||c.low)?t.toLowerCase().replace(/(^|[\s\-'’])([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()}):t;
+      if(mode==="place")return(c.up||c.low)?titleWords(t,true):t;
+      var s=(c.up||c.low)?t.toLowerCase():t;
+      s=s.replace(/\b(sac) a (dos|main)\b/gi,"$1 à $2");
+      return s.charAt(0).toUpperCase()+s.slice(1);
+    }
+    function phoneKey(p){var d=digits(p);if(d.indexOf("00221")===0)d=d.slice(5);else if(d.length===12&&d.indexOf("221")===0)d=d.slice(3);return d}
+    function fmtPhone(p){
+      var raw=String(p==null?"":p).trim(),d=phoneKey(raw);
+      return d.length===9?"+221 "+d.slice(0,2)+" "+d.slice(2,5)+" "+d.slice(5,7)+" "+d.slice(7):raw;
+    }
+    function pct(n,total){return total?Math.round(100*n/total)+" %":"0 %"}
+    function tally(values){
+      var m={};values.forEach(function(v){m[v]=(m[v]||0)+1});
+      return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0],"fr")});
+    }
+
+    function buildXlsx(list){
+      var N=list.length;
+      var rows=list.map(function(r){
+        var confused=r.declaration_type==="confused";
+        var hm=/^(\d{2}):(\d{2})(?::\d{2})?$/.exec(r.lost_time_slot||"");
+        var bus=String(r.bus_number||"").trim();
+        return{
+          code:String(r.tracking_code||""),recu:serialStamp(r.created_at),type:confused?"Bagage confondu":"Perdu",
+          owner:fixCase(r.owner_name,"name"),phone:fmtPhone(r.phone),desc:fixCase(r.description,"sentence"),
+          place:fixCase(r.lost_location,"place"),day:serialDay(r.lost_date),
+          hour:hm?hm[1]+":"+hm[2]:"",slot:(!hm&&r.lost_time_slot)?String(r.lost_time_slot).trim():"",
+          bus:(bus&&bus!=="—"&&bus!=="-")?bus:"Non renseigné",
+          taken:confused?"Oui"+(r.taken_description?" : "+fixCase(r.taken_description,"sentence"):""):"Non",
+          status:statusLabel(r.status),statusKey:r.status,key:phoneKey(r.phone)
+        };
+      });
+      var hasSlot=rows.some(function(x){return x.slot});
+
+      /* Chaînes partagées */
+      var sst=[],sstMap={};
+      function si(s){s=String(s);if(sstMap[s]==null){sstMap[s]=sst.length;sst.push(s)}return sstMap[s]}
+      function cell(ref,v,style){
+        if(v===null||v===undefined||v==="")return'<c r="'+ref+'" s="'+style+'"/>';
+        if(typeof v==="number")return'<c r="'+ref+'" s="'+style+'"><v>'+v+'</v></c>';
+        return'<c r="'+ref+'" s="'+style+'" t="s"><v>'+si(v)+'</v></c>';
+      }
+
+      /* Feuille 1 : tableau des déclarations */
+      var cols=[
+        ["Code",17,5,function(x){return x.code}],["Reçu le",17,3,function(x){return x.recu}],["Type",17,2,function(x){return x.type}],
+        ["Propriétaire",22,2,function(x){return x.owner}],["Téléphone",19,5,function(x){return x.phone}],
+        ["Description",30,2,function(x){return x.desc}],["Lieu",22,2,function(x){return x.place}],
+        ["Date de perte",13,4,function(x){return x.day}],["Heure précise",12,5,function(x){return x.hour}]
+      ];
+      if(hasSlot)cols.push(["Créneau horaire",18,5,function(x){return x.slot}]);
+      cols.push(["Bus",13,5,function(x){return x.bus}],["Bagage pris par erreur",26,2,function(x){return x.taken}],
+        ["Statut",20,2,function(x){return x.status}],["Numero CNI",18,5,function(){return""}]);
+      var last=xlCol(cols.length-1),total=N+1;
+      var sd='<row r="1" ht="32" customHeight="1">'+cols.map(function(c,i){return cell(xlCol(i)+"1",c[0],1)}).join("")+"</row>";
+      rows.forEach(function(x,k){
+        var rn=k+2;
+        sd+='<row r="'+rn+'">'+cols.map(function(c,i){return cell(xlCol(i)+rn,c[3](x),c[2])}).join("")+"</row>";
+      });
+      var sheet1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        +'<dimension ref="A1:'+last+total+'"/>'
+        +'<sheetViews><sheetView tabSelected="1" workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="B1" sqref="B1"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/><selection pane="bottomRight" activeCell="B2" sqref="B2"/></sheetView></sheetViews>'
+        +'<sheetFormatPr defaultRowHeight="15"/>'
+        +"<cols>"+cols.map(function(c,i){return'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c[1]+'" customWidth="1"/>'}).join("")+"</cols>"
+        +"<sheetData>"+sd+"</sheetData>"
+        +'<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>';
+      var table1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="1" name="Declarations" displayName="Declarations" ref="A1:'+last+total+'" totalsRowShown="0"><autoFilter ref="A1:'+last+total+'"/><tableColumns count="'+cols.length+'">'
+        +cols.map(function(c,i){return'<tableColumn id="'+(i+1)+'" name="'+xlEsc(c[0])+'"/>'}).join("")
+        +'</tableColumns><tableStyleInfo name="TableStyleLight1" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>';
+
+      /* Feuille 2 : analyse */
+      var recus=rows.filter(function(x){return x.statusKey==="received"}).length;
+      var perdus=rows.filter(function(x){return x.type==="Perdu"}).length;
+      var confondus=N-perdus;
+      var avecBus=rows.filter(function(x){return x.bus!=="Non renseigné"}).length;
+      var lieux=tally(rows.map(function(x){return x.place||"Non renseigné"}));
+      var bus=tally(rows.map(function(x){return x.bus}));
+      var phones=tally(rows.filter(function(x){return x.key.length>=6}).map(function(x){return x.key})).filter(function(p){return p[1]>1});
+      var concernes=phones.reduce(function(a,p){return a+p[1]},0);
+      var stat=STATUS.map(function(s){return[s[1],rows.filter(function(x){return x.statusKey===s[0]}).length]});
+
+      var cells={},heights={},merges=[];
+      function put(r,c,v,s){cells[r+","+c]=[v,s]}
+      function band(r,c1,c2,v,s,h){put(r,c1,v,s);for(var c=c1+1;c<=c2;c++)put(r,c,"",s);if(c2>c1)merges.push(xlCol(c1)+r+":"+xlCol(c2)+r);if(h)heights[r]=h}
+      function textRow(r,label,text){
+        put(r,0,label,14);band(r,1,7,text,8,Math.max(30,16*Math.ceil(text.length/95)+8));
+      }
+      var now=new Date();
+      band(1,0,7,"ANALYSE DES DÉCLARATIONS · DEM DIKK",6,36);
+      band(2,0,7,"Synthèse chiffrée de l’export du "+now.toLocaleDateString("fr-FR")+" à "+now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),12,22);
+      band(4,0,7,"INDICATEURS CLÉS",7,28);
+      var ind=[
+        [["Dossiers analysés",N,9],["Statut Reçu",recus,9],["Taux Reçu",N?recus/N:0,10]],
+        [["Type Perdu",perdus,9],["Bus renseigné",avecBus,9],["Bus manquant",N-avecBus,9]],
+        [["Lieux distincts",lieux.length,9],["Numéros partagés",phones.length,9],["Dossiers concernés",concernes,9]]
+      ];
+      ind.forEach(function(line,i){
+        var r=5+i;heights[r]=25;
+        line.forEach(function(it,j){put(r,j*3,it[0],8);put(r,j*3+1,it[1],it[2])});
+      });
+      var r0=9,rows2=Math.max(lieux.length,bus.length);
+      band(r0,0,2,"RÉPARTITION PAR LIEU",7,28);band(r0,3,5,"RÉPARTITION PAR BUS",7,28);
+      ["Lieu","Dossiers","Part"].forEach(function(h,i){put(r0+1,i,h,1)});
+      ["Bus","Dossiers","Part"].forEach(function(h,i){put(r0+1,3+i,h,1)});
+      for(var i=0;i<rows2;i++){
+        var r=r0+2+i;
+        if(lieux[i]){put(r,0,lieux[i][0],8);put(r,1,lieux[i][1],9);put(r,2,N?lieux[i][1]/N:0,10)}
+        if(bus[i]){put(r,3,bus[i][0],8);put(r,4,bus[i][1],9);put(r,5,N?bus[i][1]/N:0,10)}
+      }
+      var r1=r0+2+rows2+1;
+      band(r1,0,7,"POINTS DE VIGILANCE",7,28);
+      var manquants=N-avecBus;
+      textRow(r1+1,"Bus non renseigné",manquants?manquants+" dossier(s) sur "+N+" ("+pct(manquants,N)+") : compléter ou confirmer l’information.":"Tous les dossiers ont un bus renseigné.");
+      textRow(r1+2,"Téléphone partagé",phones.length?phones.length+" numéro(s) associé(s) à plusieurs dossiers ("+concernes+" dossiers) : vérifier s’il s’agit d’un contact commun ou de données de test.":"Aucun numéro de téléphone n’est associé à plusieurs dossiers.");
+      textRow(r1+3,"Statuts",stat.map(function(s){return s[0]+" : "+s[1]}).join(" · ")+".");
+      textRow(r1+4,"Types",perdus+" bagage(s) ou objet(s) perdu(s), "+confondus+" bagage(s) confondu(s).");
+      band(r1+6,0,7,"PÉRIMÈTRE DE L’ANALYSE",7,28);
+      textRow(r1+7,"À noter","Les pourcentages portent uniquement sur les "+N+" dossiers de cet export et ne représentent pas nécessairement l’activité globale.");
+      var maxRow=r1+7,sd2="";
+      for(var r=1;r<=maxRow;r++){
+        var line="";
+        for(var c=0;c<8;c++){var it=cells[r+","+c];if(it)line+=cell(xlCol(c)+r,it[0],it[1])}
+        if(line)sd2+='<row r="'+r+'"'+(heights[r]?' ht="'+heights[r]+'" customHeight="1"':"")+">"+line+"</row>";
+      }
+      var widths=[26,14,12,26,12,12,22,12];
+      var sheet2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        +'<dimension ref="A1:H'+maxRow+'"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'
+        +"<cols>"+widths.map(function(w,i){return'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join("")+"</cols>"
+        +"<sheetData>"+sd2+"</sheetData>"
+        +'<mergeCells count="'+merges.length+'">'+merges.map(function(m){return'<mergeCell ref="'+m+'"/>'}).join("")+"</mergeCells></worksheet>";
+
+      /* Styles */
+      var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        +'<numFmts count="3"><numFmt numFmtId="164" formatCode="dd/mm/yyyy\\ hh:mm"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/><numFmt numFmtId="166" formatCode="0\\ %"/></numFmts>'
+        +'<fonts count="4"><font><sz val="10"/><name val="Arial"/><family val="2"/></font>'
+        +'<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font>'
+        +'<font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font>'
+        +'<font><b/><sz val="10"/><name val="Arial"/><family val="2"/></font></fonts>'
+        +'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5E3B"/><bgColor indexed="64"/></patternFill></fill></fills>'
+        +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD9DEDC"/></bottom><diagonal/></border></borders>'
+        +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+        +'<cellXfs count="15">'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        +'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+        +'<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>'
+        +'<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>'
+        +'<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+        +'<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>'
+        +'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+        +'<xf numFmtId="1" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        +'<xf numFmtId="166" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center"/></xf>'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+        +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        +'<xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+        +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
+
+      var sstXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="'+sst.length+'" uniqueCount="'+sst.length+'">'
+        +sst.map(function(s){return'<si><t xml:space="preserve">'+xlEsc(s)+"</t></si>"}).join("")+"</sst>";
+      var NS='xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+      var HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+      var files=[
+        ["[Content_Types].xml",HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+          +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+          +'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+          +'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+          +'<Override PartName="/xl/tables/table1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/>'
+          +'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+          +'<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>'],
+        ["_rels/.rels",HEAD+"<Relationships "+NS+'><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+        ["xl/workbook.xml",HEAD+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="12000"/></bookViews><sheets><sheet name="Déclarations" sheetId="1" r:id="rId1"/><sheet name="Analyse" sheetId="2" r:id="rId2"/></sheets></workbook>'],
+        ["xl/_rels/workbook.xml.rels",HEAD+"<Relationships "+NS+'><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>'],
+        ["xl/worksheets/sheet1.xml",sheet1],
+        ["xl/worksheets/_rels/sheet1.xml.rels",HEAD+"<Relationships "+NS+'><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/table" Target="../tables/table1.xml"/></Relationships>'],
+        ["xl/worksheets/sheet2.xml",sheet2],
+        ["xl/tables/table1.xml",table1],
+        ["xl/styles.xml",styles],
+        ["xl/sharedStrings.xml",sstXml]
+      ];
+      return zipStore(files);
+    }
+
+    /* Archive ZIP sans compression (suffisant pour un fichier .xlsx) */
+    var CRC_TABLE=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+    function crc32(bytes){var c=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+    function zipStore(files){
+      var enc=new TextEncoder(),d=new Date();
+      var dosTime=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+      var dosDate=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+      var parts=[],central=[],offset=0;
+      function u16(v){return[v&255,(v>>>8)&255]}
+      function u32(v){return[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+      files.forEach(function(f){
+        var name=enc.encode(f[0]),data=enc.encode(f[1]),crc=crc32(data);
+        var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+        parts.push(new Uint8Array(local),name,data);
+        central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset))),name);
+        offset+=local.length+name.length+data.length;
+      });
+      var cdSize=0;central.forEach(function(p){cdSize+=p.length});
+      var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdSize),u32(offset),u16(0)));
+      var all=parts.concat(central,[end]),total=0;all.forEach(function(p){total+=p.length});
+      var out=new Uint8Array(total),pos=0;all.forEach(function(p){out.set(p,pos);pos+=p.length});
+      return out;
+    }
+    /* XLSX-END */
+
     $("export-button").addEventListener("click",function(){
       var list=filtered();
       if(!list.length){setDash("Aucun dossier à exporter.",true);return}
-      var head=["Code","Reçu le","Type","Propriétaire","Téléphone","Description","Bagage pris par erreur","Couleur","Lieu","Date de perte","Heure de la perte","Bus","Statut"];
-      var lines=[head.map(csvCell).join(";")];
-      list.forEach(function(r){
-        lines.push([r.tracking_code,fmtStamp(r.created_at),r.declaration_type==="confused"?"Bagage confondu":"Perdu",r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,fmtDate(r.lost_date),fmtTime(r.lost_time_slot),r.bus_number,statusLabel(r.status)].map(csvCell).join(";"));
-      });
-      var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
-      var a=el("a",{href:URL.createObjectURL(blob),download:"declarations-dem-dikk-"+new Date().toISOString().slice(0,10)+".csv"});
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
-      setDash(list.length+" dossier(s) exporté(s).");
+      try{
+        var blob=new Blob([buildXlsx(list)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+        var a=el("a",{href:URL.createObjectURL(blob),download:"declarations-dem-dikk-"+new Date().toISOString().slice(0,10)+".xlsx"});
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+        setDash(list.length+" dossier(s) exporté(s) au format Excel.");
+      }catch(error){setDash("Export impossible : "+(error&&error.message||"erreur inconnue"),true)}
     });
 
     loginForm.addEventListener("submit",async function(event){
