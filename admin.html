@@ -649,16 +649,15 @@ dialog{border-radius:14px}
         var hm=/^(\d{2}):(\d{2})(?::\d{2})?$/.exec(r.lost_time_slot||"");
         var bus=String(r.bus_number||"").trim();
         return{
-          code:String(r.tracking_code||""),recu:serialStamp(r.created_at),type:confused?"Bagage confondu":"Perdu",
+          recu:serialStamp(r.created_at),type:confused?"Bagage confondu":"Perdu",
           owner:fixCase(r.owner_name,"name"),phone:fmtPhone(r.phone),desc:fixCase(r.description,"sentence"),
           place:fixCase(r.lost_location,"place"),day:serialDay(r.lost_date),
-          hour:hm?hm[1]+":"+hm[2]:"",slot:(!hm&&r.lost_time_slot)?String(r.lost_time_slot).trim():"",
+          hour:hm?hm[1]+":"+hm[2]:"",
           bus:(bus&&bus!=="—"&&bus!=="-")?bus:"Non renseigné",
           taken:confused?"Oui"+(r.taken_description?" : "+fixCase(r.taken_description,"sentence"):""):"Non",
           status:statusLabel(r.status),statusKey:r.status,key:phoneKey(r.phone)
         };
       });
-      var hasSlot=rows.some(function(x){return x.slot});
 
       /* Chaînes partagées */
       var sst=[],sstMap={};
@@ -671,12 +670,11 @@ dialog{border-radius:14px}
 
       /* Feuille 1 : tableau des déclarations */
       var cols=[
-        ["Code",17,5,function(x){return x.code}],["Reçu le",17,3,function(x){return x.recu}],["Type",17,2,function(x){return x.type}],
+        ["Reçu le",17,3,function(x){return x.recu}],["Type",17,2,function(x){return x.type}],
         ["Propriétaire",22,2,function(x){return x.owner}],["Téléphone",19,5,function(x){return x.phone}],
         ["Description",30,2,function(x){return x.desc}],["Lieu",22,2,function(x){return x.place}],
         ["Date de perte",13,4,function(x){return x.day}],["Heure précise",12,5,function(x){return x.hour}]
       ];
-      if(hasSlot)cols.push(["Créneau horaire",18,5,function(x){return x.slot}]);
       cols.push(["Bus",13,5,function(x){return x.bus}],["Bagage pris par erreur",26,2,function(x){return x.taken}],
         ["Statut",20,2,function(x){return x.status}],["Numero CNI",18,5,function(){return""}]);
       var last=xlCol(cols.length-1),total=N+1;
