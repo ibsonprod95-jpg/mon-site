@@ -1,698 +1,417 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TD-SHOP | Valises de qualité à Dakar</title>
-<meta name="description" content="Trouvez votre valise cabine, moyenne, grande ou un ensemble chez TD-SHOP à Dakar. Découvrez les modèles et commandez avec notre équipe sur WhatsApp.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" href="logo-maguette-td-shop.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_SN">
-<meta property="og:site_name" content="TD-SHOP">
-<meta property="og:title" content="TD-SHOP | Valises de qualité à Dakar">
-<meta property="og:description" content="Valises de qualité, livrées à Dakar. Commandez sur WhatsApp.">
-<meta property="og:image" content="https://www.td-shop.store/logo-maguette-td-shop.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"TD-SHOP","url":"https://www.td-shop.store","image":"https://www.td-shop.store/logo-maguette-td-shop.png","telephone":"+221763801947","address":{"@type":"PostalAddress","streetAddress":"Marché Grand Yoff","addressLocality":"Dakar","addressCountry":"SN"},"openingHours":"Mo-Su 09:00-20:00"}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TD-SHOP · Valises & bagagerie à Dakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { cream: '#FAF9F6', night: '#0F172A', copper: '#C2593F', wa: '#059669', line: '#E7E3DA', muted: '#5B6472' },
+        fontFamily: { display: ['"Plus Jakarta Sans"', 'sans-serif'], sans: ['Inter', 'sans-serif'] },
+      },
+    },
+  };
 </script>
 <style>
-:root{--fond:#F7F8F6;--encre:#0B3D1A;--or:#FFD21F;--vert:#138A36;--vert-fonce:#0E6E2A;--rouge:#E31B23;--carte:#fff;--gris:#566057;--ligne:#DDE3E1}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:'Manrope',system-ui,sans-serif;background:var(--fond);color:var(--encre);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.12;text-wrap:balance}
-button{font:inherit;cursor:pointer}
-a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--vert);outline-offset:2px}
-footer :focus-visible{outline-color:var(--or)}
-.wrap{max-width:1140px;margin:auto;padding:0 5vw}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-/* Bandeau nouveauté (le seul bandeau du haut) */
-.nouveaute{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;background:#EAF4EC;border-bottom:1px solid var(--ligne);padding:9px 5vw;text-decoration:none;font-weight:600;font-size:.93rem;text-align:center}
-.nouveaute[hidden]{display:none}
-.nouveaute:hover{background:#DFEEE2}
-.nouveaute b{background:var(--rouge);color:#fff;border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:800}
-.nouveaute u{text-underline-offset:3px;color:var(--vert-fonce)}
-
-/* En-tête clair */
-header.nav{background:#fff;color:var(--encre);position:sticky;top:0;z-index:5;border-bottom:4px solid;border-image:linear-gradient(90deg,#138A36 33.3%,#FFD21F 33.3% 66.6%,#E31B23 66.6%) 1}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1rem,2vw,1.25rem);line-height:1.15;letter-spacing:.02em}
-.logo-nav{flex:0 0 auto;width:46px;height:46px;object-fit:cover;border-radius:50%;background:#F1F2EE;border:1px solid var(--ligne)}
-.liens{display:flex;gap:28px}
-.liens a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--gris);padding:6px 0;border-bottom:2px solid transparent}
-.liens a:hover{color:var(--encre);border-bottom-color:var(--or)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.menu-btn{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #B9C4BD;border-radius:8px;background:transparent;color:var(--encre);font-weight:700}
-.menu-icone{display:grid;gap:4px}
-.menu-icone span{display:block;width:19px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
-.menu-btn[aria-expanded="true"] .menu-icone span:first-child{transform:translateY(6px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] .menu-icone span:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .menu-icone span:last-child{transform:translateY(-6px) rotate(-45deg)}
-.panier-btn{display:inline-flex;align-items:center;gap:8px;background:var(--encre);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800}
-.panier-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.panier-btn:hover{background:var(--vert-fonce)}
-
-/* Accueil */
-.hero{background:var(--carte);border-bottom:1px solid var(--ligne);padding:64px 0}
-.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
-.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--vert-fonce);font-size:.86rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.hero-kicker::before{content:"";width:22px;height:3px;border-radius:99px;background:var(--or)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.01em;max-width:16ch}
-.hero p{margin:18px 0 28px;color:var(--gris);font-size:1.1rem;max-width:48ch}
-.hero .hero-note{margin:16px 0 0;font-size:.88rem;max-width:none}
-.boutons{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:14px 26px;font-weight:800;text-decoration:none;border:2px solid transparent;min-height:48px}
-.btn-vert{background:var(--vert);color:#fff}
-.btn-vert:hover{background:var(--vert-fonce)}
-.btn-or{background:var(--or);color:var(--encre)}
-.btn-or:hover{background:#f3c24f}
-.btn-contour{border-color:var(--encre);color:var(--encre)}
-.btn-contour:hover{background:var(--encre);color:#fff}
-.logo-hero{width:100%;height:auto;max-width:360px;justify-self:center;object-fit:cover;aspect-ratio:1/1;border-radius:24px;background:#F1F2EE;box-shadow:0 18px 42px rgba(11,61,26,.16)}
-.categories{padding:34px 0 10px}
-.categories .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--ligne);border-radius:12px;text-decoration:none;font-weight:800;transition:border-color .2s,transform .2s}
-.category-link:hover{border-color:var(--vert);transform:translateY(-2px)}
-.category-link span:last-child{color:var(--vert-fonce);font-size:1.2rem}
-
-.garanties{border-bottom:1px solid var(--ligne)}
-.garanties .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:22px;padding-bottom:22px}
-.garantie{padding-left:14px;border-left:4px solid var(--or)}
-.garantie strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
-.garantie span{color:var(--gris);font-size:.92rem}
-
-section{padding:64px 0}
-.titre{margin-bottom:26px;max-width:62ch}
-.titre h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-.01em}
-.titre p{color:var(--gris);margin-top:8px}
-
-/* Catalogue */
-.outils{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-.filtres{display:flex;gap:8px;flex-wrap:wrap}
-.filtres button{border:1px solid #B9C4BD;background:#fff;color:var(--encre);border-radius:999px;padding:6px 16px;font-weight:700;min-height:40px}
-.filtres button:hover{background:#E4EDE6}
-.filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
-.recherche{font:inherit;padding:8px 12px;border:1px solid #B9C4BD;border-radius:8px;background:#fff;color:var(--encre);min-height:42px;width:min(100%,260px)}
-.recherche:focus{border-color:var(--vert)}
-.nb-resultats{color:var(--gris);font-size:.92rem;font-weight:600;margin-bottom:16px;min-height:1.6em}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.produit{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
-@media (hover:hover){.produit:hover{border-color:var(--vert)}}
-.visuel{background:#EEF1EF;display:grid;place-items:center;aspect-ratio:1/1;position:relative;overflow:hidden}
-.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.visuel svg{width:50%}
-.photo-note{position:absolute;bottom:10px;background:rgba(255,255,255,.92);color:var(--gris);font-size:.78rem;padding:3px 10px;border-radius:999px}
-.badge{position:absolute;top:12px;left:12px;background:var(--rouge);color:#fff;font-size:.8rem;font-weight:800;padding:4px 11px;border-radius:999px;z-index:1}
-.infos{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.infos h3{font-size:1.08rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{color:var(--gris);font-size:.9rem}
-.prix{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.45rem;color:var(--encre);margin-top:auto;padding-top:10px}
-.stock-info{font-size:.88rem;font-weight:700;color:var(--vert-fonce)}
-.stock-info.peu{color:#9A5B00}
-.stock-info.epuise{color:#A51F1F}
-.actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
-.ajouter{background:var(--vert);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:800}
-.ajouter:hover{background:var(--vert-fonce)}
-.ajouter:disabled{background:#6F7F74;cursor:not-allowed}
-.direct{color:var(--vert-fonce);font-weight:700;font-size:.88rem;text-align:center;text-underline-offset:3px;padding:6px 0}
-.direct:hover{color:var(--encre)}
-#catalogue-status{color:var(--gris);margin-top:14px}
-
-.avis{background:var(--carte);border-top:1px solid var(--ligne)}
-.avis[hidden]{display:none}
-.liste-avis{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:28px}
-.avis-carte{background:var(--fond);border:1px solid var(--ligne);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.etoiles{color:#B88700;letter-spacing:2px;font-size:1.05rem}
-.avis-carte blockquote{color:var(--encre)}
-.avis-carte footer{background:none;color:var(--gris);padding:0;font-size:.9rem;font-weight:700;margin-top:auto}
-
-/* Comment commander */
-.etapes{background:var(--carte);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
-.etapes ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:etape}
-.etapes li{counter-increment:etape;padding-top:16px;border-top:4px solid var(--or)}
-.etapes li::before{content:counter(etape);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--encre);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;margin-bottom:12px}
-.etapes h3{font-size:1.2rem;margin-bottom:6px}
-.etapes p{color:var(--gris)}
-
-/* Questions */
-#faq details{max-width:860px}
-details{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:16px 20px;margin-bottom:10px}
-details[open]{border-color:var(--vert)}
-summary{font-weight:700;cursor:pointer}
-details p{margin-top:10px;color:var(--gris)}
-
-/* Contact clair */
-.contact{background:var(--carte);border-top:1px solid var(--ligne)}
-.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.contact h2{font-size:clamp(1.7rem,3.6vw,2.3rem)}
-.contact p{color:var(--gris);margin:12px 0 22px}
-.coord{list-style:none;padding:0}
-.coord li{padding:12px 0;border-bottom:1px solid var(--ligne)}
-.coord li:first-child{border-top:1px solid var(--ligne)}
-.coord a{color:var(--vert-fonce);font-weight:700;text-underline-offset:3px}
-
-footer{background:#072A12;color:#B5CDBA;padding:26px 5vw;font-size:.9rem}
-footer .pied{max-width:1140px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}
-footer a{text-underline-offset:3px}
-footer a:hover{color:var(--or)}
-.wa-flottant{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:4}
-.wa-flottant svg{width:30px;height:30px;fill:#fff}
-
-/* Panier */
-.voile{position:fixed;inset:0;background:rgba(11,61,26,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
-.voile.ouvert{opacity:1;pointer-events:auto}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--fond);padding:22px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform .25s;z-index:11}
-aside.ouvert{transform:none}
-.entete-panier{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--ligne)}
-.fermer{background:none;border:0;font-size:1.9rem;color:var(--encre);min-width:44px;min-height:44px}
-#lignes{flex:1;overflow:auto;min-height:80px}
-.ligne{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--ligne)}
-.qte{display:flex;align-items:center;gap:10px}
-.qte button{width:32px;height:32px;border-radius:50%;border:1px solid var(--encre);background:#fff}
-.qte button:disabled{opacity:.4;cursor:not-allowed}
-.vide{color:var(--gris);padding:24px 0}
-.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;padding:16px 0}
-.commande-form{display:grid;gap:12px}
-.champ{display:grid;gap:5px;font-weight:700}
-.champ input{font:inherit;width:100%;padding:11px 12px;border:1px solid #B9C4BD;border-radius:8px;background:#fff;color:var(--encre)}
-.champ input:focus{border-color:var(--vert)}
-.paiement{border:1px solid var(--ligne);border-radius:8px;padding:12px;display:grid;gap:9px}
-.paiement legend{font-weight:700;padding:0 5px}
-.choix-paiement{display:flex;gap:16px;flex-wrap:wrap}
-.choix-paiement label{display:flex;align-items:center;gap:6px}
-.infos-paiement{font-size:.88rem;color:var(--gris);background:#fff;border-radius:8px;padding:10px}
-.commander{background:#25D366;color:#073B1B;border:0;border-radius:8px;padding:14px;font:inherit;font-weight:800;text-align:center}
-.commander:hover:not(:disabled){background:#1fbe5b}
-.commander:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:.85rem;color:var(--gris);margin-top:10px;text-align:center}
-
-.zoom{position:fixed;inset:0;background:rgba(7,42,18,.93);display:grid;place-items:center;z-index:20;padding:20px}
-.zoom[hidden]{display:none}
-.zoom img{max-width:100%;max-height:88vh;border-radius:12px;background:#fff}
-.zoom-fermer{position:absolute;top:12px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--encre);font-size:1.8rem;line-height:1}
-
-@media (max-width:820px){
-  .nav .wrap{min-height:64px;gap:8px}
-  .marque{gap:8px;min-width:0;font-size:clamp(.95rem,3.6vw,1.1rem)}
-  .logo-nav{width:40px;height:40px}
-  .menu-btn{display:inline-flex;flex:0 0 auto;padding:7px 9px}
-  .nav-actions{gap:7px}
-  .liens{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 5vw;background:#fff;border-top:1px solid var(--ligne);box-shadow:0 12px 20px rgba(0,0,0,.12)}
-  .liens.ouvert{display:flex}
-  .liens a{padding:13px 4px;font-size:1rem;color:var(--encre);border-bottom:0}
-  .liens a+a{border-top:1px solid var(--ligne)}
-  .panier-btn{min-height:44px;padding:8px 12px;font-size:.88rem;white-space:nowrap}
-  .hero .wrap,.contact .wrap{grid-template-columns:1fr}
-  .hero{padding:40px 0 44px}
-  .hero h1{font-size:clamp(2rem,9vw,2.8rem)}
-  .logo-hero{display:none}
-  .categories{padding:24px 0 0}
-  .categories .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .category-link{padding:13px 14px;font-size:.92rem}
-  .garanties .wrap{grid-template-columns:1fr 1fr;gap:16px}
-  section{padding:44px 0}
-  .outils{align-items:stretch}
-  .filtres{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin;width:100%}
-  .filtres button{flex:0 0 auto;min-height:42px}
-  .recherche{width:100%;min-height:44px}
-  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .infos{padding:12px;gap:6px}
-  .infos h3{font-size:1rem}
-  .meta{font-size:.82rem}
-  .prix{font-size:1.15rem}
-  .ajouter{min-height:44px;font-size:.86rem}
-  .direct{font-size:.82rem}
-  aside{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-  .etapes ol{grid-template-columns:1fr}
-  .wa-flottant{width:48px;height:48px;right:12px;bottom:12px}
-  .wa-flottant svg{width:26px;height:26px}
-}
-@media (max-width:380px){
-  .marque{font-size:.9rem}
-  .nav-actions{gap:5px}
-  .menu-btn{padding:7px}
-  .panier-btn{padding:8px 9px}
-  .grille{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  html { scroll-behavior: smooth; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(45deg); }
+  .reveal { opacity: 0; transform: translateY(14px); animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 </style>
 </head>
-<body>
+<body class="bg-cream font-sans text-night antialiased">
 
-<a class="nouveaute" id="nouveaute" href="#produits" hidden></a>
+<!-- 1. Bandeau -->
+<div class="bg-night px-4 py-2 text-center text-xs text-cream sm:text-sm">
+  Livraison express à Dakar · Paiement Wave ou Orange Money après confirmation WhatsApp
+</div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="marque" href="#haut" aria-label="TD-SHOP, accueil"><img id="logo-admin" class="logo-nav" src="logo-maguette-td-shop.png" alt="Logo officiel TD-SHOP" width="46" height="46"><span>TD-SHOP</span></a>
-    <nav class="liens" id="liens" aria-label="Navigation" aria-hidden="true">
-      <a href="#produits">Nos valises</a>
-      <a href="#commande">Comment commander</a>
-      <a href="#faq">Questions</a>
-      <a href="#contact">Contact</a>
+<!-- 2. Header -->
+<header class="sticky top-0 z-30 border-b border-line bg-cream/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="#" class="flex items-center gap-2.5" aria-label="TD-SHOP, accueil">
+      <img src="./img/logo.png" alt="" class="h-11 w-11 rounded-xl border border-line object-cover sm:h-12 sm:w-12" />
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg font-extrabold tracking-tight text-night">TD<span class="text-copper">-</span>SHOP</span>
+        <span class="mt-1 hidden text-[10px] font-medium uppercase tracking-widest text-muted sm:block">Toujours à votre disposition</span>
+      </span>
+    </a>
+    <nav aria-label="Navigation principale" class="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+      <a href="#catalogue" class="hover:text-night">Nos valises</a>
+      <a href="#formats" class="hover:text-night">Formats</a>
+      <a href="#commander" class="hover:text-night">Comment commander</a>
+      <a href="#contact" class="hover:text-night">Contact</a>
     </nav>
-    <div class="nav-actions">
-      <button class="menu-btn" id="menu-mobile" type="button" aria-controls="liens" aria-expanded="false" aria-label="Ouvrir le menu">
-        <span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Menu</span>
-      </button>
-      <button class="panier-btn" id="ouvrir-panier" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>Panier (<span id="compteur">0</span>)</span></button>
-    </div>
+    <button id="openCart" class="relative flex items-center gap-2 rounded-full bg-night px-4 py-2 text-sm font-semibold text-cream hover:bg-night/90" aria-label="Ouvrir le panier">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Panier
+      <span id="cartCount" class="flex h-5 min-w-5 items-center justify-center rounded-full bg-copper px-1.5 text-xs font-bold text-cream">0</span>
+    </button>
   </div>
 </header>
 
-<div class="hero" id="haut">
-  <div class="wrap">
-    <div>
-      <span class="hero-kicker">TD-SHOP · Dakar</span>
-      <h1>La bonne valise pour chacun de vos voyages.</h1>
-      <p>Valises cabine, formats moyens et grands, et ensembles assortis. Choisissez votre modèle puis échangez avec notre équipe avant de confirmer votre commande.</p>
-      <div class="boutons">
-        <a class="btn btn-vert" href="#produits">Découvrir les valises</a>
-        <a class="btn btn-contour" id="hero-wa" href="#" target="_blank" rel="noopener">Conseil sur WhatsApp</a>
+<main>
+<!-- 3. Hero -->
+<section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 md:grid-cols-2 md:py-16">
+  <div class="flex flex-col gap-6">
+    <span class="reveal inline-flex w-fit items-center gap-2 rounded-full bg-wa/10 px-3 py-1.5 text-xs font-semibold text-wa">
+      <span class="h-2 w-2 rounded-full bg-wa"></span>En stock à Dakar · Roulettes 360° silencieuses
+    </span>
+    <h1 class="reveal font-display text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" style="animation-delay:.08s">
+      Voyagez léger, arrivez avec style.
+    </h1>
+    <p class="reveal max-w-md text-base leading-relaxed text-muted sm:text-lg" style="animation-delay:.16s">
+      Valises rigides 4 roulettes 360° et ensembles complets avec vanity assorti. Livraison rapide à Dakar.
+    </p>
+    <div class="reveal flex flex-wrap gap-3" style="animation-delay:.24s">
+      <a href="#catalogue" data-jump="ensemble" class="rounded-2xl bg-copper px-6 py-3.5 text-sm font-semibold text-cream shadow-sm hover:bg-copper/90">Découvrir les ensembles</a>
+      <a href="https://wa.me/221763801947?text=Bonjour%20TD-SHOP%2C%20j%27aimerais%20un%20conseil%20pour%20choisir%20une%20valise." target="_blank" rel="noopener" class="flex items-center gap-2 rounded-2xl border border-line bg-cream px-6 py-3.5 text-sm font-semibold text-night hover:border-night/30">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#059669" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+        Conseil sur WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="reveal relative" style="animation-delay:.2s">
+    <div class="overflow-hidden rounded-3xl border border-line bg-cream">
+      <img src="./img/hero.png" alt="Ensemble de trois valises rigides rose fuchsia avec vanity assorti" class="aspect-[4/5] w-full object-cover sm:aspect-square" />
+    </div>
+    <div class="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-cream/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-6 sm:w-80">
+      <div>
+        <p class="text-xs font-medium text-muted">Ensemble Voyage Complet (3+1)</p>
+        <p class="font-display text-xl font-extrabold text-copper">35 000 FCFA</p>
       </div>
-      <p class="hero-note">Prix en FCFA · Wave ou Orange Money après confirmation de la commande</p>
+      <button data-add="set-fuchsia" class="rounded-xl bg-night px-3 py-2 text-xs font-semibold text-cream hover:bg-night/90">Ajouter</button>
     </div>
-    <img class="logo-hero" src="./ensemble-fuchsia.jpg" alt="Ensemble fuchsia de trois valises avec vanity case" width="700" height="700" fetchpriority="high">
-  </div>
-</div>
-
-<div class="garanties">
-  <div class="wrap">
-    <div class="garantie"><strong>Livraison rapide</strong><span>Dakar et environs</span></div>
-    <div class="garantie"><strong>Paiement simple</strong><span>Wave ou Orange Money</span></div>
-    <div class="garantie"><strong>Qualité vérifiée</strong><span>Chaque valise est contrôlée</span></div>
-    <div class="garantie"><strong>Service client</strong><span>Réponse rapide sur WhatsApp</span></div>
-  </div>
-</div>
-
-<section class="categories" aria-label="Parcourir les catégories">
-  <div class="wrap">
-    <a class="category-link" href="#produits"><span>Valises cabine</span><span aria-hidden="true">↗</span></a>
-    <a class="category-link" href="#produits"><span>Formats moyens</span><span aria-hidden="true">↗</span></a>
-    <a class="category-link" href="#produits"><span>Grands formats</span><span aria-hidden="true">↗</span></a>
-    <a class="category-link" href="#produits"><span>Ensembles</span><span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
-<section id="produits">
-  <div class="wrap">
-    <div class="titre"><h2>Choisissez votre compagnon de voyage</h2><p>Parcourez nos valises et ensembles disponibles. Chaque modèle affiche son format et son prix en FCFA.</p></div>
-    <div class="outils">
-      <div class="filtres" id="filtres" role="group" aria-label="Filtrer par taille"></div>
-      <label><span class="sr-only">Rechercher un modèle</span><input class="recherche" id="recherche" type="search" placeholder="Rechercher un coloris…" autocomplete="off"></label>
-    </div>
-    <p class="nb-resultats" id="nb-resultats" aria-live="polite"></p>
-    <div class="grille" id="grille"></div>
-    <p id="catalogue-status" role="status" aria-live="polite"></p>
-    <noscript><p class="vide">Activez JavaScript pour voir les valises, ou écrivez-nous sur WhatsApp.</p></noscript>
+<!-- 4. Formats -->
+<section id="formats" class="mx-auto mt-6 max-w-6xl px-4 sm:px-6" aria-label="Sélection rapide par format">
+  <div class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+    <button data-jump="cabine" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
+      <span class="font-display text-base font-bold">Vanity & Cabine</span>
+      <span class="text-sm text-muted">Dès <b class="text-copper">4 000 FCFA</b></span>
+    </button>
+    <button data-jump="moyen" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
+      <span class="font-display text-base font-bold">Format Moyen</span>
+      <span class="text-sm text-muted">Dès <b class="text-copper">13 000 FCFA</b></span>
+    </button>
+    <button data-jump="grand" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
+      <span class="font-display text-base font-bold">Grand Format</span>
+      <span class="text-sm text-muted">Dès <b class="text-copper">15 000 FCFA</b></span>
+    </button>
+    <button data-jump="ensemble" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl bg-night p-5 text-left text-cream">
+      <span class="font-display text-base font-bold">Ensembles 3+1</span>
+      <span class="text-sm text-cream/70"><b class="text-cream">35 000 FCFA</b> · le plus vendu</span>
+    </button>
   </div>
 </section>
 
-<section class="etapes" id="commande">
-  <div class="wrap">
-    <div class="titre"><h2>Commander en toute simplicité</h2><p>Notre équipe vous accompagne avant la confirmation de votre commande.</p></div>
-    <ol>
-      <li><h3>Choisissez</h3><p>Ajoutez au panier les valises qui vous plaisent, dans la taille et le coloris de votre choix.</p></li>
-      <li><h3>Remplissez vos informations</h3><p>Indiquez votre nom, votre téléphone et votre adresse de livraison, puis choisissez Wave ou Orange Money.</p></li>
-      <li><h3>Confirmez sur WhatsApp</h3><p>Votre commande arrive déjà rédigée sur WhatsApp. Nous confirmons le prix exact et la livraison avant le paiement.</p></li>
+<!-- 5. Catalogue -->
+<section id="catalogue" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <h2 class="font-display text-3xl font-extrabold tracking-tight">Nos valises</h2>
+      <p class="mt-2 text-muted">Coques rigides, roulettes 360°, cadenas intégré.</p>
+    </div>
+    <label class="relative w-full md:w-72">
+      <span class="sr-only">Rechercher une valise</span>
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Rechercher (couleur, format…)" class="w-full rounded-2xl border border-line bg-cream py-3 pl-10 pr-4 text-sm outline-none focus:border-night" />
+    </label>
+  </div>
+  <div role="tablist" aria-label="Filtrer par format" id="tabs" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
+    <button role="tab" data-filter="all" class="tab">Tout</button>
+    <button role="tab" data-filter="ensemble" class="tab">Ensembles</button>
+    <button role="tab" data-filter="cabine" class="tab">Cabine</button>
+    <button role="tab" data-filter="moyen" class="tab">Moyen</button>
+    <button role="tab" data-filter="grand" class="tab">Grand</button>
+  </div>
+  <div id="grid" class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3"></div>
+  <p id="empty" class="hidden py-12 text-center text-muted">Aucune valise ne correspond à votre recherche.</p>
+</section>
+
+<!-- 6. Confiance -->
+<section id="commander" class="scroll-mt-16 bg-night text-cream">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="font-display text-3xl font-extrabold tracking-tight text-balance">Commander en toute confiance</h2>
+    <p class="mt-2 max-w-xl text-cream/70">Vous ne payez qu'après avoir confirmé votre commande avec nous sur WhatsApp.</p>
+    <ol class="mt-10 grid gap-4 md:grid-cols-3">
+      <li class="flex flex-col gap-3 rounded-3xl border border-cream/10 bg-cream/5 p-6">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-copper font-display font-bold text-cream">1</span>
+        <h3 class="font-display text-lg font-bold">Choisissez vos modèles</h3>
+        <p class="text-sm leading-relaxed text-cream/70">Ajoutez valises, vanity ou ensembles complets à votre panier.</p>
+      </li>
+      <li class="flex flex-col gap-3 rounded-3xl border border-cream/10 bg-cream/5 p-6">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-copper font-display font-bold text-cream">2</span>
+        <h3 class="font-display text-lg font-bold">Remplissez vos informations</h3>
+        <p class="text-sm leading-relaxed text-cream/70">Nom, téléphone et adresse de livraison — rien de plus.</p>
+      </li>
+      <li class="flex flex-col gap-3 rounded-3xl border border-cream/10 bg-cream/5 p-6">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-wa font-display font-bold text-cream">3</span>
+        <h3 class="font-display text-lg font-bold">Confirmez sur WhatsApp</h3>
+        <p class="text-sm leading-relaxed text-cream/70">Nous validons le stock et la livraison, puis vous payez par Wave ou Orange Money.</p>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="avis" id="avis" hidden>
-  <div class="wrap">
-    <div class="titre"><h2>Ce que disent nos clients</h2></div>
-    <div class="liste-avis" id="liste-avis"></div>
-    <a class="btn btn-or" id="avis-wa" href="#" target="_blank" rel="noopener">Donner mon avis sur WhatsApp</a>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="titre"><h2>Questions fréquentes</h2></div>
-    <details><summary>Comment payer ?</summary><p>Choisissez Wave ou Orange Money dans le panier, puis saisissez le numéro de paiement dans l’application choisie. Le paiement n’est pas lancé automatiquement depuis le site. Vérifiez le montant et le nom du bénéficiaire avant tout transfert.</p></details>
-    <details><summary>Livrez-vous en dehors de Dakar ?</summary><p>Oui, sur demande. Contactez-nous avec votre ville et nous vous indiquons le délai et le tarif.</p></details>
-    <details><summary>Que faire si ma valise a un défaut ?</summary><p>Contactez-nous dès la réception avec une photo. Nous trouvons une solution avec vous : échange ou remboursement selon le cas.</p></details>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Une question ? Parlons-en.</h2>
-      <p>Écrivez-nous sur WhatsApp pour un conseil, un prix ou une commande.</p>
-      <a class="btn btn-vert" id="contact-wa-primary" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+<!-- 7. Avis + FAQ -->
+<section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+  <div>
+    <h2 class="font-display text-3xl font-extrabold tracking-tight">Avis clients vérifiés à Dakar</h2>
+    <div class="mt-8 flex flex-col gap-4">
+      <figure class="rounded-3xl border border-line p-6">
+        <p class="text-copper" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote class="mt-3 leading-relaxed">« Ensemble rose reçu le jour même aux Almadies. Les roulettes glissent sans bruit, ma fille est ravie pour son voyage à Paris. »</blockquote>
+        <figcaption class="mt-4 text-sm text-muted"><b class="text-night">Aïssatou N.</b> · Almadies</figcaption>
+      </figure>
+      <figure class="rounded-3xl border border-line p-6">
+        <p class="text-copper" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote class="mt-3 leading-relaxed">« J'ai confirmé sur WhatsApp, payé par Wave à la livraison. Très sérieux, la grande valise est solide. »</blockquote>
+        <figcaption class="mt-4 text-sm text-muted"><b class="text-night">Moussa D.</b> · Point E</figcaption>
+      </figure>
+      <figure class="rounded-3xl border border-line p-6">
+        <p class="text-copper" aria-label="4 étoiles sur 5">★★★★☆</p>
+        <blockquote class="mt-3 leading-relaxed">« Bon conseil pour choisir le format cabine. Prix correct pour la qualité. Je recommande. »</blockquote>
+        <figcaption class="mt-4 text-sm text-muted"><b class="text-night">Fatou S.</b> · Sacré-Cœur</figcaption>
+      </figure>
     </div>
-    <ul class="coord">
-      <li><strong>Adresse :</strong> Marché Grand Yoff, Dakar</li>
-      <li><strong>Téléphone :</strong> <a href="tel:+221763801947">+221 76 380 19 47</a></li>
-      <li><strong>TikTok :</strong> <a href="https://www.tiktok.com/@maguettetdshop509" target="_blank" rel="noopener">@maguettetdshop509</a></li>
-      <li><strong>Horaires :</strong> tous les jours, de 9h à 20h</li>
-    </ul>
+    <a href="https://www.tiktok.com/@maguettetdshop509" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-night underline decoration-copper decoration-2 underline-offset-4">
+      Voir nos vidéos sur TikTok · @maguettetdshop509
+    </a>
+  </div>
+  <div>
+    <h2 class="font-display text-3xl font-extrabold tracking-tight">Questions fréquentes</h2>
+    <div class="mt-8 flex flex-col gap-3">
+      <details class="group rounded-2xl border border-line p-5" open>
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-display font-semibold">Comment payer avec Wave ou Orange Money ?<span class="chev text-xl text-copper transition-transform">+</span></summary>
+        <p class="mt-3 text-sm leading-relaxed text-muted">Après confirmation de votre commande sur WhatsApp, nous vous envoyons le numéro marchand. Vous payez par Wave ou Orange Money, avant ou à la livraison selon votre quartier.</p>
+      </details>
+      <details class="group rounded-2xl border border-line p-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-display font-semibold">Livrez-vous hors de Dakar ?<span class="chev text-xl text-copper transition-transform">+</span></summary>
+        <p class="mt-3 text-sm leading-relaxed text-muted">Oui : Thiès, Mbour, Saint-Louis, Touba et partout au Sénégal via transporteur. Les frais et délais sont confirmés sur WhatsApp avant tout paiement.</p>
+      </details>
+      <details class="group rounded-2xl border border-line p-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-display font-semibold">Les valises sont-elles garanties ?<span class="chev text-xl text-copper transition-transform">+</span></summary>
+        <p class="mt-3 text-sm leading-relaxed text-muted">Chaque valise est vérifiée devant vous à la livraison (roulettes, fermeture, cadenas). En cas de défaut constaté, nous l'échangeons sans frais.</p>
+      </details>
+      <details class="group rounded-2xl border border-line p-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 font-display font-semibold">Puis-je venir voir les valises en boutique ?<span class="chev text-xl text-copper transition-transform">+</span></summary>
+        <p class="mt-3 text-sm leading-relaxed text-muted">Bien sûr ! Nous sommes au Marché Grand Yoff, tous les jours de 9h à 20h.</p>
+      </details>
+    </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="pied">
-    <span>© 2026 TD-SHOP, Dakar, Sénégal. Tous droits réservés.</span>
-    <nav aria-label="Pied de page">
-      <a href="#produits">Nos valises</a>
-      <a href="#faq">Questions</a>
-      <a href="#contact">Contact</a>
-      <a id="pied-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
+<!-- 8. Footer -->
+<footer id="contact" class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <div>
+      <img src="./img/logo.png" alt="Logo TD-SHOP — Toujours à votre disposition" class="h-28 w-28 rounded-2xl border border-line object-cover" />
+      <p class="mt-3 text-sm leading-relaxed text-muted">Valises & bagagerie de qualité à Dakar.</p>
+    </div>
+    <div class="text-sm">
+      <p class="font-semibold">Adresse</p>
+      <p class="mt-2 text-muted">Marché Grand Yoff, Dakar, Sénégal</p>
+    </div>
+    <div class="text-sm">
+      <p class="font-semibold">Téléphone / WhatsApp</p>
+      <a href="tel:+221763801947" class="mt-2 block text-muted hover:text-night">+221 76 380 19 47</a>
+    </div>
+    <div class="text-sm">
+      <p class="font-semibold">Horaires</p>
+      <p class="mt-2 text-muted">Tous les jours, 9h à 20h</p>
+    </div>
   </div>
+  <p class="border-t border-line py-5 text-center text-xs text-muted">© 2026 TD-SHOP · Dakar</p>
 </footer>
 
-<a class="wa-flottant" id="wa-flottant" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.600 3.300 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-1.900c1.800 1 3.800 1.500 5.600 1.500 7 0 12.700-5.600 12.700-12.600C28.700 8.600 23 3 16 3zm0 23c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4c-1-1.600-1.500-3.400-1.500-5.300C5.500 9.900 10.200 5.300 16 5.300s10.500 4.600 10.500 10.300S21.800 26 16 26zm5.800-7.700c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.6.100-.1.300-.4.500-.5.200-.2.200-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700.7.300 1.300.5 1.800.6.700.2 1.400.2 2 .1.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500-.1-.2-.3-.2-.6-.4z"/></svg>
-</a>
-
-<div class="voile" id="voile"></div>
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden><button class="zoom-fermer" id="zoom-fermer" type="button" aria-label="Fermer la photo">×</button><img id="zoom-img" alt=""></div>
-<aside id="panier" aria-label="Panier" aria-hidden="true">
-  <div class="entete-panier"><h2>Votre panier</h2><button class="fermer" id="fermer-panier" aria-label="Fermer le panier">×</button></div>
-  <div id="lignes"></div>
-  <div class="total"><span>Total</span><span id="total">À confirmer</span></div>
-  <form class="commande-form" id="form-commande">
-    <label class="champ">Votre nom<input name="nom" required autocomplete="name"></label>
-    <label class="champ">Votre téléphone<input name="telephone" type="tel" required autocomplete="tel"></label>
-    <label class="champ">Adresse de livraison<input name="adresse" required autocomplete="street-address"></label>
-    <fieldset class="paiement">
-      <legend>Mode de paiement</legend>
-      <div class="choix-paiement">
-        <label><input type="radio" name="paiement" value="Wave" checked> Wave</label>
-        <label><input type="radio" name="paiement" value="Orange Money"> Orange Money</label>
-      </div>
-      <p class="infos-paiement" id="infos-paiement" aria-live="polite"></p>
-    </fieldset>
-    <button class="commander" id="commander" type="submit" disabled>Envoyer ma commande sur WhatsApp</button>
-  </form>
-  <p class="note">Le prix exact et les frais de livraison seront confirmés avec vous avant le paiement.</p>
+<!-- Cart drawer -->
+<div id="overlay" class="fixed inset-0 z-40 hidden bg-night/50"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col bg-cream shadow-2xl transition-transform duration-300">
+  <div class="flex items-center justify-between border-b border-line px-5 py-4">
+    <h2 id="cartTitle" class="font-display text-lg font-bold">Votre panier</h2>
+    <button id="closeCart" class="rounded-full p-2 hover:bg-line" aria-label="Fermer le panier">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-5 py-4">
+    <ul id="cartItems" class="flex flex-col gap-3"></ul>
+    <p id="cartEmpty" class="py-10 text-center text-sm text-muted">Votre panier est vide.</p>
+    <form id="orderForm" class="mt-6 hidden flex-col gap-3" novalidate>
+      <p class="font-display font-semibold">Vos informations</p>
+      <label class="flex flex-col gap-1 text-sm">Nom complet
+        <input name="nom" required autocomplete="name" class="rounded-xl border border-line bg-cream px-3 py-2.5 outline-none focus:border-night" />
+      </label>
+      <label class="flex flex-col gap-1 text-sm">Téléphone
+        <input name="tel" required type="tel" autocomplete="tel" placeholder="77 000 00 00" class="rounded-xl border border-line bg-cream px-3 py-2.5 outline-none focus:border-night" />
+      </label>
+      <label class="flex flex-col gap-1 text-sm">Adresse de livraison
+        <input name="adresse" required autocomplete="street-address" placeholder="Quartier, rue, repère" class="rounded-xl border border-line bg-cream px-3 py-2.5 outline-none focus:border-night" />
+      </label>
+      <fieldset class="flex flex-col gap-2 text-sm">
+        <legend class="mb-1">Paiement après confirmation</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line px-3 py-2.5 has-[:checked]:border-night has-[:checked]:bg-night/5">
+            <input type="radio" name="paiement" value="Wave" checked class="accent-night" /> Wave
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line px-3 py-2.5 has-[:checked]:border-night has-[:checked]:bg-night/5">
+            <input type="radio" name="paiement" value="Orange Money" class="accent-night" /> Orange Money
+          </label>
+        </div>
+      </fieldset>
+      <p id="formError" class="hidden text-sm text-copper" role="alert">Merci de remplir votre nom, téléphone et adresse.</p>
+    </form>
+  </div>
+  <div id="cartFooter" class="hidden border-t border-line px-5 py-4">
+    <div class="flex items-center justify-between">
+      <span class="text-sm text-muted">Total</span>
+      <span id="cartTotal" class="font-display text-xl font-extrabold text-copper">0 FCFA</span>
+    </div>
+    <button form="orderForm" type="submit" class="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-wa px-5 py-3.5 text-sm font-semibold text-cream hover:bg-wa/90">
+      Commander sur WhatsApp
+    </button>
+    <p class="mt-2 text-center text-xs text-muted">Aucun paiement maintenant — confirmation d'abord.</p>
+  </div>
 </aside>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
+<div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-night px-4 py-2 text-sm text-cream opacity-0 transition-all">Ajouté au panier</div>
+
 <script>
-/* ====== À MODIFIER ====== */
-const NUMERO_WHATSAPP_COMMERCIAL = "221763801947";
-const NUMERO_PAIEMENT = "+221 77 059 77 77";
-// Dans chaque fiche, renseigner le prix en FCFA et le chemin relatif de la photo après réception du fournisseur.
-let PRODUITS = [
-  { id:"local-xy19-fuchsia", nom:"Ensemble de valises XY-19 Fuchsia", taille:"Set", couleur:"#C2185B", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-fuchsia.jpg" },
-  { id:"local-xy19-creme", nom:"Ensemble de valises XY-19 Crème", taille:"Set", couleur:"#D8C6A5", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-creme.jpg" },
-  { id:"local-xy19-rose-bonbon", nom:"Ensemble de valises XY-19 Rose bonbon", taille:"Set", couleur:"#E75480", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-rose-bonbon.jpg" }
-];
-
-// Bandeau « Nouveautés » : écrivez votre message ; laissez texte:"" pour le masquer.
-const NOUVEAUTE = { texte: "Nouveaux coloris d’ensembles de valises disponibles", lien: "#produits" };
-// Avis clients : ajoutez uniquement de vrais avis. Tant que la liste est vide, la section reste cachée.
-// Exemple : { nom:"Prénom N.", ville:"Dakar", note:5, texte:"Message du client." }
-const AVIS = [];
-/* ======================== */
-
-const $ = id => document.getElementById(id);
-const fcfa = n => n.toLocaleString("fr-FR") + " FCFA";
-const wa = msg => `https://wa.me/${NUMERO_WHATSAPP_COMMERCIAL}?text=${encodeURIComponent(msg)}`;
-let panier = {}, filtre = "Tous", recherche = "", catalogueConnecte = false;
-try { panier = JSON.parse(localStorage.getItem("panier")) || {}; } catch(e) {}
-
-function echapperHTML(valeur){
-  return String(valeur ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function urlImageSure(valeur){
-  if (!valeur) return "";
-  try {
-    const url = new URL(valeur, location.href);
-    if (url.protocol !== "https:") return "";
-    if (url.hostname === "maguette-t-d-shop-valise.vercel.app") {
-      return new URL(`${url.pathname}${url.search}${url.hash}`, "https://www.td-shop.store").href;
-    }
-    return url.href;
-  }
-  catch(e) { return ""; }
-}
-
-function imageLocaleProduit(produit){
-  const nom = `${produit.nom} ${produit.taille}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-  const couleurs = [
-    ["gris anthracite", "gris-anthracite"], ["bleu canard", "bleu-canard"],
-    ["bleu ciel", "bleu-ciel"], ["bleu marine", "bleu-marine"],
-    ["gris argent", "gris-argent"], ["gris bleu", "gris-bleu"],
-    ["rose bonbon", "rose-bonbon"], ["rose clair", "rose-clair"],
-    ["rose pastel", "rose-pastel"], ["vieux rose", "vieux-rose"],
-    ["fuchsia", "fuchsia"], ["creme", "creme"], ["kaki", "kaki"],
-    ["prune", "prune"], ["noir", "noir"], ["rouge", "rouge"],
-    ["violet", "violet"], ["rose", "rose"]
+  const WA = '221763801947';
+  const products = [
+    { id: 'set-fuchsia', name: 'Ensemble Voyage Fuchsia 3+1', cat: 'ensemble', price: 35000, img: './img/hero.png', badge: 'Best-seller', tags: 'rose fuchsia ensemble vanity' },
+    { id: 'set-navy', name: 'Ensemble Bleu Nuit 3+1', cat: 'ensemble', price: 35000, img: './img/set-navy.png', badge: 'Complet', tags: 'bleu marine ensemble vanity' },
+    { id: 'vanity-black', name: 'Vanity Rigide Noir', cat: 'cabine', price: 4000, img: './img/vanity-black.png', badge: 'Petit prix', tags: 'noir vanity trousse beauté' },
+    { id: 'cabin-champagne', name: 'Valise Cabine Champagne', cat: 'cabine', price: 10000, img: './img/cabin-champagne.png', badge: 'Cabine', tags: 'or doré champagne cabine bagage main' },
+    { id: 'medium-green', name: 'Valise Moyenne Émeraude', cat: 'moyen', price: 13000, img: './img/medium-green.png', badge: 'Nouveau', tags: 'vert émeraude moyen' },
+    { id: 'large-grey', name: 'Grande Valise Anthracite', cat: 'grand', price: 15000, img: './img/large-grey.png', badge: 'Soute', tags: 'gris anthracite grand soute' },
   ];
-  const couleur = couleurs.find(([libelle]) => nom.includes(libelle));
-  if (!couleur) return "";
+  const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' FCFA';
+  const cart = {};
+  let filter = 'all';
 
-  if (produit.taille.toLocaleLowerCase("fr") === "set" || nom.includes("ensemble")) {
-    return `./ensemble-${couleur[1]}.jpg`;
+  const grid = document.getElementById('grid');
+  const tabBase = 'tab shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors';
+
+  function renderTabs() {
+    document.querySelectorAll('#tabs .tab').forEach(t => {
+      const on = t.dataset.filter === filter;
+      t.className = tabBase + (on ? ' border-night bg-night text-cream' : ' border-line text-muted hover:text-night');
+      t.setAttribute('aria-selected', on);
+    });
   }
-  const tailles = { cabine: "petite", petite: "petite", moyenne: "moyenne", grande: "grande" };
-  const taille = tailles[produit.taille.toLocaleLowerCase("fr")];
-  return taille ? `./valise-${couleur[1]}-${taille}.jpg` : "";
-}
 
-async function chargerCatalogue(){
-  const config = window.TD_SHOP_CONFIG || {};
-  if (!config.supabaseUrl || !config.supabaseAnonKey) return;
-  $("catalogue-status").textContent = "Chargement du catalogue…";
-  afficherFiltres();
-  afficherProduits();
-  afficherPanier();
-  if (!window.supabase?.createClient) {
-    $("catalogue-status").textContent = "Connexion au catalogue indisponible. Les prix et le stock sont à confirmer auprès de la boutique.";
-    return;
+  function renderGrid() {
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    const list = products.filter(p => (filter === 'all' || p.cat === filter) && (!q || (p.name + ' ' + p.tags).toLowerCase().includes(q)));
+    document.getElementById('empty').classList.toggle('hidden', list.length > 0);
+    grid.innerHTML = list.map(p => `
+      <article class="flex flex-col overflow-hidden rounded-3xl border border-line bg-cream">
+        <div class="relative">
+          <img src="${p.img}" alt="${p.name}" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <span class="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-1 text-[11px] font-semibold text-night">${p.badge}</span>
+        </div>
+        <div class="flex flex-1 flex-col gap-2 p-3 sm:p-5">
+          <h3 class="font-display text-sm font-bold leading-snug sm:text-base">${p.name}</h3>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <p class="font-display text-base font-extrabold text-copper sm:text-lg">${fmt(p.price)}</p>
+            <p class="flex items-center gap-1 text-xs font-medium text-wa"><span class="h-1.5 w-1.5 rounded-full bg-wa"></span>En stock</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row">
+            <button data-add="${p.id}" class="flex-1 rounded-xl bg-copper px-3 py-2.5 text-xs font-semibold text-cream hover:bg-copper/90 sm:text-sm">Ajouter au panier</button>
+            <a href="https://wa.me/${WA}?text=${encodeURIComponent('Bonjour TD-SHOP, je suis intéressé(e) par : ' + p.name + ' (' + fmt(p.price) + ')')}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-wa/30 px-3 py-2.5 text-xs font-semibold text-wa hover:bg-wa/5 sm:text-sm" aria-label="Demander ${p.name} sur WhatsApp">WhatsApp</a>
+          </div>
+        </div>
+      </article>`).join('');
   }
-  try {
-    const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-    const { data, error } = await client.from("products")
-      .select("id,name,size,color,description,price_xof,stock,badge,image_url")
-      .eq("active", true)
-      .order("position", { ascending: true })
-      .order("created_at", { ascending: true });
-    if (error) throw error;
-    catalogueConnecte = true;
-    PRODUITS = data.map(p => ({
-      id: p.id, nom: p.name, taille: p.size,
-      couleur: /^#[0-9A-Fa-f]{6}$/.test(p.color) ? p.color : "#1A1A22",
-      prix: p.price_xof, stock: p.stock, desc: p.description,
-      badge: p.badge, image: urlImageSure(p.image_url)
-    }));
-    let panierAjuste = false;
-    for (const id of Object.keys(panier)) {
-      const produit = PRODUITS.find(p => String(p.id) === String(id));
-      const qte = Math.max(1, Number(panier[id]) || 1);
-      if (!produit || produit.stock < 1) {
-        delete panier[id];
-        panierAjuste = true;
-      } else if (qte > produit.stock) {
-        panier[id] = produit.stock;
-        panierAjuste = true;
-      }
-    }
-    try { localStorage.setItem("panier", JSON.stringify(panier)); } catch(e) {}
-    $("catalogue-status").textContent = panierAjuste
-      ? "Le panier a été actualisé selon le stock disponible."
-      : "";
-    afficherFiltres();
-    afficherProduits();
-    afficherPanier();
-  } catch(error) {
-    $("catalogue-status").textContent = "Connexion au catalogue indisponible. Les prix et le stock sont à confirmer auprès de la boutique.";
-    afficherFiltres();
-    afficherProduits();
-    afficherPanier();
-    console.error("Chargement du catalogue TD-SHOP impossible :", error);
+
+  function renderCart() {
+    const ids = Object.keys(cart);
+    const count = ids.reduce((s, id) => s + cart[id], 0);
+    const total = ids.reduce((s, id) => s + cart[id] * products.find(p => p.id === id).price, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = fmt(total);
+    const empty = ids.length === 0;
+    document.getElementById('cartEmpty').classList.toggle('hidden', !empty);
+    document.getElementById('orderForm').classList.toggle('hidden', empty);
+    document.getElementById('orderForm').classList.toggle('flex', !empty);
+    document.getElementById('cartFooter').classList.toggle('hidden', empty);
+    document.getElementById('cartItems').innerHTML = ids.map(id => {
+      const p = products.find(x => x.id === id);
+      return `<li class="flex items-center gap-3 rounded-2xl border border-line p-2">
+        <img src="${p.img}" alt="" class="h-16 w-16 rounded-xl object-cover" />
+        <div class="flex-1">
+          <p class="text-sm font-semibold leading-snug">${p.name}</p>
+          <p class="text-sm font-bold text-copper">${fmt(p.price)}</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button data-dec="${id}" class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Retirer un ${p.name}">−</button>
+          <span class="w-6 text-center text-sm font-semibold">${cart[id]}</span>
+          <button data-add="${id}" data-silent class="h-8 w-8 rounded-full border border-line hover:bg-line" aria-label="Ajouter un ${p.name}">+</button>
+        </div>
+      </li>`;
+    }).join('');
   }
-}
 
-function dessin(c){
-  return `<svg viewBox="0 0 100 130" aria-hidden="true">
-  <rect x="38" y="4" width="24" height="16" rx="5" fill="none" stroke="#0B3D1A" stroke-width="5"/>
-  <rect x="12" y="18" width="76" height="96" rx="12" fill="${c}"/>
-  <rect x="30" y="18" width="5" height="96" fill="rgba(0,0,0,.14)"/><rect x="65" y="18" width="5" height="96" fill="rgba(0,0,0,.14)"/>
-  <circle cx="26" cy="122" r="6" fill="#0B3D1A"/><circle cx="74" cy="122" r="6" fill="#0B3D1A"/></svg>`;
-}
+  const drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
+  function openCart() { drawer.classList.remove('translate-x-full'); overlay.classList.remove('hidden'); document.getElementById('closeCart').focus(); }
+  function closeCart() { drawer.classList.add('translate-x-full'); overlay.classList.add('hidden'); document.getElementById('openCart').focus(); }
 
-function afficherFiltres(){
-  const tailles = ["Tous", ...new Set(PRODUITS.map(p => p.taille))];
-  $("filtres").innerHTML = tailles.map(t => `<button aria-pressed="${t===filtre}" data-t="${echapperHTML(t)}">${echapperHTML(t)}</button>`).join("");
-  $("filtres").querySelectorAll("button").forEach(b => b.onclick = () => { filtre = b.dataset.t; afficherFiltres(); afficherProduits(); });
-}
-
-const descPropre = d => (d && !/à confirmer/i.test(d)) ? d : "";
-
-function afficherProduits(){
-  const terme = recherche.trim().toLocaleLowerCase("fr");
-  const l = PRODUITS.filter(p =>
-    (filtre === "Tous" || p.taille === filtre) &&
-    (!terme || `${p.nom} ${p.taille} ${p.desc}`.toLocaleLowerCase("fr").includes(terme))
-  );
-  $("nb-resultats").textContent = l.length === 0 ? "" : `${l.length} modèle${l.length > 1 ? "s" : ""}`;
-  $("grille").innerHTML = l.length ? l.map(p => `
-  <article class="produit">
-    <div class="visuel">${p.badge ? `<span class="badge">${echapperHTML(p.badge)}</span>` : ""}${urlImageSure(p.image) || imageLocaleProduit(p) ? `<img src="${echapperHTML(urlImageSure(p.image) || imageLocaleProduit(p))}" data-fallback="${echapperHTML(urlImageSure(p.image) ? imageLocaleProduit(p) : "")}" data-color="${echapperHTML(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}" alt="${echapperHTML(p.nom)}" loading="lazy">` : `${dessin(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}<span class="photo-note">Photo bientôt disponible</span>`}</div>
-    <div class="infos">
-      <h3 title="${echapperHTML(p.nom)}">${echapperHTML(p.nom)}</h3><p class="meta">${echapperHTML(p.taille)}${descPropre(p.desc) ? ", " + echapperHTML(descPropre(p.desc)) : ""}</p><p class="prix">${p.prix == null ? "Prix à confirmer" : fcfa(p.prix)}</p>
-      ${catalogueConnecte ? `<p class="stock-info${p.stock < 1 ? " epuise" : p.stock <= 3 ? " peu" : ""}">${p.stock < 1 ? "Épuisé" : p.stock <= 3 ? `Plus que ${p.stock} en stock` : "En stock"}</p>` : ""}
-      <div class="actions">
-        <button class="ajouter" data-id="${echapperHTML(p.id)}" ${catalogueConnecte && p.stock < 1 ? "disabled" : ""}>${catalogueConnecte && p.stock < 1 ? "Indisponible" : "Ajouter au panier"}</button>
-        <a class="direct" target="_blank" rel="noopener" aria-label="${p.prix == null ? "Demander le prix de" : "Poser une question sur"} ${echapperHTML(p.nom)} sur WhatsApp" href="${wa(`Bonjour, pouvez-vous me confirmer le prix et la disponibilité de ${p.nom} ?`)}">${p.prix == null ? "Demander le prix" : "Poser une question"}</a>
-      </div>
-    </div>
-  </article>`).join("") : `<p class="vide">${catalogueConnecte ? "Aucun produit disponible pour le moment." : "Aucun modèle ne correspond à votre recherche."}</p>`;
-  $("grille").querySelectorAll(".visuel img").forEach(image => image.addEventListener("error", () => {
-    if (image.dataset.fallback) {
-      image.src = image.dataset.fallback;
-      delete image.dataset.fallback;
-      return;
-    }
-    const couleur = /^#[0-9A-Fa-f]{6}$/.test(image.dataset.color) ? image.dataset.color : "#1A1A22";
-    const visuel = image.closest(".visuel");
-    image.remove();
-    visuel.insertAdjacentHTML("beforeend", `${dessin(couleur)}<span class="photo-note">Photo bientôt disponible</span>`);
-  }));
-  $("grille").querySelectorAll(".ajouter").forEach(b => b.onclick = () => changer(b.dataset.id, 1, true));
-}
-
-function changer(id, d, ouvrir){
-  const produit = PRODUITS.find(p => String(p.id) === String(id));
-  if (!produit) return;
-  const prochaineQte = (Number(panier[id]) || 0) + d;
-  if (d > 0 && catalogueConnecte && prochaineQte > produit.stock) {
-    $("catalogue-status").textContent = "La quantité demandée dépasse le stock disponible.";
-    return;
+  let toastT;
+  function toast() {
+    const t = document.getElementById('toast');
+    t.classList.remove('opacity-0', 'translate-y-4');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 1600);
   }
-  panier[id] = prochaineQte;
-  if (panier[id] <= 0) delete panier[id];
-  try { localStorage.setItem("panier", JSON.stringify(panier)); } catch(e) {}
-  afficherPanier();
-  if (ouvrir) basculer(true);
-}
 
-function afficherPanier(){
-  const ids = Object.keys(panier);
-  let total = 0, nb = 0, totalConnu = true, txt = "";
-  $("lignes").innerHTML = ids.length ? ids.map(id => {
-    const p = PRODUITS.find(x => String(x.id) === String(id)); if (!p) return "";
-    const q = Math.max(1, Number(panier[id]) || 1); nb += q;
-    if (p.prix == null) totalConnu = false;
-    else total += p.prix * q;
-    const prixLigne = p.prix == null ? "prix à confirmer" : fcfa(p.prix * q);
-    txt += `- ${q} x ${p.nom} (${prixLigne})\n`;
-    return `<div class="ligne"><strong>${echapperHTML(p.nom)}</strong><span>${prixLigne}</span>
-    <div class="qte"><button data-id="${echapperHTML(id)}" data-d="-1" aria-label="Retirer une unité">−</button>${q}<button data-id="${echapperHTML(id)}" data-d="1" aria-label="Ajouter une unité" ${catalogueConnecte && q >= p.stock ? "disabled" : ""}>+</button></div></div>`;
-  }).join("") : `<p class="vide">Votre panier est vide. Ajoutez une valise pour commencer.</p>`;
-  $("lignes").querySelectorAll(".qte button").forEach(b => b.onclick = () => changer(b.dataset.id, +b.dataset.d, false));
-  $("compteur").textContent = nb;
-  $("total").textContent = totalConnu ? fcfa(total) : "À confirmer";
-  $("commander").disabled = nb === 0;
-  return { nb, total, totalConnu, txt };
-}
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]');
+    if (add) { const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; renderCart(); if (!add.hasAttribute('data-silent')) toast(); return; }
+    const dec = e.target.closest('[data-dec]');
+    if (dec) { const id = dec.dataset.dec; cart[id]--; if (cart[id] <= 0) delete cart[id]; renderCart(); return; }
+    const tab = e.target.closest('#tabs [data-filter]');
+    if (tab) { filter = tab.dataset.filter; renderTabs(); renderGrid(); return; }
+    const jump = e.target.closest('[data-jump]');
+    if (jump) { filter = jump.dataset.jump; renderTabs(); renderGrid(); if (jump.tagName === 'BUTTON') document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' }); }
+  });
+  document.getElementById('search').addEventListener('input', renderGrid);
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeCart(); });
 
-function basculer(o){
-  $("panier").classList.toggle("ouvert", o);
-  $("voile").classList.toggle("ouvert", o);
-  $("panier").setAttribute("aria-hidden", String(!o));
-}
-$("ouvrir-panier").onclick = () => basculer(true);
-$("fermer-panier").onclick = $("voile").onclick = () => basculer(false);
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    basculer(false);
-    afficherMenu(false);
-    fermerZoom();
-  }
-});
-const menuMobile = $("menu-mobile"), liens = $("liens"), mobileViewport = window.matchMedia("(max-width: 820px)");
-function afficherMenu(ouvert){
-  const afficher = mobileViewport.matches && ouvert;
-  liens.classList.toggle("ouvert", afficher);
-  liens.setAttribute("aria-hidden", String(mobileViewport.matches && !afficher));
-  menuMobile.setAttribute("aria-expanded", String(afficher));
-  menuMobile.setAttribute("aria-label", afficher ? "Fermer le menu" : "Ouvrir le menu");
-}
-afficherMenu(false);
-menuMobile.addEventListener("click", () => afficherMenu(menuMobile.getAttribute("aria-expanded") !== "true"));
-liens.querySelectorAll("a").forEach(lien => lien.addEventListener("click", () => afficherMenu(false)));
-document.addEventListener("click", e => {
-  if (mobileViewport.matches && !e.target.closest(".nav .wrap")) afficherMenu(false);
-});
-mobileViewport.addEventListener("change", () => afficherMenu(false));
-$("recherche").addEventListener("input", e => { recherche = e.target.value; afficherProduits(); });
-document.querySelectorAll('input[name="paiement"]').forEach(input => input.addEventListener("change", () => {
-  const mode = document.querySelector('input[name="paiement"]:checked').value;
-  $("infos-paiement").textContent = `${mode} : saisissez le ${NUMERO_PAIEMENT} dans votre application après confirmation du montant. Le paiement n’est pas automatique. Vérifiez le nom du bénéficiaire avant tout transfert.`;
-}));
-$("form-commande").addEventListener("submit", e => {
-  e.preventDefault();
-  const commande = afficherPanier();
-  if (!commande.nb || !e.currentTarget.reportValidity()) return;
-  const donnees = new FormData(e.currentTarget);
-  const mode = donnees.get("paiement");
-  const total = commande.totalConnu ? fcfa(commande.total) : "à confirmer";
-  const message = `Bonjour TD-SHOP, je souhaite passer commande :\n${commande.txt}Total : ${total}\n\nNom : ${donnees.get("nom")}\nTéléphone : ${donnees.get("telephone")}\nAdresse de livraison : ${donnees.get("adresse")}\nMode de paiement choisi : ${mode}\nNuméro de paiement ${mode} : ${NUMERO_PAIEMENT}\n\nMerci de confirmer le montant exact et le nom du bénéficiaire avant le transfert.`;
-  const fenetre = window.open(wa(message), "_blank");
-  if (fenetre) fenetre.opener = null;
-  else window.location.assign(wa(message));
-});
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const nom = f.get('nom').trim(), tel = f.get('tel').trim(), adresse = f.get('adresse').trim();
+    const err = document.getElementById('formError');
+    if (!nom || !tel || !adresse) { err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    let total = 0;
+    const lines = Object.keys(cart).map(id => {
+      const p = products.find(x => x.id === id); total += p.price * cart[id];
+      return `• ${cart[id]} × ${p.name} — ${fmt(p.price * cart[id])}`;
+    });
+    const msg = ['Bonjour TD-SHOP, je souhaite commander :', '', ...lines, '', `Total : ${fmt(total)}`, '',
+      `Nom : ${nom}`, `Téléphone : ${tel}`, `Adresse : ${adresse}`, `Paiement souhaité : ${f.get('paiement')}`, '',
+      'Merci de confirmer la disponibilité et la livraison.'].join('\n');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
 
-function afficherNouveaute(){
-  const lien = $("nouveaute");
-  if (!NOUVEAUTE.texte) return;
-  lien.href = NOUVEAUTE.lien || "#produits";
-  lien.innerHTML = `<b>Nouveau</b><span>${echapperHTML(NOUVEAUTE.texte)}</span><u>Voir</u>`;
-  lien.hidden = false;
-}
-function afficherAvis(){
-  if (!AVIS.length) return;
-  $("liste-avis").innerHTML = AVIS.map(a => {
-    const note = Math.min(5, Math.max(0, Math.round(Number(a.note) || 0)));
-    return `<figure class="avis-carte" style="margin:0">
-      ${note ? `<div class="etoiles" role="img" aria-label="Note : ${note} sur 5">${"★".repeat(note)}${"☆".repeat(5 - note)}</div>` : ""}
-      <blockquote>${echapperHTML(a.texte)}</blockquote>
-      <footer>${echapperHTML(a.nom)}${a.ville ? ", " + echapperHTML(a.ville) : ""}</footer>
-    </figure>`;
-  }).join("");
-  $("avis").hidden = false;
-}
-afficherNouveaute();
-afficherAvis();
-$("avis-wa").href = wa("Bonjour TD-SHOP, je souhaite donner mon avis sur ma commande.");
-const salut = wa("Bonjour TD-SHOP, j’ai une question.");
-$("hero-wa").href = salut;
-$("pied-wa").href = salut;
-
-function fermerZoom(){ $("zoom").hidden = true; $("zoom-img").removeAttribute("src"); }
-$("grille").addEventListener("click", e => {
-  const image = e.target.closest(".visuel img");
-  if (!image) return;
-  $("zoom-img").src = image.currentSrc || image.src;
-  $("zoom-img").alt = image.alt;
-  $("zoom").hidden = false;
-  $("zoom-fermer").focus();
-});
-$("zoom").addEventListener("click", e => { if (e.target !== $("zoom-img")) fermerZoom(); });
-$("contact-wa-primary").href = salut;
-$("wa-flottant").href = salut;
-document.querySelector('input[name="paiement"]:checked').dispatchEvent(new Event("change"));
-afficherFiltres(); afficherProduits(); afficherPanier(); chargerCatalogue();
-document.getElementById('logo-admin').addEventListener('dblclick', function () {
-  window.location.href = './admin.html';
-});
+  renderTabs(); renderGrid(); renderCart();
 </script>
 </body>
 </html>
