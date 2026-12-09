@@ -452,6 +452,302 @@
     </form>
   </aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+/* ====== À MODIFIER ====== */
+const NUMERO_WHATSAPP_COMMERCIAL = "221763801947";
+const NUMERO_PAIEMENT = "+221 77 059 77 77";
+// Dans chaque fiche, renseigner le prix en FCFA et le chemin relatif de la photo après réception du fournisseur.
+let PRODUITS = [
+  { id:"local-xy19-fuchsia", nom:"Ensemble de valises XY-19 Fuchsia", taille:"Set", couleur:"#C2185B", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-fuchsia.jpg" },
+  { id:"local-xy19-creme", nom:"Ensemble de valises XY-19 Crème", taille:"Set", couleur:"#D8C6A5", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-creme.jpg" },
+  { id:"local-xy19-rose-bonbon", nom:"Ensemble de valises XY-19 Rose bonbon", taille:"Set", couleur:"#E75480", prix:35000, desc:"3 valises + vanity case", badge:"", image:"./ensemble-rose-bonbon.jpg" }
+];
+
+// Bandeau « Nouveautés » : écrivez votre message ; laissez texte:"" pour le masquer.
+const NOUVEAUTE = { texte: "Nouveaux coloris d’ensembles de valises disponibles", lien: "#produits" };
+// Avis clients : ajoutez uniquement de vrais avis. Tant que la liste est vide, la section reste cachée.
+// Exemple : { nom:"Prénom N.", ville:"Dakar", note:5, texte:"Message du client." }
+const AVIS = [];
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const fcfa = n => n.toLocaleString("fr-FR") + " FCFA";
+const wa = msg => `https://wa.me/${NUMERO_WHATSAPP_COMMERCIAL}?text=${encodeURIComponent(msg)}`;
+let panier = {}, filtre = "Tous", recherche = "", catalogueConnecte = false;
+try { panier = JSON.parse(localStorage.getItem("panier")) || {}; } catch(e) {}
+
+function echapperHTML(valeur){
+  return String(valeur ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function urlImageSure(valeur){
+  if (!valeur) return "";
+  try {
+    const url = new URL(valeur, location.href);
+    if (url.protocol !== "https:") return "";
+    if (url.hostname === "maguette-t-d-shop-valise.vercel.app") {
+      return new URL(`${url.pathname}${url.search}${url.hash}`, "https://www.td-shop.store").href;
+    }
+    return url.href;
+  }
+  catch(e) { return ""; }
+}
+
+function imageLocaleProduit(produit){
+  const nom = `${produit.nom} ${produit.taille}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
+  const couleurs = [
+    ["gris anthracite", "gris-anthracite"], ["bleu canard", "bleu-canard"],
+    ["bleu ciel", "bleu-ciel"], ["bleu marine", "bleu-marine"],
+    ["gris argent", "gris-argent"], ["gris bleu", "gris-bleu"],
+    ["rose bonbon", "rose-bonbon"], ["rose clair", "rose-clair"],
+    ["rose pastel", "rose-pastel"], ["vieux rose", "vieux-rose"],
+    ["fuchsia", "fuchsia"], ["creme", "creme"], ["kaki", "kaki"],
+    ["prune", "prune"], ["noir", "noir"], ["rouge", "rouge"],
+    ["violet", "violet"], ["rose", "rose"]
+  ];
+  const couleur = couleurs.find(([libelle]) => nom.includes(libelle));
+  if (!couleur) return "";
+
+  if (produit.taille.toLocaleLowerCase("fr") === "set" || nom.includes("ensemble")) {
+    return `./ensemble-${couleur[1]}.jpg`;
+  }
+  const tailles = { cabine: "petite", petite: "petite", moyenne: "moyenne", grande: "grande" };
+  const taille = tailles[produit.taille.toLocaleLowerCase("fr")];
+  return taille ? `./valise-${couleur[1]}-${taille}.jpg` : "";
+}
+
+async function chargerCatalogue(){
+  const config = window.TD_SHOP_CONFIG || {};
+  if (!config.supabaseUrl || !config.supabaseAnonKey) return;
+  $("catalogue-status").textContent = "Chargement du catalogue…";
+  afficherFiltres();
+  afficherProduits();
+  afficherPanier();
+  if (!window.supabase?.createClient) {
+    $("catalogue-status").textContent = "Connexion au catalogue indisponible. Les prix et le stock sont à confirmer auprès de la boutique.";
+    return;
+  }
+  try {
+    const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const { data, error } = await client.from("products")
+      .select("id,name,size,color,description,price_xof,stock,badge,image_url")
+      .eq("active", true)
+      .order("position", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error) throw error;
+    catalogueConnecte = true;
+    PRODUITS = data.map(p => ({
+      id: p.id, nom: p.name, taille: p.size,
+      couleur: /^#[0-9A-Fa-f]{6}$/.test(p.color) ? p.color : "#1A1A22",
+      prix: p.price_xof, stock: p.stock, desc: p.description,
+      badge: p.badge, image: urlImageSure(p.image_url)
+    }));
+    let panierAjuste = false;
+    for (const id of Object.keys(panier)) {
+      const produit = PRODUITS.find(p => String(p.id) === String(id));
+      const qte = Math.max(1, Number(panier[id]) || 1);
+      if (!produit || produit.stock < 1) {
+        delete panier[id];
+        panierAjuste = true;
+      } else if (qte > produit.stock) {
+        panier[id] = produit.stock;
+        panierAjuste = true;
+      }
+    }
+    try { localStorage.setItem("panier", JSON.stringify(panier)); } catch(e) {}
+    $("catalogue-status").textContent = panierAjuste
+      ? "Le panier a été actualisé selon le stock disponible."
+      : "";
+    afficherFiltres();
+    afficherProduits();
+    afficherPanier();
+  } catch(error) {
+    $("catalogue-status").textContent = "Connexion au catalogue indisponible. Les prix et le stock sont à confirmer auprès de la boutique.";
+    afficherFiltres();
+    afficherProduits();
+    afficherPanier();
+    console.error("Chargement du catalogue TD-SHOP impossible :", error);
+  }
+}
+
+function dessin(c){
+  return `<svg viewBox="0 0 100 130" aria-hidden="true">
+  <rect x="38" y="4" width="24" height="16" rx="5" fill="none" stroke="#0B3D1A" stroke-width="5"/>
+  <rect x="12" y="18" width="76" height="96" rx="12" fill="${c}"/>
+  <rect x="30" y="18" width="5" height="96" fill="rgba(0,0,0,.14)"/><rect x="65" y="18" width="5" height="96" fill="rgba(0,0,0,.14)"/>
+  <circle cx="26" cy="122" r="6" fill="#0B3D1A"/><circle cx="74" cy="122" r="6" fill="#0B3D1A"/></svg>`;
+}
+
+function afficherFiltres(){
+  const tailles = ["Tous", ...new Set(PRODUITS.map(p => p.taille))];
+  $("filtres").innerHTML = tailles.map(t => `<button aria-pressed="${t===filtre}" data-t="${echapperHTML(t)}">${echapperHTML(t)}</button>`).join("");
+  $("filtres").querySelectorAll("button").forEach(b => b.onclick = () => { filtre = b.dataset.t; afficherFiltres(); afficherProduits(); });
+}
+
+const descPropre = d => (d && !/à confirmer/i.test(d)) ? d : "";
+
+function afficherProduits(){
+  const terme = recherche.trim().toLocaleLowerCase("fr");
+  const l = PRODUITS.filter(p =>
+    (filtre === "Tous" || p.taille === filtre) &&
+    (!terme || `${p.nom} ${p.taille} ${p.desc}`.toLocaleLowerCase("fr").includes(terme))
+  );
+  $("nb-resultats").textContent = l.length === 0 ? "" : `${l.length} modèle${l.length > 1 ? "s" : ""}`;
+  $("grille").innerHTML = l.length ? l.map(p => `
+  <article class="produit">
+    <div class="visuel">${p.badge ? `<span class="badge">${echapperHTML(p.badge)}</span>` : ""}${urlImageSure(p.image) || imageLocaleProduit(p) ? `<img src="${echapperHTML(urlImageSure(p.image) || imageLocaleProduit(p))}" data-fallback="${echapperHTML(urlImageSure(p.image) ? imageLocaleProduit(p) : "")}" data-color="${echapperHTML(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}" alt="${echapperHTML(p.nom)}" loading="lazy">` : `${dessin(/^#[0-9A-Fa-f]{6}$/.test(p.couleur) ? p.couleur : "#1A1A22")}<span class="photo-note">Photo bientôt disponible</span>`}</div>
+    <div class="infos">
+      <h3 title="${echapperHTML(p.nom)}">${echapperHTML(p.nom)}</h3><p class="meta">${echapperHTML(p.taille)}${descPropre(p.desc) ? ", " + echapperHTML(descPropre(p.desc)) : ""}</p><p class="prix">${p.prix == null ? "Prix à confirmer" : fcfa(p.prix)}</p>
+      ${catalogueConnecte ? `<p class="stock-info${p.stock < 1 ? " epuise" : p.stock <= 3 ? " peu" : ""}">${p.stock < 1 ? "Épuisé" : p.stock <= 3 ? `Plus que ${p.stock} en stock` : "En stock"}</p>` : ""}
+      <div class="actions">
+        <button class="ajouter" data-id="${echapperHTML(p.id)}" ${catalogueConnecte && p.stock < 1 ? "disabled" : ""}>${catalogueConnecte && p.stock < 1 ? "Indisponible" : "Ajouter au panier"}</button>
+        <a class="direct" target="_blank" rel="noopener" aria-label="${p.prix == null ? "Demander le prix de" : "Poser une question sur"} ${echapperHTML(p.nom)} sur WhatsApp" href="${wa(`Bonjour, pouvez-vous me confirmer le prix et la disponibilité de ${p.nom} ?`)}">${p.prix == null ? "Demander le prix" : "Poser une question"}</a>
+      </div>
+    </div>
+  </article>`).join("") : `<p class="vide">${catalogueConnecte ? "Aucun produit disponible pour le moment." : "Aucun modèle ne correspond à votre recherche."}</p>`;
+  $("grille").querySelectorAll(".visuel img").forEach(image => image.addEventListener("error", () => {
+    if (image.dataset.fallback) {
+      image.src = image.dataset.fallback;
+      delete image.dataset.fallback;
+      return;
+    }
+    const couleur = /^#[0-9A-Fa-f]{6}$/.test(image.dataset.color) ? image.dataset.color : "#1A1A22";
+    const visuel = image.closest(".visuel");
+    image.remove();
+    visuel.insertAdjacentHTML("beforeend", `${dessin(couleur)}<span class="photo-note">Photo bientôt disponible</span>`);
+  }));
+  $("grille").querySelectorAll(".ajouter").forEach(b => b.onclick = () => changer(b.dataset.id, 1, true));
+}
+
+function changer(id, d, ouvrir){
+  const produit = PRODUITS.find(p => String(p.id) === String(id));
+  if (!produit) return;
+  const prochaineQte = (Number(panier[id]) || 0) + d;
+  if (d > 0 && catalogueConnecte && prochaineQte > produit.stock) {
+    $("catalogue-status").textContent = "La quantité demandée dépasse le stock disponible.";
+    return;
+  }
+  panier[id] = prochaineQte;
+  if (panier[id] <= 0) delete panier[id];
+  try { localStorage.setItem("panier", JSON.stringify(panier)); } catch(e) {}
+  afficherPanier();
+  if (ouvrir) basculer(true);
+}
+
+function afficherPanier(){
+  const ids = Object.keys(panier);
+  let total = 0, nb = 0, totalConnu = true, txt = "";
+  $("lignes").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUITS.find(x => String(x.id) === String(id)); if (!p) return "";
+    const q = Math.max(1, Number(panier[id]) || 1); nb += q;
+    if (p.prix == null) totalConnu = false;
+    else total += p.prix * q;
+    const prixLigne = p.prix == null ? "prix à confirmer" : fcfa(p.prix * q);
+    txt += `- ${q} x ${p.nom} (${prixLigne})\n`;
+    return `<div class="ligne"><strong>${echapperHTML(p.nom)}</strong><span>${prixLigne}</span>
+    <div class="qte"><button data-id="${echapperHTML(id)}" data-d="-1" aria-label="Retirer une unité">−</button>${q}<button data-id="${echapperHTML(id)}" data-d="1" aria-label="Ajouter une unité" ${catalogueConnecte && q >= p.stock ? "disabled" : ""}>+</button></div></div>`;
+  }).join("") : `<p class="vide">Votre panier est vide. Ajoutez une valise pour commencer.</p>`;
+  $("lignes").querySelectorAll(".qte button").forEach(b => b.onclick = () => changer(b.dataset.id, +b.dataset.d, false));
+  $("compteur").textContent = nb;
+  $("total").textContent = totalConnu ? fcfa(total) : "À confirmer";
+  $("commander").disabled = nb === 0;
+  return { nb, total, totalConnu, txt };
+}
+
+function basculer(o){
+  $("panier").classList.toggle("ouvert", o);
+  $("voile").classList.toggle("ouvert", o);
+  $("panier").setAttribute("aria-hidden", String(!o));
+}
+$("ouvrir-panier").onclick = () => basculer(true);
+$("fermer-panier").onclick = $("voile").onclick = () => basculer(false);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    basculer(false);
+    afficherMenu(false);
+    fermerZoom();
+  }
+});
+const menuMobile = $("menu-mobile"), liens = $("liens"), mobileViewport = window.matchMedia("(max-width: 820px)");
+function afficherMenu(ouvert){
+  const afficher = mobileViewport.matches && ouvert;
+  liens.classList.toggle("ouvert", afficher);
+  liens.setAttribute("aria-hidden", String(mobileViewport.matches && !afficher));
+  menuMobile.setAttribute("aria-expanded", String(afficher));
+  menuMobile.setAttribute("aria-label", afficher ? "Fermer le menu" : "Ouvrir le menu");
+}
+afficherMenu(false);
+menuMobile.addEventListener("click", () => afficherMenu(menuMobile.getAttribute("aria-expanded") !== "true"));
+liens.querySelectorAll("a").forEach(lien => lien.addEventListener("click", () => afficherMenu(false)));
+document.addEventListener("click", e => {
+  if (mobileViewport.matches && !e.target.closest(".nav .wrap")) afficherMenu(false);
+});
+mobileViewport.addEventListener("change", () => afficherMenu(false));
+$("recherche").addEventListener("input", e => { recherche = e.target.value; afficherProduits(); });
+document.querySelectorAll('input[name="paiement"]').forEach(input => input.addEventListener("change", () => {
+  const mode = document.querySelector('input[name="paiement"]:checked').value;
+  $("infos-paiement").textContent = `${mode} : saisissez le ${NUMERO_PAIEMENT} dans votre application après confirmation du montant. Le paiement n’est pas automatique. Vérifiez le nom du bénéficiaire avant tout transfert.`;
+}));
+$("form-commande").addEventListener("submit", e => {
+  e.preventDefault();
+  const commande = afficherPanier();
+  if (!commande.nb || !e.currentTarget.reportValidity()) return;
+  const donnees = new FormData(e.currentTarget);
+  const mode = donnees.get("paiement");
+  const total = commande.totalConnu ? fcfa(commande.total) : "à confirmer";
+  const message = `Bonjour TD-SHOP, je souhaite passer commande :\n${commande.txt}Total : ${total}\n\nNom : ${donnees.get("nom")}\nTéléphone : ${donnees.get("telephone")}\nAdresse de livraison : ${donnees.get("adresse")}\nMode de paiement choisi : ${mode}\nNuméro de paiement ${mode} : ${NUMERO_PAIEMENT}\n\nMerci de confirmer le montant exact et le nom du bénéficiaire avant le transfert.`;
+  const fenetre = window.open(wa(message), "_blank");
+  if (fenetre) fenetre.opener = null;
+  else window.location.assign(wa(message));
+});
+
+function afficherNouveaute(){
+  const lien = $("nouveaute");
+  if (!NOUVEAUTE.texte) return;
+  lien.href = NOUVEAUTE.lien || "#produits";
+  lien.innerHTML = `<b>Nouveau</b><span>${echapperHTML(NOUVEAUTE.texte)}</span><u>Voir</u>`;
+  lien.hidden = false;
+}
+function afficherAvis(){
+  if (!AVIS.length) return;
+  $("liste-avis").innerHTML = AVIS.map(a => {
+    const note = Math.min(5, Math.max(0, Math.round(Number(a.note) || 0)));
+    return `<figure class="avis-carte" style="margin:0">
+      ${note ? `<div class="etoiles" role="img" aria-label="Note : ${note} sur 5">${"★".repeat(note)}${"☆".repeat(5 - note)}</div>` : ""}
+      <blockquote>${echapperHTML(a.texte)}</blockquote>
+      <footer>${echapperHTML(a.nom)}${a.ville ? ", " + echapperHTML(a.ville) : ""}</footer>
+    </figure>`;
+  }).join("");
+  $("avis").hidden = false;
+}
+afficherNouveaute();
+afficherAvis();
+$("avis-wa").href = wa("Bonjour TD-SHOP, je souhaite donner mon avis sur ma commande.");
+const salut = wa("Bonjour TD-SHOP, j’ai une question.");
+$("hero-wa").href = salut;
+$("pied-wa").href = salut;
+
+function fermerZoom(){ $("zoom").hidden = true; $("zoom-img").removeAttribute("src"); }
+$("grille").addEventListener("click", e => {
+  const image = e.target.closest(".visuel img");
+  if (!image) return;
+  $("zoom-img").src = image.currentSrc || image.src;
+  $("zoom-img").alt = image.alt;
+  $("zoom").hidden = false;
+  $("zoom-fermer").focus();
+});
+$("zoom").addEventListener("click", e => { if (e.target !== $("zoom-img")) fermerZoom(); });
+$("contact-wa-primary").href = salut;
+$("wa-flottant").href = salut;
+document.querySelector('input[name="paiement"]:checked').dispatchEvent(new Event("change"));
+afficherFiltres(); afficherProduits(); afficherPanier(); chargerCatalogue();
+document.getElementById('logo-admin').addEventListener('dblclick', function () {
+  window.location.href = './admin.html';
+});
+</script>
+</body>
+</html>
 
 
 
