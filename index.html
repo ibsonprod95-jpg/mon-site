@@ -452,9 +452,11 @@ dd{font-weight:600;overflow-wrap:anywhere}
 /* ---------- Suivi ---------- */
 .tracking-section{width:auto;max-width:800px;margin:clamp(40px,5vw,64px) auto 0}
 .tracking-section>p{margin-top:10px;color:var(--ink-2)}
-.tracking-card{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.tracking-card{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink)}
 .tracking-card h3{margin-bottom:12px}
 .tracking-card p{margin:5px 0}
+.tracking-color{display:flex;align-items:center;gap:8px}
+.tracking-color-swatch{flex:none;width:18px;height:18px;border:1px solid var(--line-strong);border-radius:5px}
 .tracking-card h4{margin:16px 0 8px;font-family:var(--font-display);font-size:1rem}
 .tracking-history{padding-left:22px}
 .tracking-photos{display:flex;flex-wrap:wrap;gap:12px}
@@ -2027,7 +2029,21 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
     }
     if(result.color){
       var color=document.createElement("p");
-      color.textContent=window.siteText("colorLabel")+": "+result.color;
+      color.className="tracking-color";
+      var colorValue=String(result.color).trim().toLowerCase();
+      var colorOption=[].slice.call(document.querySelectorAll("#color-swatches .swatch"))
+        .find(function(option){return option.getAttribute("data-hex")===colorValue});
+      var colorName=colorOption?colorOption.getAttribute("aria-label"):window.siteText("colorOther");
+      var colorLabel=document.createElement("span");
+      colorLabel.textContent=window.siteText("colorLabel")+": "+colorName;
+      color.appendChild(colorLabel);
+      if(/^#[0-9a-f]{6}$/i.test(colorValue)){
+        var colorSwatch=document.createElement("span");
+        colorSwatch.className="tracking-color-swatch";
+        colorSwatch.style.backgroundColor=colorValue;
+        colorSwatch.setAttribute("aria-hidden","true");
+        color.appendChild(colorSwatch);
+      }
       card.appendChild(color);
     }
     var current=document.createElement("p");
