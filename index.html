@@ -1149,12 +1149,14 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
   #accueil.hero{grid-template-columns:1fr}
   #accueil .hero-copy h2{font-size:clamp(2.5rem,9vw,4.4rem)}
   #accueil .hero-media{aspect-ratio:16/9}
-  #accueil .hero-media img{transform:scale(1.55);transform-origin:left center}
+  #accueil .hero-media img{object-position:left center;transform:scale(1.7);transform-origin:left center}
   #accueil .hero-media figcaption{left:12px;bottom:12px}
 }
 @media(max-width:560px){
   #accueil.hero{width:calc(100% - 24px)}
   #accueil .hero-copy h2{font-size:clamp(2.35rem,11vw,3.8rem)}
+  #accueil .hero-copy p{font-size:1rem;line-height:1.6}
+  #accueil .hero-cta-main .btn-xl{padding-inline:20px;font-size:clamp(.95rem,4.1vw,1rem)}
   .hero-kicker{font-size:.7rem;letter-spacing:.1em}
 }
 .tracking-section{
