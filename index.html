@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Objets et bagages perdus – Dem Dikk</title>
 <meta name="description" content="Un bagage égaré dans un bus Dem Dikk ? Déclarez-le en quelques minutes et suivez votre dossier avec un code de suivi. Service objets et bagages perdus de Dem Dikk.">
-<meta name="theme-color" content="#0E6E68">
+<meta name="theme-color" content="#173F32">
 <link rel="canonical" href="https://ibrahima-ndiaye.vercel.app/">
 
 <!-- Open Graph / réseaux sociaux -->
@@ -901,6 +901,244 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
 @media (min-width:901px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .site-footer{padding-bottom:80px}
 </style>
+<style id="figma-visual-refresh">
+:root{
+  --paper:#F7F8F2;
+  --surface:#FFFFFF;
+  --soft:#EEF3E9;
+  --ink:#19392F;
+  --ink-2:#465B51;
+  --muted:#6D7B72;
+  --line:#E0E6DC;
+  --line-strong:#C9D4C8;
+  --brand:#D8E96E;
+  --brand-dark:#C9DE5A;
+  --on-brand:#19392F;
+  --accent:#2F765B;
+  --accent-dark:#225D45;
+  --accent-soft:#E9F1E5;
+  --r:18px;
+  --r-sm:12px;
+  --shadow-sm:0 2px 8px rgba(25,57,47,.04);
+  --shadow-md:0 8px 24px rgba(25,57,47,.07);
+  --shadow-lg:0 18px 48px rgba(25,57,47,.14);
+  --font-display:var(--font-body);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#111C18;
+  --surface:#18251F;
+  --soft:#203129;
+  --ink:#EDF4EC;
+  --ink-2:#CAD7CE;
+  --muted:#A0AFA4;
+  --line:#2D4035;
+  --line-strong:#42594A;
+  --brand:#D8E96E;
+  --brand-dark:#E8F58F;
+  --on-brand:#19392F;
+  --accent:#8ABF9D;
+  --accent-dark:#A6D0AD;
+  --accent-soft:#20392C;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#111C18;
+    --surface:#18251F;
+    --soft:#203129;
+    --ink:#EDF4EC;
+    --ink-2:#CAD7CE;
+    --muted:#A0AFA4;
+    --line:#2D4035;
+    --line-strong:#42594A;
+    --brand:#D8E96E;
+    --brand-dark:#E8F58F;
+    --on-brand:#19392F;
+    --accent:#8ABF9D;
+    --accent-dark:#A6D0AD;
+    --accent-soft:#20392C;
+    color-scheme:dark;
+  }
+}
+h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
+.topbar{background:#173F32;color:#F1F5EF}
+.site-header{background:var(--paper);border-color:var(--line)}
+
+#accueil.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;
+  gap:clamp(20px,3vw,42px);
+  width:min(1120px,calc(100% - (var(--gutter)*2)));
+  margin:clamp(24px,4vw,48px) auto 0;
+  padding:clamp(18px,2vw,26px);
+  overflow:hidden;
+  border-radius:24px;
+  background:#173F32;
+  color:#F7F8F2;
+}
+#accueil .hero-media{
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  height:100%;
+  min-height:320px;
+  margin:0;
+  border-radius:18px;
+  background:#285C48;
+  overflow:hidden;
+}
+#accueil .hero-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:left center;
+}
+#accueil .hero-info{
+  grid-column:1;
+  grid-row:1;
+  padding:clamp(22px,3vw,40px);
+  background:transparent;
+}
+#accueil .hero-info>.wrap{width:100%}
+#accueil .hero-copy h2{color:#F7F8F2}
+#accueil .hero-copy p{color:#D8E3DB}
+#accueil .hero-cta .btn.ghost{color:#F7F8F2;border-color:#A9C0B1}
+#accueil .hero-cta .btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#F7F8F2}
+#accueil .hero-cta .btn.quiet{color:#F7F8F2;border-color:#A9C0B1;background:transparent}
+#accueil .hero-cta .btn.quiet:hover{background:rgba(255,255,255,.1);border-color:#F7F8F2}
+#accueil .hero-cta .btn.primary,
+.btn.primary,.hero-cta-main .btn.primary{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:var(--on-brand);
+  box-shadow:none;
+}
+#accueil .hero-cta .btn.primary:hover,
+.btn.primary:hover,.hero-cta-main .btn.primary:hover{
+  background:var(--brand-dark);
+  border-color:var(--brand-dark);
+  color:var(--on-brand);
+}
+.actions-band{padding-top:18px}
+.action{border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm)}
+.action.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.action.primary small{color:rgba(255,255,255,.82)}
+.action.primary .chip{background:rgba(255,255,255,.15);color:#fff}
+.action.primary .go{color:#fff}
+.action.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.how-list li{background:var(--soft);border-color:var(--line);border-radius:var(--r);box-shadow:none}
+.how-list .n{background:var(--brand);color:var(--on-brand)}
+.card{border-color:var(--line);border-radius:20px;box-shadow:var(--shadow-sm)}
+.form-card{max-width:820px}
+.progress li[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.progress li.done{background:var(--accent);border-color:var(--accent)}
+.segmented{background:var(--soft);border:1px solid var(--line)}
+.segmented button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.fiche-head{background:var(--accent);color:#fff}
+.privacy-note,.more{background:var(--soft);border-color:var(--line)}
+.tracking-result{background:var(--accent-soft)}
+.navette-fold{background:var(--soft)}
+.navette-fold>.card{background:var(--surface)}
+.site-footer{background:#173F32;color:#D2DED5}
+.site-footer a:hover{color:var(--brand)}
+.assistant-toggle{background:#173F32;color:#fff;border:2px solid var(--brand);box-shadow:var(--shadow-md)}
+
+.utility-backdrop{background:rgba(15,35,27,.56);backdrop-filter:blur(3px)}
+.utility-panel{
+  inset:50% auto auto 50%;
+  width:min(850px,calc(100vw - 32px));
+  max-height:calc(100dvh - 32px);
+  padding:26px 30px max(30px,env(safe-area-inset-bottom));
+  transform:translate(-50%,-50%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 24px 80px rgba(12,31,22,.24);
+}
+.utility-panel-header{top:-26px;margin:-26px -30px 0;padding:20px 30px}
+.utility-panel h2{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.utility-panel-heading{display:grid;gap:4px}
+.utility-kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.utility-panel h3{font-size:1.15rem}
+.settings-panel{gap:18px}
+.settings-panel select.sr{display:none}
+.settings-choice{display:grid;grid-template-columns:minmax(130px,1fr) auto;align-items:center;gap:18px}
+.settings-choice-label{font-size:.98rem;font-weight:700}
+.settings-segmented{display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:var(--soft)}
+.settings-segmented button{
+  min-height:40px;
+  padding:0 14px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:var(--ink-2);
+  font:inherit;
+  font-size:.92rem;
+  white-space:nowrap;
+}
+.settings-segmented button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+.settings-segmented button:hover{color:var(--ink);background:rgba(47,118,91,.08)}
+.settings-panel .settings-check{align-items:center;gap:14px}
+.settings-panel .settings-check input{
+  position:relative;
+  flex:none;
+  width:54px;
+  height:30px;
+  margin:0;
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  background:var(--line-strong);
+  cursor:pointer;
+  transition:background .18s ease;
+}
+.settings-panel .settings-check input::before{
+  content:"";
+  position:absolute;
+  top:4px;
+  left:4px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+  transition:transform .18s ease;
+}
+.settings-panel .settings-check input:checked{background:var(--accent)}
+.settings-panel .settings-check input:checked::before{transform:translateX(24px)}
+.settings-panel .settings-check input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.app-share{padding-top:20px}
+.utility-contact,.install-panel{padding-top:20px}
+
+@media(max-width:820px){
+  #accueil.hero{grid-template-columns:1fr;gap:0;padding:14px}
+  #accueil .hero-info{grid-column:1;grid-row:1;padding:24px 18px}
+  #accueil .hero-media{grid-column:1;grid-row:2;min-height:0;aspect-ratio:16/9}
+  #accueil .hero-media img{object-position:center}
+  .utility-panel{
+    inset:50% auto auto 50%;
+    width:calc(100vw - 24px);
+    max-width:720px;
+    height:auto;
+    max-height:calc(100dvh - 24px);
+    padding:0 18px max(22px,env(safe-area-inset-bottom));
+    transform:translate(-50%,-50%);
+    border-radius:20px;
+  }
+  .utility-panel-header{top:0;margin:0 -18px;padding:16px 18px}
+  .settings-choice{grid-template-columns:minmax(110px,1fr) auto;gap:12px}
+  .settings-segmented button{padding-inline:10px;font-size:.86rem}
+}
+@media(max-width:560px){
+  #accueil.hero{width:calc(100% - 24px);margin-top:16px;border-radius:18px}
+  #accueil .hero-info{padding:18px 10px 24px}
+  #accueil .hero-media{border-radius:14px}
+  .settings-choice{grid-template-columns:1fr;gap:8px}
+  .settings-segmented{width:100%}
+  .settings-segmented button{flex:1;padding-inline:5px;font-size:.82rem}
+}
+</style>
 </head>
 <body>
 
@@ -960,33 +1198,54 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
     <button class="utility-backdrop" type="button" aria-label="Fermer le panneau" data-i18n-aria="close"></button>
     <aside class="utility-panel" aria-label="Paramètres et contact" data-i18n-aria="utilityTitle">
       <div class="utility-panel-header">
-        <h2 data-i18n="utilityTitle">Paramètres &amp; contact</h2>
+        <div class="utility-panel-heading">
+          <p class="utility-kicker" data-i18n="preferencesEyebrow">Préférences du site</p>
+          <h2 data-i18n="utilityTitle">Paramètres &amp; contact</h2>
+        </div>
         <button class="utility-close" id="utility-close" type="button" data-i18n="close">Fermer</button>
       </div>
 
       <section class="settings-panel" aria-label="Paramètres du site" data-i18n-aria="settingsTitle">
         <h3 data-i18n="settingsTitle">Paramètres</h3>
-        <label for="language-select"><span data-i18n="languageLabel">Langue</span>
-          <select id="language-select" aria-label="Langue" data-i18n-aria="languageLabel">
+        <div class="settings-choice">
+          <span class="settings-choice-label" id="language-setting-label" data-i18n="languageLabel">Langue</span>
+          <div class="settings-segmented" role="group" aria-labelledby="language-setting-label" data-setting-select="language-select">
+            <button type="button" data-setting-value="fr" aria-pressed="true">Français</button>
+            <button type="button" data-setting-value="en" aria-pressed="false">English</button>
+            <button type="button" data-setting-value="wo" aria-pressed="false">Wolof</button>
+          </div>
+          <select id="language-select" class="sr" aria-labelledby="language-setting-label" tabindex="-1" aria-hidden="true">
             <option value="fr">Français</option>
             <option value="en">English</option>
             <option value="wo">Wolof</option>
           </select>
-        </label>
-        <label for="theme-select"><span data-i18n="themeLabel">Thème</span>
-          <select id="theme-select">
+        </div>
+        <div class="settings-choice">
+          <span class="settings-choice-label" id="theme-setting-label" data-i18n="themeLabel">Thème</span>
+          <div class="settings-segmented" role="group" aria-labelledby="theme-setting-label" data-setting-select="theme-select">
+            <button type="button" data-setting-value="system" data-i18n="themeSystem" aria-pressed="true">Automatique</button>
+            <button type="button" data-setting-value="light" data-i18n="themeLight" aria-pressed="false">Clair</button>
+            <button type="button" data-setting-value="dark" data-i18n="themeDark" aria-pressed="false">Sombre</button>
+          </div>
+          <select id="theme-select" class="sr" aria-labelledby="theme-setting-label" tabindex="-1" aria-hidden="true">
             <option value="system" data-i18n="themeSystem">Automatique</option>
             <option value="light" data-i18n="themeLight">Clair</option>
             <option value="dark" data-i18n="themeDark">Sombre</option>
           </select>
-        </label>
-        <label for="text-size-select"><span data-i18n="textSizeLabel">Taille du texte</span>
-          <select id="text-size-select">
+        </div>
+        <div class="settings-choice">
+          <span class="settings-choice-label" id="text-size-setting-label" data-i18n="textSizeLabel">Taille du texte</span>
+          <div class="settings-segmented" role="group" aria-labelledby="text-size-setting-label" data-setting-select="text-size-select">
+            <button type="button" data-setting-value="normal" data-i18n="textSizeNormal" aria-pressed="true">Normale</button>
+            <button type="button" data-setting-value="large" data-i18n="textSizeLarge" aria-pressed="false">Grande</button>
+            <button type="button" data-setting-value="xlarge" data-i18n="textSizeExtraLarge" aria-pressed="false">Très grande</button>
+          </div>
+          <select id="text-size-select" class="sr" aria-labelledby="text-size-setting-label" tabindex="-1" aria-hidden="true">
             <option value="normal" data-i18n="textSizeNormal">Normale</option>
             <option value="large" data-i18n="textSizeLarge">Grande</option>
             <option value="xlarge" data-i18n="textSizeExtraLarge">Très grande</option>
           </select>
-        </label>
+        </div>
         <label class="settings-check"><input id="voice-setting" type="checkbox" checked><span data-i18n="voiceSetting">Autoriser la dictée vocale</span></label>
         <label class="settings-check"><input id="reading-comfort-setting" type="checkbox"><span data-i18n="readingComfort">Confort de lecture (espacement accru)</span></label>
         <p class="settings-help" data-i18n="settingsSaved">Ces préférences sont enregistrées uniquement dans ce navigateur.</p>
@@ -1376,6 +1635,9 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   copy.fr.serviceNotReady="Le suivi doit être configuré dans Supabase avant utilisation.";
   copy.en.serviceNotReady="Online tracking must be configured in Supabase before use.";
   copy.wo.serviceNotReady="War nañu jëfandikoo Supabase ngir toppandoo bi dox.";
+  copy.fr.localPreviewUnavailable="En aperçu local, le suivi en ligne est désactivé. Ouvrez le site publié pour envoyer ou consulter une déclaration.";
+  copy.en.localPreviewUnavailable="Online tracking is disabled in local preview. Open the published site to submit or view a report.";
+  copy.wo.localPreviewUnavailable="Toppandoo bi doxul ci seetlu local. Ubbi site bi ñu siiwal ngir yónnee walla seet kayit.";
   copy.fr.privacyHeading="Informations sur le traitement des données";
   copy.en.privacyHeading="Information about personal data";
   copy.wo.privacyHeading="Xibaar ci denc xibaar yi";
@@ -1581,8 +1843,11 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
 
   var declarationFunctionUrl="https://yivapnpnitcrwcyuqqze.supabase.co/functions/v1/declarations";
   var declarationPublishableKey="sb_publishable_L6V88nAo_rLmAqs3mIIK0A__-i7YuKD";
+  var secureServiceOrigin=window.location.protocol==="https:"&&
+    !["localhost","127.0.0.1","[::1]"].includes(window.location.hostname);
 
   function api(body){
+    if(!secureServiceOrigin)return Promise.reject(new Error(text("localPreviewUnavailable")));
     return fetch(declarationFunctionUrl,{
       method:"POST",
       headers:{"Content-Type":"application/json","apikey":declarationPublishableKey},
@@ -1900,13 +2165,13 @@ main.wrap{padding-block:clamp(32px,3vw,48px) 0}
   Object.assign(t.fr,{whatsapp:"Écrire sur WhatsApp",call:"Appeler",whatsappAria:"Nous contacter sur WhatsApp",callAria:"Appeler le service"});
   Object.assign(t.en,{whatsapp:"Message us on WhatsApp",call:"Call us",whatsappAria:"Contact us on WhatsApp",callAria:"Call the service"});
   Object.assign(t.wo,{whatsapp:"Bindal nu ci WhatsApp",call:"Woo nu",whatsappAria:"Jokkoo ak nun ci WhatsApp",callAria:"Woo sarwiis bi"});
-  Object.assign(t.fr,{utilityTitle:"Paramètres et contact"});
+  Object.assign(t.fr,{utilityTitle:"Paramètres & contact",preferencesEyebrow:"Préférences du site"});
   Object.assign(t.fr,{installTitle:"Installer l’application",installText:"Ajoutez le site à l’écran d’accueil de votre téléphone pour l’ouvrir comme une application.",installButton:"Installer l’application",installIos:"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil »."});
   Object.assign(t.fr,{shareAppButton:"Partager l’application",shareAppText:"Envoyez le lien du service de réclamations Dem Dikk à vos proches.",shareAppTitle:"Service de réclamations Dem Dikk",shareAppMessage:"Découvrez le service Dem Dikk pour déclarer et suivre les objets et bagages perdus.",shareAppDone:"Partage effectué.",shareAppCopied:"Lien copié. Vous pouvez l’envoyer à vos proches.",shareAppFallback:"Copiez ce lien pour le partager : {url}",shareAppError:"Le lien du service est temporairement indisponible."});
-  Object.assign(t.en,{utilityTitle:"Settings & contact"});
+  Object.assign(t.en,{utilityTitle:"Settings & contact",preferencesEyebrow:"Site preferences"});
   Object.assign(t.en,{installTitle:"Install the app",installText:"Add this site to your phone’s home screen to open it like an app.",installButton:"Install the app",installIos:"On iPhone: tap Safari’s Share button, then “Add to Home Screen”."});
   Object.assign(t.en,{shareAppButton:"Share the app",shareAppText:"Send the Dem Dikk claims service link to your friends and family.",shareAppTitle:"Dem Dikk claims service",shareAppMessage:"Discover Dem Dikk’s service for reporting and tracking lost property and baggage.",shareAppDone:"Share complete.",shareAppCopied:"Link copied. You can send it to your friends.",shareAppFallback:"Copy this link to share it: {url}",shareAppError:"The service link is temporarily unavailable."});
-  Object.assign(t.wo,{utilityTitle:"Toppatoo ak jokkoo"});
+  Object.assign(t.wo,{utilityTitle:"Toppatoo ak jokkoo",preferencesEyebrow:"Toppatoo yu site bi"});
   Object.assign(t.wo,{installTitle:"Installer l’application",installText:"Ajoutez le site à l’écran d’accueil de votre téléphone pour l’ouvrir comme une application.",installButton:"Installer l’application",installIos:"Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil »."});
   Object.assign(t.wo,{shareAppButton:"Yónnee site bi",shareAppText:"Yónneeel sa xarit yi linku sarwiisu jokkoo Dem Dikk.",shareAppTitle:"Sarwiisu jokkoo Dem Dikk",shareAppMessage:"Xoolal sarwiisu Dem Dikk ngir yónnee xibaar ci yëkkatu yi ñu réer.",shareAppDone:"Yónnee nañu ko.",shareAppCopied:"Kopiye nañu link bi. Mën nga ko yónnee sa xarit yi.",shareAppFallback:"Kopiyel link bii ngir yónnee ko: {url}",shareAppError:"Le lien du service est temporairement indisponible."});
   t.en.pdfBrandTitle="Dem Dikk — Lost property and baggage";
@@ -2658,6 +2923,29 @@ var mainLanguageSelect=document.getElementById("language-select");if(mainLanguag
     if(a)d.open=true;
   });
   ouvrir();
+})();
+</script>
+<script id="settings-segment-controls">
+(function(){
+  document.querySelectorAll(".settings-segmented").forEach(function(group){
+    var select=document.getElementById(group.getAttribute("data-setting-select"));
+    if(!select)throw new Error("Sélecteur de préférence introuvable.");
+    var buttons=group.querySelectorAll("button[data-setting-value]");
+    function synchronize(){
+      buttons.forEach(function(button){
+        button.setAttribute("aria-pressed",String(button.getAttribute("data-setting-value")===select.value));
+      });
+    }
+    group.addEventListener("click",function(event){
+      var button=event.target.closest("button[data-setting-value]");
+      if(!button||!group.contains(button))return;
+      select.value=button.getAttribute("data-setting-value");
+      select.dispatchEvent(new Event("change",{bubbles:true}));
+      synchronize();
+    });
+    select.addEventListener("change",synchronize);
+    synchronize();
+  });
 })();
 </script>
 </body>
