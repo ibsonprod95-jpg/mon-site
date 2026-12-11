@@ -1187,6 +1187,30 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
 .tracking-section #track-status{min-height:0;margin:14px 0 0;color:#F7F8F2;font-size:.92rem}
 </style>
 <style>#accueil .hero-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important}#accueil .hero-media img{max-height:none!important;min-height:0!important;width:100%;height:auto!important;aspect-ratio:auto!important;transform:none!important;object-fit:contain!important;object-position:center}</style>
+<style id="retouches-fond-blanc">
+#accueil.hero,#suivi.tracking-section{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#accueil .hero-info{background:transparent}
+#accueil .hero-copy h2,#suivi h2,#suivi .field label,#suivi #track-status{color:var(--ink)}
+#accueil .hero-copy p,#suivi>p:not(.tracking-kicker):not(#track-status){color:var(--ink-2)}
+#accueil .hero-kicker,#suivi .tracking-kicker{color:var(--accent)}
+#accueil .hero-cta .btn.quiet,#accueil .hero-cta .btn.ghost{color:var(--ink);border-color:var(--line-strong)}
+#accueil .hero-cta .btn.quiet:hover,#accueil .hero-cta .btn.ghost:hover{background:var(--soft);border-color:var(--accent)}
+#suivi .field input{border:1.5px solid var(--line-strong)}
+#suivi #track-button:hover{background:var(--brand-dark)}
+</style>
+<style id="telephone-simple">
+@media (max-width:600px){
+ .topbar,#accueil .hero-kicker,.actions a[href="#suivi"],#service .how-list li p,#service .how-list li div>span{display:none!important}
+ #service .how-list+p,#service h2~p:not(.n){display:none}
+ #accueil .hero-info{padding-top:12px}
+ #accueil .hero-copy h2{font-size:2rem;line-height:1.1}
+ #service.section{padding-block:24px}
+ #service .how-list{gap:8px}
+ #service .how-list li{padding:12px 14px;min-height:0}
+ #suivi #track-button{width:100%;justify-content:center}
+ #suivi h2{font-size:1.6rem}
+}
+</style>
 </head>
 <body>
 
@@ -1503,7 +1527,7 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
         <p data-track-key="submitIntro">Pour obtenir un code de suivi, envoyez les renseignements au service. Seules les images peuvent être jointes à la déclaration.</p>
         <div class="privacy-note"><strong data-track-key="privacyHeading">Informations sur le traitement des données</strong><br><span id="declaration-privacy" role="status" aria-live="polite"></span></div>
         <label class="consent-label"><input id="declaration-consent" type="checkbox">
-          <span data-track-key="consentText">J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code privé ne pourra pas être récupéré si je le perds.</span>
+          <span data-track-key="consentText">J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code de suivi ne pourra pas être récupéré si je le perds.</span>
         </label>
         <button id="submit-declaration" class="btn primary" type="button" disabled data-track-key="submitButton">Envoyer et créer mon suivi</button>
         <p id="submit-status" class="tracking-status" role="status" aria-live="polite"></p>
@@ -1517,9 +1541,9 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
 <!-- ============ Suivi ============ -->
 <div class="wrap">
   <section class="card tracking-section noprint" id="suivi" aria-labelledby="tracking-title">
-  <p class="tracking-kicker" data-track-key="trackingKicker">Code confidentiel</p>
+  <p class="tracking-kicker" data-track-key="trackingKicker">Code de suivi</p>
     <h2 id="tracking-title" data-track-key="trackTitle">Suivre ma déclaration</h2>
-    <p data-track-key="trackIntro">Saisissez le code confidentiel reçu après votre déclaration pour consulter le dossier.</p>
+    <p data-track-key="trackIntro">Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier.</p>
     <form id="track-form">
       <div class="field"><label for="tracking-code" data-track-key="trackingCodeLabel">Code de suivi</label>
       <input id="tracking-code" name="trackingCode" data-track-placeholder="trackingCodePlaceholder" autocomplete="off" required maxlength="100"></div>
@@ -1673,8 +1697,8 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
 <script>
 (function(){
   var copy={
-    fr:{submitTitle:"Enregistrer ma déclaration en ligne",submitIntro:"Pour obtenir un code de suivi, envoyez les renseignements ci-dessus au service. Seules les images peuvent être jointes au suivi en ligne. Pour les autres fichiers, exportez la fiche PDF et transmettez le fichier original séparément.",consentText:"J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code privé ne pourra pas être récupéré si je le perds.",submitButton:"Envoyer et créer mon suivi",trackTitle:"Suivre ma déclaration",trackIntro:"Saisissez le code confidentiel reçu après votre déclaration pour consulter le dossier.",trackingCodeLabel:"Code de suivi",trackingSecretLabel:"Code privé",trackButton:"Consulter le dossier",working:"Envoi en cours…",loading:"Recherche du dossier…",missingFields:"Veuillez remplir votre nom, téléphone, description, lieu, date de perte et créneau horaire.",needConsent:"Veuillez accepter l’enregistrement des données avant l’envoi.",genericError:"Une erreur est survenue. Veuillez réessayer.",created:"Déclaration enregistrée. Conservez ce code : il ne sera affiché qu’une seule fois.",secretLabel:"Code privé (à garder secret)",trackingResult:"Dossier enregistré",status:"Statut",updated:"Dernière mise à jour",history:"Historique du dossier",noHistory:"Aucun historique pour le moment.",note:"Message du service",photos:"Fichiers joints",baggagePhoto:"Photo du bagage",ticketPhoto:"Justificatif",badPhoto:"Impossible de lire ce fichier.",largePhoto:"Choisissez une image de moins de 15 Mo pour pouvoir la joindre.",submitError:"Impossible d’enregistrer la déclaration.",notFound:"Dossier introuvable ou codes incorrects.",received:"Reçu",searching:"Recherche en cours",found:"Bagage retrouvé",closed:"Dossier clôturé"},
-    en:{submitTitle:"Submit a report online",submitIntro:"Send the details above to the service to receive a tracking code. Only images can be attached to online tracking. For other file types, export the PDF form and send the original file separately.",consentText:"I agree to storing my contact details and report information for processing and follow-up. I understand the private code cannot be recovered if I lose it.",submitButton:"Submit and create tracking",trackTitle:"Track my report",trackIntro:"Enter the private code you received after submitting your report to view it.",trackingCodeLabel:"Tracking code",trackingSecretLabel:"Private code",trackButton:"View report",working:"Submitting…",loading:"Looking up your report…",missingFields:"Enter your name, phone number, description, location, date of loss and time slot.",needConsent:"Please agree to data storage before submitting.",genericError:"Something went wrong. Please try again.",created:"Report saved. Keep this code safe: it will only be shown once.",secretLabel:"Private code (keep it secret)",trackingResult:"Report saved",status:"Status",updated:"Last updated",history:"Report history",noHistory:"No history yet.",note:"Service message",photos:"Attached files",baggagePhoto:"Baggage photo",ticketPhoto:"Supporting file",badPhoto:"Could not read this file.",largePhoto:"Choose an image smaller than 15 MB to attach it.",submitError:"Could not save your report.",notFound:"Report not found or codes are incorrect.",received:"Received",searching:"Search in progress",found:"Baggage found",closed:"Case closed"},
+    fr:{submitTitle:"Enregistrer ma déclaration en ligne",submitIntro:"Pour obtenir un code de suivi, envoyez les renseignements ci-dessus au service. Seules les images peuvent être jointes au suivi en ligne. Pour les autres fichiers, exportez la fiche PDF et transmettez le fichier original séparément.",consentText:"J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code de suivi ne pourra pas être récupéré si je le perds.",submitButton:"Envoyer et créer mon suivi",trackTitle:"Suivre ma déclaration",trackIntro:"Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier.",trackingCodeLabel:"Code de suivi",trackingSecretLabel:"Code privé",trackButton:"Consulter le dossier",working:"Envoi en cours…",loading:"Recherche du dossier…",missingFields:"Veuillez remplir votre nom, téléphone, description, lieu, date de perte et créneau horaire.",needConsent:"Veuillez accepter l’enregistrement des données avant l’envoi.",genericError:"Une erreur est survenue. Veuillez réessayer.",created:"Déclaration enregistrée. Conservez ce code : il ne sera affiché qu’une seule fois.",secretLabel:"Code privé (à garder secret)",trackingResult:"Dossier enregistré",status:"Statut",updated:"Dernière mise à jour",history:"Historique du dossier",noHistory:"Aucun historique pour le moment.",note:"Message du service",photos:"Fichiers joints",baggagePhoto:"Photo du bagage",ticketPhoto:"Justificatif",badPhoto:"Impossible de lire ce fichier.",largePhoto:"Choisissez une image de moins de 15 Mo pour pouvoir la joindre.",submitError:"Impossible d’enregistrer la déclaration.",notFound:"Dossier introuvable ou codes incorrects.",received:"Reçu",searching:"Recherche en cours",found:"Bagage retrouvé",closed:"Dossier clôturé"},
+    en:{submitTitle:"Submit a report online",submitIntro:"Send the details above to the service to receive a tracking code. Only images can be attached to online tracking. For other file types, export the PDF form and send the original file separately.",consentText:"I agree to storing my contact details and report information for processing and follow-up. I understand the tracking code cannot be recovered if I lose it.",submitButton:"Submit and create tracking",trackTitle:"Track my report",trackIntro:"Enter the tracking code you received after submitting your report to view it.",trackingCodeLabel:"Tracking code",trackingSecretLabel:"Private code",trackButton:"View report",working:"Submitting…",loading:"Looking up your report…",missingFields:"Enter your name, phone number, description, location, date of loss and time slot.",needConsent:"Please agree to data storage before submitting.",genericError:"Something went wrong. Please try again.",created:"Report saved. Keep this code safe: it will only be shown once.",secretLabel:"Private code (keep it secret)",trackingResult:"Report saved",status:"Status",updated:"Last updated",history:"Report history",noHistory:"No history yet.",note:"Service message",photos:"Attached files",baggagePhoto:"Baggage photo",ticketPhoto:"Supporting file",badPhoto:"Could not read this file.",largePhoto:"Choose an image smaller than 15 MB to attach it.",submitError:"Could not save your report.",notFound:"Report not found or codes are incorrect.",received:"Received",searching:"Search in progress",found:"Baggage found",closed:"Case closed"},
     wo:{submitTitle:"Yónnee kayit ci internet",submitIntro:"Yónnee xibaar yi ci kaw ngir jot kodu toppandoo. Foto yi amul solo te ñu mën nañu leen yónnee ak kayit bi.",consentText:"Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Xam naa ne mëneesula delloo kodu sir bi bu ma ko réeree.",submitButton:"Yónnee te sos toppandoo",trackTitle:"Toppandoo sama kayit",trackIntro:"Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko.",trackingCodeLabel:"Kodu toppandoo",trackingSecretLabel:"Kodu sir",trackButton:"Seet dosiye bi",working:"Mi ngi yónnee…",loading:"Mi ngi seet dosiye bi…",missingFields:"Dugalal sa tur, nimero telefon, melokaan, fu mu réer, bés bi ak waxtu bi.",needConsent:"Nangul denc xibaar yi bala ngay yónnee.",genericError:"Am na jafe-jafe. Jéemaatal.",created:"Kayit bi denc nañu ko. Dencal kodu toppandoo bi ci sir: kenn du la ko wone beneen yoon.",secretLabel:"Kodu sir (denc ko ci sir)",trackingResult:"Kayit bi denc nañu ko",status:"Taxawaay",updated:"Yeesal bu mujj",history:"Taarixu dosiye bi",noHistory:"Amagul taarix.",note:"Bataaxalu sarwiis bi",photos:"Foto yi",baggagePhoto:"Foto yëkkatu bi",ticketPhoto:"Foto tikke bi",badPhoto:"Mëneesula jàng foto bi.",largePhoto:"Tànnal nataal bu ndaw lu ëpp 15 Mo ngir yokk ko.",submitError:"Mëneesula denc kayit bi.",notFound:"Dosiye bi amul walla kode yi jubul.",received:"Jot nañu ko",searching:"Seet mi ngi dox",found:"Gis nañu yëkkatu bi",closed:"Dosiye bi tëj nañu ko"}
   };
   copy.fr.submitIntro="Si le suivi en ligne est activé, seules les images peuvent être jointes à la déclaration. Pour les autres formats, exportez la fiche PDF puis envoyez le fichier original séparément au service.";
@@ -1698,8 +1722,8 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
   copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code de suivi donne accès au dossier et ne pourra pas être récupéré si je le perds.";
   copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. I understand the tracking code gives access to the report and cannot be recovered if I lose it.";
   copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Kodu toppandoo bi dafay may jot ci dosiye bi te mëneesula delloo ko bu ma ko réeree.";
-  copy.fr.trackIntro="Saisissez le code confidentiel reçu après votre déclaration pour consulter le dossier.";
-  copy.en.trackIntro="Enter the private code you received after submitting your report to view it.";
+  copy.fr.trackIntro="Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier.";
+  copy.en.trackIntro="Enter the tracking code you received after submitting your report to view it.";
   copy.wo.trackIntro="Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko.";
   copy.fr.created="Déclaration enregistrée. Conservez cette référence confidentielle : elle ne sera affichée qu’une seule fois.";
   copy.en.created="Report saved. Keep this reference private: it will only be shown once.";
@@ -1727,7 +1751,7 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
     trackingCodeShared:"Code de suivi partagé.",
     trackingCodeShareCopied:"Code de suivi copié avec le lien. Vous pouvez le coller dans votre message.",
     trackingCodeShareError:"Le partage a échoué. Réessayez ou copiez le code affiché.",
-    trackIntro:"Saisissez le code confidentiel reçu après votre déclaration pour consulter le dossier."
+    trackIntro:"Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier."
   });
   Object.assign(copy.en,{
     created:"Report saved. Use the tracking code below to view your report.",
@@ -1743,7 +1767,7 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
     trackingCodeShared:"Tracking code shared.",
     trackingCodeShareCopied:"Tracking code and link copied. You can paste them into your message.",
     trackingCodeShareError:"Sharing failed. Try again or copy the code shown.",
-    trackIntro:"Enter the private code you received after submitting your report to view it."
+    trackIntro:"Enter the tracking code you received after submitting your report to view it."
   });
   Object.assign(copy.wo,{
     created:"Kayit bi denc nañu ko. Jëfandikool kodu toppandoo bi ci suuf ngir seet sa kayit.",
@@ -1761,8 +1785,8 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
     trackingCodeShareError:"Yónnee bi antuwul. Jéemaatal walla kopiyel kodu bi.",
     trackIntro:"Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko."
   });
-  Object.assign(copy.fr,{trackingKicker:"Code confidentiel",trackingCodePlaceholder:"Votre code de suivi"});
-  Object.assign(copy.en,{trackingKicker:"Private code",trackingCodePlaceholder:"Your tracking code"});
+  Object.assign(copy.fr,{trackingKicker:"Code de suivi",trackingCodePlaceholder:"Votre code de suivi"});
+  Object.assign(copy.en,{trackingKicker:"Tracking code",trackingCodePlaceholder:"Your tracking code"});
   Object.assign(copy.wo,{trackingKicker:"Kodu sir",trackingCodePlaceholder:"Sa kodu toppandoo"});
   Object.assign(copy.fr,{baggagePhotoUploadLabel:"Photo de votre bagage (facultatif)",takenBaggagePhotoUploadLabel:"Photo du bagage pris par erreur (facultatif)",imageUploadHelp:"Ajoutez une photo pour aider le service à reconnaître le bagage.",takenBaggagePhoto:"Photo du bagage pris par erreur"});
   Object.assign(copy.en,{baggagePhotoUploadLabel:"Photo of your baggage (optional)",takenBaggagePhotoUploadLabel:"Photo of the bag taken by mistake (optional)",imageUploadHelp:"Add a photo to help the service identify the bag.",takenBaggagePhoto:"Photo of the bag taken by mistake"});
