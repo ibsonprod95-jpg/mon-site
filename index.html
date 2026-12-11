@@ -1509,6 +1509,7 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
         <div class="fiche">
           <div class="fiche-head"><span class="logo sm" role="img" aria-label="Logo Dem Dikk"></span><span data-i18n="pdfBrandTitle">Dem Dikk — Objets et bagages perdus</span></div>
           <div class="fiche-body">
+            <div id="fiche-bag-photos"></div>
             <div class="photo ticket" id="ph2" data-i18n="noFile" role="status" aria-live="polite" aria-atomic="true">Aucun fichier ajouté</div>
             <dl>
               <dt data-i18n="ownerLabel">Propriétaire</dt><dd id="o-nom">—</dd>
@@ -3115,6 +3116,25 @@ var mainLanguageSelect=document.getElementById("language-select");if(mainLanguag
       });
     });
   }
+})();
+</script>
+<script id="photo-sur-fiche">
+(function(){
+  var box=document.getElementById("fiche-bag-photos"),ticket=document.getElementById("ph2"),ids=["baggage-photo","taken-baggage-photo"];
+  function show(){
+    box.replaceChildren();
+    ids.forEach(function(id){
+      var input=document.getElementById(id),file=input.files&&input.files[0];
+      if(!file)return;
+      var img=new Image();img.alt=input.labels[0].textContent;
+      img.style.cssText="display:block;max-width:100%;max-height:240px;margin:0 auto 12px;border-radius:10px";
+      box.appendChild(img);
+      var r=new FileReader();r.onload=function(){img.src=r.result};r.readAsDataURL(file);
+    });
+    var none=box.children.length&&!document.getElementById("ticket").files.length;
+    ticket.style.display=none?"none":"";
+  }
+  ids.concat("ticket").forEach(function(id){document.getElementById(id).addEventListener("change",show)});
 })();
 </script>
 </body>
