@@ -1,0 +1,122 @@
+/* =====================================================================
+   Refonte sobre et professionnelle (décembre 2026)
+   Identité : jaune du logo Dem Dikk pour l'action principale,
+   vert profond pour les liens et le suivi, fond blanc. Textes et polices de l'ancien site conservés.
+   Seule l'apparence change : aucun script ni identifiant n'est modifié.
+   ===================================================================== */
+:root{
+  --paper:#FFFFFF;
+  --surface:#FFFFFF;
+  --soft:#F3F6F5;
+  --ink:#14201F;
+  --ink-2:#3E4D4A;
+  --muted:#5E6E6B;
+  --line:#E2E8E6;
+  --line-strong:#C7D1CE;
+  --brand:#FEDC00;
+  --brand-dark:#E8C700;
+  --on-brand:#14201F;
+  --accent:#0E6E68;
+  --accent-dark:#0A5450;
+  --accent-soft:#EDF5F3;
+  --r:12px;
+  --r-sm:10px;
+  --shadow-sm:none;
+  --shadow-md:0 1px 2px rgba(20,32,31,.05);
+  --shadow-lg:0 14px 36px rgba(20,32,31,.14);
+}
+:root[data-theme="dark"]{--soft:#121C1A;--brand-dark:#F2D200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#121C1A;--brand-dark:#F2D200}}
+.topbar{background:#14201F;color:#F4F7F6}
+
+/* ---------- Boutons ---------- */
+.btn{border-radius:var(--r-sm);min-height:50px;padding:0 24px}
+.btn:hover{transform:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:none}
+.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:var(--on-brand);box-shadow:none}
+.btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted)}
+
+/* ---------- En-tête ---------- */
+.site-header{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (min-width:821px){
+  #primary-navigation a{border-radius:var(--r-sm)}
+  #primary-navigation a:hover{background:var(--soft);color:var(--ink)}
+  #primary-navigation a.nav-help{border-radius:var(--r-sm)}
+}
+
+/* ---------- Accueil : bandeau officiel, titre, deux actions ---------- */
+.hero,#accueil.hero{background:var(--paper)}
+.hero-media,#accueil .hero-media{background:transparent;box-shadow:none;border-radius:14px}
+.hero-info,#accueil .hero-info{background:var(--paper);padding:clamp(26px,4vw,40px) 0 clamp(18px,2.4vw,28px)}
+#accueil .hero-copy p{max-width:60ch}
+
+.actions{gap:14px}
+.action{border-radius:var(--r);box-shadow:none;background:var(--paper)}
+.action:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+.action .chip{border-radius:12px}
+.action.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.action.primary small{color:rgba(20,32,31,.78)}
+.action.primary .chip{background:rgba(20,32,31,.1);color:var(--on-brand)}
+.action.primary .go{color:var(--on-brand)}
+.action.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+
+/* ---------- Comment ça marche ---------- */
+.how-list li{background:var(--soft);border-color:transparent;box-shadow:none;border-radius:var(--r)}
+.how-list li:hover{box-shadow:none;transform:none}
+.how-list .n{background:var(--brand);color:var(--on-brand)}
+
+/* ---------- Cartes et formulaire ---------- */
+.card{box-shadow:none;border-radius:var(--r)}
+.progress li.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.progress li[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.segmented{border-radius:var(--r-sm);background:var(--soft)}
+.segmented button{border-radius:8px}
+.segmented button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:none}
+.fiche{border-color:var(--line-strong)}
+.fiche-head{background:var(--brand);color:var(--on-brand)}
+.privacy-note{background:var(--soft)}
+.more{background:var(--soft);border-color:transparent}
+
+/* ---------- Code de suivi bien visible ---------- */
+.tracking-result{background:var(--accent-soft)}
+.tracking-result code{background:var(--paper);text-align:center;font-size:clamp(1.4rem,5vw,1.9rem);letter-spacing:.06em}
+
+/* ---------- Navettes AIBD : repliées, hors du chemin principal ---------- */
+.navette{padding-block:clamp(8px,2vw,20px) 0}
+.navette-fold{border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
+.navette-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none;font-weight:700}
+.navette-fold>summary::-webkit-details-marker{display:none}
+.navette-fold>summary::after{content:"+";font-size:1.5rem;line-height:1;font-weight:500;color:var(--accent)}
+.navette-fold[open]>summary::after{content:"\2212"}
+.navette-fold>.card{border:0;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);background:var(--paper)}
+
+/* ---------- Pied de page : l'essentiel ---------- */
+.site-footer{background:#14201F;color:#C6D3D0}
+:root[data-theme="dark"] .site-footer{background:#0A1211}
+.site-footer a:hover{color:var(--brand)}
+@media (min-width:1001px){
+  .foot-grid{grid-template-columns:1.5fr 1fr 1fr}
+  .foot-grid>div:nth-child(4){display:none}
+}
+@media (max-width:1000px){.foot-grid>div:nth-child(4){display:none}}
+
+/* ---------- Assistant : discret ---------- */
+.assistant-toggle{background:#14201F;color:#fff;border:2px solid var(--brand);box-shadow:0 8px 24px rgba(20,32,31,.28)}
+.assistant-toggle:hover{background:#26403D;transform:none;box-shadow:0 8px 24px rgba(20,32,31,.34)}
+
+/* ---------- Alignement : une seule colonne de 1120 px ---------- */
+.hero-media,#accueil .hero-media{width:min(100%,1120px)}
+.hero-info>.wrap{width:min(1120px,100%)}
+@media (min-width:901px){.actions-band.wrap{width:min(1120px,calc(100% - (var(--gutter)*2)))}}
+
+/* ---------- Bouton d'action principal sous le titre ---------- */
+.hero-cta-main{margin-top:24px;gap:12px}
+.hero-cta-main .btn-xl{min-height:58px;padding:0 30px;font-size:1.0625rem;font-weight:800;gap:10px}
+.hero-cta-main .btn-xl svg{width:22px;height:22px;flex:none}
+.hero-cta-main .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 8px 22px rgba(232,199,0,.35)}
+.hero-cta-main .btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:var(--on-brand)}
+.hero-cta-main .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:640px){.hero-cta-main .btn{width:100%;flex:1 1 100%}}
+#hero-lost{display:none}
+@media (min-width:901px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.site-footer{padding-bottom:80px}

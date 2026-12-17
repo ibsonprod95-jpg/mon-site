@@ -1,0 +1,6 @@
+@media (max-width:600px){
+ #accueil.hero{margin-bottom:14px!important}
+ #accueil .hero-help{align-items:flex-start!important;font-size:.84rem!important;gap:8px!important;margin-top:14px!important}
+ #accueil .hero-help svg{margin-top:2px}
+ #accueil .hero-help a{white-space:normal!important}
+}

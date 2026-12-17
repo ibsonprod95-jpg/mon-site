@@ -1,0 +1,3 @@
+#accueil .hero-help{display:grid!important;grid-template-columns:18px minmax(0,1fr);column-gap:8px;row-gap:3px;align-items:start!important}
+#accueil .hero-help .hero-wa{color:var(--accent)!important;font-weight:700!important;white-space:nowrap}
+#accueil .hero-help .hero-wa{grid-column:2}

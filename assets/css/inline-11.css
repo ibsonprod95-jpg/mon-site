@@ -1,0 +1,3 @@
+.banniere{margin-top:20px;margin-bottom:24px}
+.banniere img{display:block;width:100%;max-width:900px;margin-inline:auto;height:auto;border-radius:24px;box-shadow:0 12px 32px rgba(4,50,48,.16)}
+@media (max-width:600px){.banniere{margin-top:12px}.banniere img{border-radius:16px}}
