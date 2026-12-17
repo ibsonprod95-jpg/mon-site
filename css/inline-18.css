@@ -1,0 +1,6 @@
+@media (max-width:600px){
+ .assistant-widget{right:12px!important;bottom:12px!important;transition:transform .25s ease,opacity .25s ease}
+ .assistant-widget .assistant-toggle{width:50px!important;height:50px!important}
+ .assistant-widget.away{transform:translateY(90px);opacity:0;pointer-events:none}
+ #accueil .hero-banner img{aspect-ratio:3.1/1;object-fit:cover;object-position:center top}
+}

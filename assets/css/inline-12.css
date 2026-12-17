@@ -1,0 +1,6 @@
+#accueil.hero{grid-template-columns:1fr!important;gap:0!important}
+#accueil .hero-info{padding-block:clamp(24px,4vw,48px) 20px!important}
+#accueil .hero-banner{padding:28px 38px 40px}
+#accueil .hero-banner img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 32px rgba(4,50,48,.16)}
+@media (max-width:900px){#accueil .hero-banner{padding:24px 6px 28px}}
+@media (max-width:600px){#accueil .hero-banner{padding:20px 10px 16px}#accueil .hero-banner img{border-radius:14px}}

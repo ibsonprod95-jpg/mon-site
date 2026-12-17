@@ -1,0 +1,9 @@
+#accueil.hero,#suivi.tracking-section{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#accueil .hero-info{background:transparent}
+#accueil .hero-copy h2,#suivi h2,#suivi .field label,#suivi #track-status{color:var(--ink)}
+#accueil .hero-copy p,#suivi>p:not(.tracking-kicker):not(#track-status){color:var(--ink-2)}
+#accueil .hero-kicker,#suivi .tracking-kicker{color:var(--accent)}
+#accueil .hero-cta .btn.quiet,#accueil .hero-cta .btn.ghost{color:var(--ink);border-color:var(--line-strong)}
+#accueil .hero-cta .btn.quiet:hover,#accueil .hero-cta .btn.ghost:hover{background:var(--soft);border-color:var(--accent)}
+#suivi .field input{border:1.5px solid var(--line-strong)}
+#suivi #track-button:hover{background:var(--brand-dark)}

@@ -1,13 +1,16 @@
 /* Service worker : permet l'installation et un affichage minimal sans connexion.
    Il ne met JAMAIS en cache l'API, Supabase ni les envois de formulaire. */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "aibd-dem-dikk-" + VERSION;
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/assets/dem-dikk-encore-plus-proche.jpg"
+  "/assets/dem-dikk-encore-plus-proche.jpg",
+  "/assets/hero-banner.jpg",
+  "/assets/navette-express-aibd.jpg",
+  "/assets/logo-dem-dikk.png"
 ];
 
 self.addEventListener("install", (event) => {

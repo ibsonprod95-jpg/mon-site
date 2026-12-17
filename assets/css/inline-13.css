@@ -1,0 +1,4 @@
+#accueil .hero-help{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:.95rem}
+#accueil .hero-help svg{width:18px;height:18px;flex:none;color:var(--accent)}
+#accueil .hero-help a{color:var(--ink-2);text-decoration:none;font-weight:600}
+#accueil .hero-help a:hover{color:var(--accent);text-decoration:underline}
