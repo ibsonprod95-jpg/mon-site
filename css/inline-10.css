@@ -1,0 +1,11 @@
+@media (max-width:600px){
+ .topbar,#accueil .hero-kicker,.actions a[href="#suivi"],#service .how-list li p,#service .how-list li div>span{display:none!important}
+ #service .how-list+p,#service h2~p:not(.n){display:none}
+ #accueil .hero-info{padding-top:12px}
+ #accueil .hero-copy h2{font-size:2rem;line-height:1.1}
+ #service.section{padding-block:24px}
+ #service .how-list{gap:8px}
+ #service .how-list li{padding:12px 14px;min-height:0}
+ #suivi #track-button{width:100%;justify-content:center}
+ #suivi h2{font-size:1.6rem}
+}
