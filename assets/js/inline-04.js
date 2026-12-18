@@ -7,7 +7,8 @@
       document.getElementById("o-"+i).textContent=document.getElementById(i).value.trim()||"—";
     });
     var colorValue=colorUnknown.checked?"":colorInput.value.toUpperCase();
-    document.getElementById("o-color").textContent=colorValue||window.siteText("notSpecified");
+    var swatchButton=colorValue&&document.querySelector('.swatch[data-hex="'+colorInput.value.toLowerCase()+'"]');
+    document.getElementById("o-color").textContent=swatchButton?(swatchButton.getAttribute("aria-label")||colorValue):(colorValue||window.siteText("notSpecified"));
     var colorSwatch=document.getElementById("o-color-swatch");
     colorSwatch.hidden=!colorValue;
     if(colorValue)colorSwatch.style.backgroundColor=colorValue;

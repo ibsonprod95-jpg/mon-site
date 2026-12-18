@@ -99,6 +99,7 @@
   Object.assign(copy.wo,{reportTypeLabel:"Xeetu kayit",reportConfused:"Yónnee xibaar ci yëkkatu ju ñu jaxasoo",lostOption:"Yëkkatu réer",confusedOption:"Yëkkatu ju ñu jaxasoo",takenDescriptionLabel:"Melokaanu yëkkatu bi ñu jël ci njuumte",takenDescriptionPlaceholder:"Misaal: saaku bu bul, ak rotiir",missingConfusedFields:"Waxal it ni yëkkatu bi ñu jël ci njuumte mel.",reportedBag:"Sa yëkkatu",takenBag:"Yëkkatu bi ñu jël ci njuumte"});
   var statusNames={received:"received",searching:"searching",found:"found",closed:"closed"};
   var submitButton=document.getElementById("submit-declaration");
+  var declarationCreated=false;
   var submitStatus=document.getElementById("submit-status");
   var createdResult=document.getElementById("created-tracking");
   var trackForm=document.getElementById("track-form");
@@ -224,7 +225,7 @@
     api({action:"health",language:window.siteLanguage||"fr"}).then(function(result){
       if(requestId!==healthRequest)return;
       document.getElementById("declaration-privacy").textContent=result.privacyNotice;
-      submitButton.disabled=false;
+      submitButton.disabled=declarationCreated;
       trackButton.disabled=false;
       submitStatus.textContent="";
       trackStatus.textContent="";
@@ -472,12 +473,14 @@
       createdResult.appendChild(heading);
       appendPrivateTrackingCode(createdResult,result.trackingCode);
       createdResult.hidden=false;
+      declarationCreated=true;
+      submitButton.disabled=true;
       submitStatus.textContent="";
       document.getElementById("declaration-consent").checked=false;
     }catch(error){
       submitStatus.textContent=error.message||text("submitError");
     }finally{
-      submitButton.disabled=false;
+      submitButton.disabled=declarationCreated;
     }
   });
 
