@@ -338,6 +338,9 @@ input:not([type=checkbox]):not([type=color]),textarea,select#lieu,select#time-sl
 textarea{min-height:120px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(14,110,104,.14)}
 input[type=file]{padding:10px 14px;font-size:.92rem}
+/* Date et heure : même largeur que les autres champs, sans débordement (iPhone/Android) */
+.field>input{min-width:0}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;inline-size:100%;max-inline-size:100%;min-inline-size:0;text-align:left}
 input[type=file]::file-selector-button{
   margin-right:14px;padding:9px 16px;border:0;border-radius:var(--r-pill);
   background:var(--accent);color:#fff;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
