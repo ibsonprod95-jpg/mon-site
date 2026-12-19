@@ -278,10 +278,10 @@ h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;letter-spacing:-.025em}
 .tracking-section .field{display:grid;gap:10px}
 .tracking-section .field label{color:#F7F8F2;font-size:1.2rem;font-weight:700}
 .tracking-section .field input{
-  min-height:66px;padding:0 20px;border:0;border-radius:13px;
-  background:#fff;color:#063B3F;font-size:1.2rem
+  min-height:66px;padding:0 20px;border-radius:13px;
+  background:#15201E;color:#F7F8F2;font-size:1.2rem;border:1.5px solid #3A4A46
 }
-.tracking-section .field input::placeholder{color:#60736A;opacity:1}
+.tracking-section .field input::placeholder{color:#93A5A1;opacity:1}
 .tracking-section .field input:focus-visible{outline:3px solid #FEDC00;outline-offset:3px}
 .tracking-section .step-actions{justify-content:flex-start;margin:0}
 .tracking-section #track-button{

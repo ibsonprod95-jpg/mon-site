@@ -5,3 +5,10 @@
 #declare-card{padding-bottom:96px!important}
  #accueil .hero-banner img{aspect-ratio:3.1/1;object-fit:cover;object-position:center top}
 }
+/* Placeholders lisibles dans les deux thèmes */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* Champ photo : texte « aucun fichier » ne déborde plus */
+input[type=file]{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+input[type=file]::file-selector-button{margin-right:12px}
+/* Nom de la couleur choisie */
+.swatch-name{margin-top:10px;font-weight:700;color:var(--ink)}
