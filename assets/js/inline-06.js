@@ -143,10 +143,15 @@ var mainLanguageSelect=document.getElementById("language-select");if(mainLanguag
       b.setAttribute("aria-label",window.siteLanguage==="en"?colors[i][2]:colors[i][1]);
     });
   }
-  unknown.addEventListener("change",refreshColors);
-  picker.addEventListener("input",refreshColors);
+  function showSwatchName(){
+    var chosen=[].slice.call(box.children).filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0];
+    var label=document.getElementById("swatch-name");
+    if(label)label.textContent=(!unknown.checked&&chosen)?chosen.getAttribute("aria-label"):"";
+  }
+  unknown.addEventListener("change",function(){refreshColors();showSwatchName()});
+  picker.addEventListener("input",function(){refreshColors();showSwatchName()});
   window.addEventListener("aibd-language-changed",refreshColors);
-  refreshColors();
+  refreshColors();showSwatchName();
 
   /* Langue rapide dans l'en-tête, synchronisée avec le panneau de réglages */
   var quick=document.getElementById("language-quick");
