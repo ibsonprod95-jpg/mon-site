@@ -449,7 +449,7 @@ dialog{border-radius:14px}
         if(type&&(r.declaration_type||"lost")!==type)return false;
         if(place&&r.lost_location!==place)return false;
         if(!q)return true;
-        var text=norm([r.tracking_code,r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,r.bus_number].join(" "));
+        var text=norm([r.publicReference,r.owner_name,r.phone,r.description,r.taken_description,r.color,r.lost_location,r.bus_number].join(" "));
         return text.indexOf(q)!==-1||(qd.length>=3&&digits(r.phone).indexOf(qd)!==-1);
       });
       list.sort(function(a,b){var d=new Date(a.created_at)-new Date(b.created_at);return asc?d:-d});
@@ -478,8 +478,8 @@ dialog{border-radius:14px}
         var chev=document.createElementNS("http://www.w3.org/2000/svg","svg");
         chev.setAttribute("viewBox","0 0 24 24");chev.setAttribute("class","chev");chev.setAttribute("fill","none");chev.setAttribute("stroke","currentColor");chev.setAttribute("stroke-width","2");chev.setAttribute("aria-hidden","true");
         var path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","m9 6 6 6-6 6");chev.appendChild(path);
-        var b=el("button",{type:"button",class:"row","data-id":r.id,"aria-label":"Ouvrir le dossier "+r.tracking_code},[
-          el("span",{class:"cell c-code"},[el("span",{class:"code",text:r.tracking_code}),el("small",{text:fmtStamp(r.created_at)}),confused?el("span",{class:"tag",text:"Bagage confondu"}):null]),
+        var b=el("button",{type:"button",class:"row","data-id":r.id,"aria-label":"Ouvrir le dossier "+r.publicReference},[
+          el("span",{class:"cell c-code"},[el("span",{class:"code",text:r.publicReference}),el("small",{text:fmtStamp(r.created_at)}),confused?el("span",{class:"tag",text:"Bagage confondu"}):null]),
           el("span",{class:"cell c-owner"},[el("span",{text:r.owner_name||"—"}),el("small",{text:r.phone||"—"})]),
           el("span",{class:"cell c-bag"},[/^#[0-9a-f]{6}$/i.test(r.color||"")?colorNode(r.color):null,document.createTextNode(r.description||"—")]),
           el("span",{class:"cell c-where"},[el("span",{text:r.lost_location||"—"}),el("small",{text:fmtDate(r.lost_date)+" · "+fmtTime(r.lost_time_slot)})]),
@@ -523,7 +523,7 @@ dialog{border-radius:14px}
       var r=null;for(var i=0;i<allRecords.length;i++)if(allRecords[i].id===id)r=allRecords[i];
       if(!r)return;
       activeId=id;if(trigger)lastFocus=trigger;
-      $("drawer-title").textContent=r.tracking_code;
+      $("drawer-title").textContent=r.publicReference;
       var db=$("drawer-badge");db.className="badge "+(r.status||"");db.textContent=statusLabel(r.status);
       drawerBody.replaceChildren();
       var confused=r.declaration_type==="confused";
@@ -574,7 +574,7 @@ dialog{border-radius:14px}
 
       var del=el("button",{type:"button",class:"btn danger",text:"Supprimer le dossier"});
       del.addEventListener("click",function(){
-        $("delete-text").textContent="Le dossier "+r.tracking_code+" et ses photos seront effacés définitivement.";
+        $("delete-text").textContent="Le dossier "+r.publicReference+" et ses photos seront effacés définitivement.";
         $("delete-dialog").dataset.id=r.id;$("delete-dialog").showModal();
       });
       drawerBody.appendChild(section("Zone sensible",el("div",{class:"danger-zone"},[del])));

@@ -1,7 +1,9 @@
 create table if not exists public.declarations (
   id uuid primary key,
-  tracking_code text not null unique,
-  access_secret_hash text not null,
+  tracking_code text unique,
+  tracking_key text,
+  access_secret_hash text,
+  access_secret_key text,
   owner_name text not null,
   phone text not null,
   description text not null,
@@ -33,7 +35,13 @@ alter table public.declarations
   add column if not exists lost_time_slot text,
   add column if not exists declaration_type text not null default 'lost',
   add column if not exists taken_description text,
-  add column if not exists taken_photo_path text;
+  add column if not exists taken_photo_path text,
+  add column if not exists tracking_key text,
+  add column if not exists access_secret_key text;
+
+alter table public.declarations
+  alter column tracking_code drop not null,
+  alter column access_secret_hash drop not null;
 
 alter table public.declarations
   drop constraint if exists declarations_lost_location_check,
@@ -78,6 +86,19 @@ create table if not exists public.declaration_rate_limits (
 
 create index if not exists declarations_created_at_idx
   on public.declarations (created_at desc);
+create unique index if not exists declarations_tracking_key_uidx
+  on public.declarations (tracking_key)
+  where tracking_key is not null;
+alter table public.declarations
+  drop constraint if exists declarations_tracking_key_format_check;
+alter table public.declarations
+  add constraint declarations_tracking_key_format_check
+  check (tracking_key is null or tracking_key ~ '^[0-9a-f]{64}$');
+alter table public.declarations
+  drop constraint if exists declarations_access_secret_key_format_check;
+alter table public.declarations
+  add constraint declarations_access_secret_key_format_check
+  check (access_secret_key is null or access_secret_key ~ '^[0-9a-f]{64}$');
 create index if not exists declaration_status_history_declaration_id_idx
   on public.declaration_status_history (declaration_id, created_at);
 create index if not exists declaration_rate_limits_window_start_idx
@@ -115,11 +136,14 @@ drop function if exists public.create_lost_declaration(
 drop function if exists public.create_lost_declaration(
   uuid, text, text, text, text, text, text, text, date, text, text, text, text, text, text
 );
+drop function if exists public.create_lost_declaration(
+  uuid, text, text, text, text, text, text, text, date, text, text, text, text, text, text, text
+);
 
-create or replace function public.create_lost_declaration(
+create or replace function public.create_lost_declaration_secure(
   p_id uuid,
-  p_tracking_code text,
-  p_access_secret_hash text,
+  p_tracking_key text,
+  p_access_secret_key text,
   p_owner_name text,
   p_phone text,
   p_description text,
@@ -141,12 +165,17 @@ as $$
 declare
   created public.declarations;
 begin
+  if p_tracking_key is null or p_tracking_key !~ '^[0-9a-f]{64}$'
+     or p_access_secret_key is null or p_access_secret_key !~ '^[0-9a-f]{64}$' then
+    raise exception 'Invalid declaration code fingerprints';
+  end if;
+
   insert into public.declarations (
-    id, tracking_code, access_secret_hash, owner_name, phone, description,
+    id, tracking_key, access_secret_key, owner_name, phone, description,
     color, lost_location, lost_date, lost_time_slot, bus_number, photo_path,
     ticket_path, declaration_type, taken_description, taken_photo_path
   ) values (
-    p_id, p_tracking_code, p_access_secret_hash, p_owner_name, p_phone,
+    p_id, p_tracking_key, p_access_secret_key, p_owner_name, p_phone,
     p_description, p_color, p_lost_location, p_lost_date, p_lost_time_slot,
     p_bus_number, p_photo_path, p_ticket_path, p_declaration_type,
     p_taken_description, p_taken_photo_path
@@ -228,14 +257,14 @@ begin
 end;
 $$;
 
-revoke all on function public.create_lost_declaration(
+revoke all on function public.create_lost_declaration_secure(
   uuid, text, text, text, text, text, text, text, date, text, text, text, text, text, text, text
 ) from public, anon, authenticated;
 revoke all on function public.update_lost_declaration_status(uuid, text, text)
   from public, anon, authenticated;
 revoke all on function public.consume_declaration_rate_limit(text, text, integer, integer)
   from public, anon, authenticated;
-grant execute on function public.create_lost_declaration(
+grant execute on function public.create_lost_declaration_secure(
   uuid, text, text, text, text, text, text, text, date, text, text, text, text, text, text, text
 ) to service_role;
 grant execute on function public.update_lost_declaration_status(uuid, text, text)

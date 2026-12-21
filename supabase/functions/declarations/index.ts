@@ -21,7 +21,6 @@ const lostTimePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 const states = new Set(["received", "searching", "found", "closed"]);
 const bucket = "declaration-photos";
 const maxImageBytes = 1024 * 1024;
-const iterations = 180000;
 const trackingCodeAlphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 const supabase = createClient(
@@ -39,16 +38,37 @@ function randomHex(bytes: number) {
 }
 function randomTrackingCode() {
   let suffix = "";
-  while (suffix.length < 8) {
-    for (const byte of crypto.getRandomValues(new Uint8Array(8 - suffix.length))) {
+  while (suffix.length < 12) {
+    for (const byte of crypto.getRandomValues(new Uint8Array(12 - suffix.length))) {
       if (byte < 224) suffix += trackingCodeAlphabet[byte % trackingCodeAlphabet.length];
     }
   }
   return `BG-${suffix}`;
 }
+function trackingKeyBytes() {
+  const value = Deno.env.get("TRACKING_KEY") || "";
+  if (!/^[0-9a-f]{64}$/i.test(value)) throw new HttpError(503, "Le service de suivi doit être configuré.");
+  return Uint8Array.from(value.match(/.{2}/g)!, (part) => parseInt(part, 16));
+}
+async function keyedFingerprint(purpose: "tracking" | "access", value: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", trackingKeyBytes(), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${purpose}:v1:${value}`));
+  return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+function equalFingerprint(actual: string, expected: unknown) {
+  if (!/^[0-9a-f]{64}$/.test(actual) || typeof expected !== "string" || !/^[0-9a-f]{64}$/i.test(expected)) {
+    return false;
+  }
+  let difference = 0;
+  const normalized = expected.toLowerCase();
+  for (let index = 0; index < actual.length; index++) difference |= actual.charCodeAt(index) ^ normalized.charCodeAt(index);
+  return difference === 0;
+}
 function publicReference(id: unknown) {
   if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
-    throw new Error("Impossible de créer la référence publique.");
+    throw new HttpError(500, "Impossible de créer la référence publique.");
   }
   return `DD-${id.toUpperCase()}`;
 }
@@ -59,24 +79,14 @@ function validDate(value: unknown): value is string {
 }
 function decodeImage(value: unknown): { bytes: Uint8Array; type: string; ext: string } | null {
   if (value == null || value === "") return null;
-  if (typeof value !== "string") throw new Error("Image invalide.");
+  if (typeof value !== "string") throw new HttpError(400, "Image invalide.");
   const match = value.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
-  if (!match) throw new Error("Format d’image invalide.");
+  if (!match) throw new HttpError(400, "Format d’image invalide.");
   const binary = atob(match[2]);
-  if (binary.length > maxImageBytes) throw new Error("Chaque image doit faire 1 Mo maximum.");
+  if (binary.length > maxImageBytes) throw new HttpError(400, "Chaque image doit faire 1 Mo maximum.");
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
   const ext = match[1] === "image/jpeg" ? "jpg" : match[1].slice("image/".length);
   return { bytes, type: match[1], ext };
-}
-async function hashSecret(secret: string, saltHex?: string) {
-  const salt = saltHex
-    ? Uint8Array.from(saltHex.match(/.{2}/g)!.map((x) => parseInt(x, 16)))
-    : crypto.getRandomValues(new Uint8Array(16));
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256);
-  const hash = Array.from(new Uint8Array(bits), (v) => v.toString(16).padStart(2, "0")).join("");
-  const saltOut = Array.from(salt, (v) => v.toString(16).padStart(2, "0")).join("");
-  return "$pbkdf2-sha256$" + iterations + "$" + saltOut + "$" + hash;
 }
 async function verifySecret(secret: string, stored: string) {
   if (/^[0-9a-f]{64}$/i.test(stored)) {
@@ -118,14 +128,10 @@ async function signedPhoto(path: string | null) {
   return error ? null : data.signedUrl;
 }
 function privacyNotice(language: unknown) {
-  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The private tracking code is a random reference that grants access to the report; keep it secret. The separate public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
-  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bu sutura bi kodu random la te ku ko am mën na gis kayit bi; dencal ko ci sir. Kodu tiket bu ñépp mën a gis bokkul ak moom te amul xibaaru bopp. Foto yi dañu leen di denc ci anam bu wóor.";
-  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi confidentiel est une référence aléatoire qui permet d’accéder au dossier : gardez-le secret. La référence publique du ticket est distincte, ne contient aucune donnée personnelle et ne permet pas d’accéder au dossier. Les images facultatives sont stockées dans un espace privé.";
+  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The tracking code identifies the report; the separate private code grants access, so keep it secret. The public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
+  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bi dafay xam kayit bi; kodu sir bi moo may jot ci moom, dencal ko ci sir. Kodu tiket bu ñépp mën a gis amul xibaaru bopp te mëneesula ubbi kayit bi. Foto yi dañu leen di denc ci anam bu wóor.";
+  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi identifie le dossier; le code privé distinct permet d’y accéder et doit rester confidentiel. La référence publique du ticket ne contient aucune donnée personnelle et ne permet pas d’ouvrir le dossier. Les images facultatives sont stockées dans un espace privé.";
 }
-function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : "Une erreur est survenue.";
-}
-
 async function checkRateLimit(request: Request, action: string) {
   const limits: Record<string, [number, number]> = {
     health: [120, 3600],
@@ -143,7 +149,7 @@ async function checkRateLimit(request: Request, action: string) {
   const forwarded = request.headers.get("x-forwarded-for") || "";
   const clientIp = request.headers.get("cf-connecting-ip") || forwarded.split(",")[0].trim();
   if (!clientIp || clientIp.length > 100) {
-    throw new Error("Impossible d’identifier la connexion pour limiter les tentatives.");
+    throw new HttpError(503, "Impossible d’identifier la connexion pour limiter les tentatives.");
   }
 
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clientIp));
@@ -191,10 +197,12 @@ Deno.serve(async (request: Request) => {
     }
 
     if (action === "health") {
+      trackingKeyBytes();
       return json(200, { ok: true, privacyNotice: privacyNotice(body.language) }, origin);
     }
 
     if (action === "submit") {
+      trackingKeyBytes();
       if (body.consent !== true) return json(400, { error: "Le consentement est requis." }, origin);
       const ownerName = typeof body.ownerName === "string" ? body.ownerName.trim() : "";
       const phone = typeof body.phone === "string" ? body.phone.trim() : "";
@@ -231,16 +239,18 @@ Deno.serve(async (request: Request) => {
         if (uploaded.length) await supabase.storage.from(bucket).remove(uploaded);
         throw error;
       }
+      const accessSecret = randomHex(16).toUpperCase();
+      const accessSecretKey = await keyedFingerprint("access", accessSecret);
       let created: Record<string, unknown> | null = null;
       let finalCode = "";
       let dbError: unknown = null;
       for (let attempt = 0; attempt < 4; attempt++) {
         finalCode = randomTrackingCode();
-        const accessSecretHash = await hashSecret(finalCode);
-        const { data, error } = await supabase.rpc("create_lost_declaration", {
+        const trackingKey = await keyedFingerprint("tracking", finalCode);
+        const { data, error } = await supabase.rpc("create_lost_declaration_secure", {
           p_id: crypto.randomUUID(),
-          p_tracking_code: finalCode,
-          p_access_secret_hash: accessSecretHash,
+          p_tracking_key: trackingKey,
+          p_access_secret_key: accessSecretKey,
           p_owner_name: ownerName,
           p_phone: phone,
           p_description: description,
@@ -276,39 +286,55 @@ Deno.serve(async (request: Request) => {
       }
       return json(200, {
         trackingCode: finalCode,
-        accessSecret: finalCode,
+        accessSecret,
         publicReference: publicReference(created.id),
       }, origin);
     }
 
     if (action === "track") {
       const trackingCode = typeof body.trackingCode === "string" ? body.trackingCode.trim().toUpperCase() : "";
-      const accessSecret = typeof body.accessSecret === "string" ? body.accessSecret.trim() : "";
+      const accessSecret = typeof body.accessSecret === "string" ? body.accessSecret.trim().toUpperCase() : "";
       if (!trackingCode || trackingCode.length > 100 || !accessSecret || accessSecret.length > 100) {
         return json(404, { error: "Dossier introuvable ou codes incorrects." }, origin);
       }
+      const trackingKey = await keyedFingerprint("tracking", trackingCode);
       const { data: row, error } = await supabase.from("declarations")
-        .select("id,tracking_code,access_secret_hash,declaration_type,description,color,taken_description,status,lost_time_slot,updated_at,photo_path,taken_photo_path,ticket_path")
-        .eq("tracking_code", trackingCode).maybeSingle();
-      if (error || !row || !(await verifySecret(accessSecret, row.access_secret_hash))) {
+        .select("id,tracking_code,tracking_key,access_secret_hash,access_secret_key,declaration_type,description,color,taken_description,status,lost_time_slot,updated_at,photo_path,taken_photo_path,ticket_path")
+        .eq("tracking_key", trackingKey).maybeSingle();
+      if (error) throw error;
+      let declaration = row;
+      if (!declaration) {
+        const { data: legacyRow, error: legacyError } = await supabase.from("declarations")
+          .select("id,tracking_code,tracking_key,access_secret_hash,access_secret_key,declaration_type,description,color,taken_description,status,lost_time_slot,updated_at,photo_path,taken_photo_path,ticket_path")
+          .eq("tracking_code", trackingCode).maybeSingle();
+        if (legacyError) throw legacyError;
+        declaration = legacyRow;
+      }
+      const accessKey = await keyedFingerprint("access", accessSecret);
+      const validAccess = declaration?.access_secret_key
+        ? equalFingerprint(accessKey, declaration.access_secret_key)
+        : declaration?.access_secret_hash
+          ? await verifySecret(accessSecret, declaration.access_secret_hash)
+          : false;
+      if (!declaration || !validAccess) {
         return json(404, { error: "Dossier introuvable ou codes incorrects." }, origin);
       }
       const { data: history, error: historyError } = await supabase.from("declaration_status_history")
-        .select("status,note,created_at").eq("declaration_id", row.id).order("created_at", { ascending: true });
+        .select("status,note,created_at").eq("declaration_id", declaration.id).order("created_at", { ascending: true });
       if (historyError) console.error("status history read failed", historyError);
       const [baggage, takenBaggage, ticket] = await Promise.all([
-        signedPhoto(row.photo_path), signedPhoto(row.taken_photo_path), signedPhoto(row.ticket_path),
+        signedPhoto(declaration.photo_path), signedPhoto(declaration.taken_photo_path), signedPhoto(declaration.ticket_path),
       ]);
       return json(200, {
-        trackingCode: row.tracking_code,
-        publicReference: publicReference(row.id),
-        declarationType: row.declaration_type || "lost",
-        description: row.description,
-        color: row.color,
-        takenDescription: row.taken_description,
-        status: row.status,
-        lostTimeSlot: row.lost_time_slot,
-        updatedAt: row.updated_at,
+        trackingCode,
+        publicReference: publicReference(declaration.id),
+        declarationType: declaration.declaration_type || "lost",
+        description: declaration.description,
+        color: declaration.color,
+        takenDescription: declaration.taken_description,
+        status: declaration.status,
+        lostTimeSlot: declaration.lost_time_slot,
+        updatedAt: declaration.updated_at,
         history: history || [],
         photos: { baggage, takenBaggage, ticket },
       }, origin);
@@ -350,10 +376,13 @@ Deno.serve(async (request: Request) => {
       if (allowlistError) return json(503, { error: "Vérification du compte impossible. Réessayez." }, origin);
       if (!allowedAdmin) return json(403, { error: "Accès réservé au compte autorisé." }, origin);
       const { data: records, error } = await supabase.from("declarations")
-        .select("id,tracking_code,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,taken_photo_path,ticket_path,status,created_at,updated_at")
+        .select("id,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,taken_photo_path,ticket_path,status,created_at,updated_at")
         .order("created_at", { ascending: false }).limit(100);
       if (error) throw error;
-      return json(200, records || [], origin);
+      return json(200, (records || []).map((record) => ({
+        ...record,
+        publicReference: publicReference(record.id),
+      })), origin);
     }
 
     if (action === "admin-update") {
@@ -377,7 +406,8 @@ Deno.serve(async (request: Request) => {
         p_id: id, p_status: status, p_note: note,
       });
       if (error) throw error;
-      return json(200, Array.isArray(data) ? data[0] : data, origin);
+      const updated = Array.isArray(data) ? data[0] : data;
+      return json(200, { id: updated.id, status: updated.status, updated_at: updated.updated_at }, origin);
     }
     if (action === "admin-delete") {
       const token = typeof body.token === "string" ? body.token : "";
@@ -431,7 +461,7 @@ Deno.serve(async (request: Request) => {
       const path = kind === "baggage" ? record.photo_path : kind === "taken-baggage" ? record.taken_photo_path : record.ticket_path;
       if (!path) return json(404, { error: "Aucune photo pour ce dossier." }, origin);
       const url = await signedPhoto(path);
-      if (!url) throw new Error("Impossible de charger la photo pour le moment.");
+      if (!url) throw new HttpError(502, "Impossible de charger la photo pour le moment.");
       return json(200, { url }, origin);
     }
 
@@ -439,6 +469,7 @@ Deno.serve(async (request: Request) => {
     return json(400, { error: "Action inconnue." }, origin);
   } catch (error) {
     console.error("declarations function error", error);
-    return json(400, { error: errorMessage(error) }, origin);
+    if (error instanceof HttpError) return json(error.status, { error: error.message }, origin);
+    return json(500, { error: "Une erreur est survenue. Veuillez réessayer." }, origin);
   }
 });

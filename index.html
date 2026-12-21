@@ -371,7 +371,7 @@
         <p data-track-key="submitIntro">Pour obtenir un code de suivi, envoyez les renseignements au service. Seules les images peuvent être jointes à la déclaration.</p>
         <div class="privacy-note"><strong data-track-key="privacyHeading">Informations sur le traitement des données</strong><br><span id="declaration-privacy" role="status" aria-live="polite"></span></div>
         <label class="consent-label"><input id="declaration-consent" type="checkbox">
-          <span data-track-key="consentText">J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code de suivi ne pourra pas être récupéré si je le perds.</span>
+          <span data-track-key="consentText">J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que mes deux codes ne pourront pas être récupérés si je les perds.</span>
         </label>
         <button id="submit-declaration" class="btn primary" type="button" disabled data-track-key="submitButton">Envoyer et créer mon suivi</button>
         <p id="submit-status" class="tracking-status" role="status" aria-live="polite"></p>
@@ -387,10 +387,12 @@
   <section class="card tracking-section noprint" id="suivi" aria-labelledby="tracking-title">
   <p class="tracking-kicker" data-track-key="trackingKicker">Code de suivi</p>
     <h2 id="tracking-title" data-track-key="trackTitle">Suivre ma déclaration</h2>
-    <p data-track-key="trackIntro">Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier.</p>
+    <p data-track-key="trackIntro">Saisissez le code de suivi et le code privé reçus après votre déclaration.</p>
     <form id="track-form">
       <div class="field"><label for="tracking-code" data-track-key="trackingCodeLabel">Code de suivi</label>
       <input id="tracking-code" name="trackingCode" data-track-placeholder="trackingCodePlaceholder" autocomplete="off" required maxlength="100"></div>
+      <div class="field"><label for="tracking-secret" data-track-key="trackingSecretLabel">Code privé</label>
+      <input id="tracking-secret" name="accessSecret" data-track-placeholder="trackingSecretPlaceholder" autocomplete="off" required maxlength="100"></div>
     <div class="step-actions"><button id="track-button" class="btn primary" type="submit" disabled><span data-track-key="trackButton">Consulter le dossier</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
     </form>
     <p id="track-status" class="tracking-status" role="status" aria-live="polite"></p>

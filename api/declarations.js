@@ -16,8 +16,8 @@ const TRACKING_CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
 function randomTrackingCode() {
   let suffix = '';
-  while (suffix.length < 8) {
-    for (const byte of crypto.randomBytes(8 - suffix.length)) {
+  while (suffix.length < 12) {
+    for (const byte of crypto.randomBytes(12 - suffix.length)) {
       if (byte < 224) suffix += TRACKING_CODE_ALPHABET[byte % TRACKING_CODE_ALPHABET.length];
     }
   }
@@ -125,13 +125,51 @@ async function signedPhoto(config, path) {
 }
 
 async function findDeclaration(config, trackingCode) {
+  const fields = 'id,tracking_code,tracking_key,access_secret_hash,access_secret_key,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,taken_photo_path,ticket_path,status,created_at,updated_at';
+  const keyedParams = new URLSearchParams({
+    select: fields,
+    tracking_key: `eq.${keyedFingerprint(config, 'tracking', trackingCode)}`,
+    limit: '1'
+  });
+  const keyedRows = await supabase(config, `/rest/v1/declarations?${keyedParams}`);
+  if (keyedRows[0]) return keyedRows[0];
   const params = new URLSearchParams({
-    select: 'id,tracking_code,declaration_type,taken_description,access_secret_hash,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,ticket_path,status,created_at,updated_at',
+    select: fields,
     tracking_code: `eq.${trackingCode}`,
     limit: '1'
   });
   const rows = await supabase(config, `/rest/v1/declarations?${params}`);
   return rows[0] || null;
+}
+
+function keyedFingerprint(config, purpose, value) {
+  return crypto.createHmac('sha256', config.trackingKey)
+    .update(`${purpose}:v1:${value}`, 'utf8')
+    .digest('hex');
+}
+
+function safeHexEqual(left, right) {
+  if (typeof left !== 'string' || typeof right !== 'string' ||
+      !/^[0-9a-f]{64}$/i.test(left) || !/^[0-9a-f]{64}$/i.test(right)) return false;
+  return crypto.timingSafeEqual(Buffer.from(left, 'hex'), Buffer.from(right, 'hex'));
+}
+
+async function verifyLegacySecret(secret, stored) {
+  if (typeof stored !== 'string') return false;
+  if (/^[0-9a-f]{64}$/i.test(stored)) {
+    return safeHexEqual(crypto.createHash('sha256').update(secret).digest('hex'), stored);
+  }
+  const match = /^\$pbkdf2-sha256\$(\d+)\$([0-9a-f]{32})\$([0-9a-f]{64})$/i.exec(stored);
+  if (!match) return false;
+  const iterations = Number(match[1]);
+  if (!Number.isInteger(iterations) || iterations < 100000 || iterations > 1000000) return false;
+  const actual = await new Promise((resolve, reject) => {
+    crypto.pbkdf2(secret, Buffer.from(match[2], 'hex'), iterations, 32, 'sha256', (error, key) => {
+      if (error) reject(error);
+      else resolve(key.toString('hex'));
+    });
+  });
+  return safeHexEqual(actual, match[3]);
 }
 
 async function adminLogin(config, body) {
@@ -231,26 +269,33 @@ async function submit(config, body) {
   const id = crypto.randomUUID();
   const photos = [
     parseImage(body.photo, 'baggage'),
+    parseImage(body.takenBaggagePhoto, 'taken-baggage'),
     parseImage(body.ticketPhoto, 'ticket')
   ];
   const uploaded = [];
   try {
     const photoPath = await uploadImage(config, id, photos[0]);
     if (photoPath) uploaded.push(photoPath);
-    const ticketPath = await uploadImage(config, id, photos[1]);
+    const takenPhotoPath = declarationType === 'confused'
+      ? await uploadImage(config, id, photos[1])
+      : null;
+    if (takenPhotoPath) uploaded.push(takenPhotoPath);
+    const ticketPath = await uploadImage(config, id, photos[2]);
     if (ticketPath) uploaded.push(ticketPath);
     let rows;
     let trackingCode;
+    const accessSecret = crypto.randomBytes(16).toString('hex').toUpperCase();
+    const accessSecretKey = keyedFingerprint(config, 'access', accessSecret);
     for (let attempt = 0; attempt < 4; attempt++) {
       trackingCode = randomTrackingCode();
-      const accessSecretHash = crypto.createHash('sha256').update(trackingCode).digest('hex');
+      const trackingKey = keyedFingerprint(config, 'tracking', trackingCode);
       try {
-        rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration`, {
+        rows = await supabase(config, `/rest/v1/rpc/create_lost_declaration_secure`, {
           method: 'POST',
           body: JSON.stringify({
             p_id: id,
-            p_tracking_code: trackingCode,
-            p_access_secret_hash: accessSecretHash,
+            p_tracking_key: trackingKey,
+            p_access_secret_key: accessSecretKey,
             p_owner_name: ownerName,
             p_phone: phone,
             p_description: description,
@@ -262,7 +307,8 @@ async function submit(config, body) {
             p_photo_path: photoPath,
             p_ticket_path: ticketPath,
             p_declaration_type: declarationType,
-            p_taken_description: takenDescription || null
+            p_taken_description: takenDescription || null,
+            p_taken_photo_path: takenPhotoPath
           })
         });
         break;
@@ -273,7 +319,7 @@ async function submit(config, body) {
     const declaration = Array.isArray(rows) ? rows[0] : rows;
     return {
       trackingCode,
-      accessSecret: trackingCode,
+      accessSecret,
       publicReference: publicReference(declaration.id),
       status: declaration.status,
       createdAt: declaration.created_at
@@ -289,12 +335,13 @@ async function submit(config, body) {
 
 async function track(config, body) {
   const trackingCode = requiredText(body.trackingCode, 'Le code de suivi', 100).toUpperCase();
-  const secret = requiredText(body.accessSecret, 'Le code privé', 100);
+  const secret = requiredText(body.accessSecret, 'Le code privé', 100).toUpperCase();
   const declaration = await findDeclaration(config, trackingCode);
   if (!declaration) throw new HttpError(404, 'Dossier introuvable ou codes incorrects.');
-  const suppliedHash = crypto.createHash('sha256').update(secret).digest();
-  const storedHash = Buffer.from(declaration.access_secret_hash, 'hex');
-  if (storedHash.length !== suppliedHash.length || !crypto.timingSafeEqual(storedHash, suppliedHash)) {
+  const validAccess = declaration.access_secret_key
+    ? safeHexEqual(keyedFingerprint(config, 'access', secret), declaration.access_secret_key)
+    : await verifyLegacySecret(secret, declaration.access_secret_hash);
+  if (!validAccess) {
     throw new HttpError(404, 'Dossier introuvable ou codes incorrects.');
   }
   const params = new URLSearchParams({
@@ -304,7 +351,7 @@ async function track(config, body) {
   });
   const history = await supabase(config, `/rest/v1/declaration_status_history?${params}`);
   return {
-    trackingCode: declaration.tracking_code,
+    trackingCode,
     publicReference: publicReference(declaration.id),
     declarationType: declaration.declaration_type || 'lost',
     description: declaration.description,
@@ -316,6 +363,7 @@ async function track(config, body) {
     history,
     photos: {
       baggage: await signedPhoto(config, declaration.photo_path),
+      takenBaggage: await signedPhoto(config, declaration.taken_photo_path),
       ticket: await signedPhoto(config, declaration.ticket_path)
     }
   };
@@ -324,11 +372,12 @@ async function track(config, body) {
 async function adminList(config, token) {
   await checkAdmin(config, token);
   const params = new URLSearchParams({
-    select: 'id,tracking_code,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,ticket_path,status,created_at,updated_at',
+    select: 'id,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,taken_photo_path,ticket_path,status,created_at,updated_at',
     order: 'created_at.desc',
     limit: '100'
   });
-  return supabase(config, `/rest/v1/declarations?${params}`);
+  const records = await supabase(config, `/rest/v1/declarations?${params}`);
+  return records.map(record => ({ ...record, publicReference: publicReference(record.id) }));
 }
 
 async function adminUpdate(config, body) {
@@ -341,7 +390,8 @@ async function adminUpdate(config, body) {
     method: 'POST',
     body: JSON.stringify({ p_id: body.id, p_status: body.status, p_note: note })
   });
-  return Array.isArray(result) ? result[0] : result;
+  const updated = Array.isArray(result) ? result[0] : result;
+  return { id: updated.id, status: updated.status, updated_at: updated.updated_at };
 }
 
 async function adminDelete(config, body) {
@@ -371,13 +421,15 @@ async function adminDelete(config, body) {
 
 async function adminPhoto(config, body) {
   await checkAdmin(config, body.token);
-  if (!validUuid(body.id) || !['baggage', 'ticket'].includes(body.kind)) {
+  if (!validUuid(body.id) || !['baggage', 'taken-baggage', 'ticket'].includes(body.kind)) {
     throw new HttpError(400, 'Photo invalide.');
   }
-  const params = new URLSearchParams({ select: 'photo_path,ticket_path', id: `eq.${body.id}`, limit: '1' });
+  const params = new URLSearchParams({ select: 'photo_path,taken_photo_path,ticket_path', id: `eq.${body.id}`, limit: '1' });
   const rows = await supabase(config, `/rest/v1/declarations?${params}`);
   if (!rows.length) throw new HttpError(404, 'Dossier introuvable.');
-  const path = body.kind === 'baggage' ? rows[0].photo_path : rows[0].ticket_path;
+  const path = body.kind === 'baggage'
+    ? rows[0].photo_path
+    : body.kind === 'taken-baggage' ? rows[0].taken_photo_path : rows[0].ticket_path;
   if (!path) throw new HttpError(404, 'Aucune photo pour ce dossier.');
   return { url: await signedPhoto(config, path) };
 }
