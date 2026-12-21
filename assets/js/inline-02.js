@@ -22,9 +22,9 @@
   copy.fr.privacyHeading="Informations sur le traitement des données";
   copy.en.privacyHeading="Information about personal data";
   copy.wo.privacyHeading="Xibaar ci denc xibaar yi";
-  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des informations de ma déclaration pour son traitement. Je comprends que le code de suivi est confidentiel et ne pourra pas être récupéré si je le perds.";
-  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. I understand the tracking code gives access to the report and cannot be recovered if I lose it.";
-  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Kodu toppandoo bi dafay may jot ci dosiye bi te mëneesula delloo ko bu ma ko réeree.";
+  copy.fr.consentText="J’accepte l’enregistrement de mes coordonnées et des renseignements de cette déclaration pour son traitement et son suivi. Je comprends que le code privé est nécessaire pour accéder au dossier et que mes deux codes ne pourront pas être récupérés si je les perds.";
+  copy.en.consentText="I agree to storing my contact details and report information for processing and follow-up. I understand the private code is needed to access the report and neither code can be recovered if I lose it.";
+  copy.wo.consentText="Nangu naa ñu denc sama koont ak xibaar yi ci kayit bi ngir liggéey ak toppandoo ko. Kodu sir bi laaj na ngir jot ci dosiye bi, te mëneesula delloo ñaari kode yi bu ma leen réeree.";
   copy.fr.trackIntro="Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier.";
   copy.en.trackIntro="Enter the tracking code you received after submitting your report to view it.";
   copy.wo.trackIntro="Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko.";
@@ -41,36 +41,46 @@
   copy.en.lostTimeSlot="Time of loss (approximate)";
   copy.wo.lostTimeSlot="Waxtu bi";
   Object.assign(copy.fr,{
-    created:"Déclaration enregistrée. Utilisez le code de suivi ci-dessous pour consulter votre dossier.",
-    privateCodeLabel:"Votre code de suivi (confidentiel)",
-    privateCodeHelp:"Ce code donne accès à votre dossier. Ne le partagez qu’avec une personne de confiance.",
-    copyTrackingCode:"Copier mon code de suivi",
-    trackingCodeCopied:"Code copié. Gardez-le confidentiel.",
-    trackingCodeCopyError:"Copie impossible. Sélectionnez le code affiché pour le copier manuellement.",
+    created:"Déclaration enregistrée. Conservez les deux codes ci-dessous : ils ne seront affichés qu’une seule fois.",
+    codesTitle:"Vos deux codes de suivi",
+    trackingCodeLabel:"Code de suivi",
+    trackingSecretLabel:"Code privé",
+    trackingCodeHelp:"Ce code identifie votre dossier. Il ne suffit pas à l’ouvrir.",
+    privateCodeLabel:"Code privé (confidentiel)",
+    privateCodeHelp:"Ce code donne accès à votre dossier. Gardez-le séparément et ne le partagez qu’avec une personne de confiance.",
+    trackingSecretPlaceholder:"Votre code privé",
+    copyTrackingCode:"Copier les deux codes",
+    trackingCodeCopied:"Les deux codes ont été copiés.",
+    trackingCodeCopyError:"Copie impossible. Sélectionnez les deux codes affichés pour les copier manuellement.",
     trackNow:"Consulter mon dossier maintenant",
-    shareTrackingCodeButton:"Partager mon code de suivi",
-    trackingCodeShareTitle:"Code de suivi de ma déclaration Dem Dikk",
-    trackingCodeShareText:"Dem Dikk — Code de suivi : {code}\nConsultez le dossier : {url}\nAttention : ce code donne accès au dossier. Partagez-le uniquement avec une personne de confiance.",
-    trackingCodeShared:"Code de suivi partagé.",
-    trackingCodeShareCopied:"Code de suivi copié avec le lien. Vous pouvez le coller dans votre message.",
-    trackingCodeShareError:"Le partage a échoué. Réessayez ou copiez le code affiché.",
-    trackIntro:"Saisissez le code de suivi reçu après votre déclaration pour consulter le dossier."
+    shareTrackingCodeButton:"Partager mes deux codes",
+    trackingCodeShareTitle:"Codes de suivi de ma déclaration Dem Dikk",
+    trackingCodeShareText:"Dem Dikk — Code de suivi : {code}\nCode privé : {privateCode}\nConsultez le dossier : {url}\nGardez ces codes confidentiels.",
+    trackingCodeShared:"Les deux codes ont été partagés.",
+    trackingCodeShareCopied:"Les deux codes et le lien ont été copiés. Vous pouvez les coller dans votre message.",
+    trackingCodeShareError:"Le partage a échoué. Réessayez ou copiez les deux codes affichés.",
+    trackIntro:"Saisissez le code de suivi et le code privé reçus après votre déclaration."
   });
   Object.assign(copy.en,{
-    created:"Report saved. Use the tracking code below to view your report.",
-    privateCodeLabel:"Your tracking code (private)",
-    privateCodeHelp:"This code gives access to your report. Share it only with someone you trust.",
-    copyTrackingCode:"Copy my tracking code",
-    trackingCodeCopied:"Code copied. Keep it private.",
-    trackingCodeCopyError:"Could not copy. Select the code above to copy it manually.",
+    created:"Report saved. Keep both codes below: they will only be shown once.",
+    codesTitle:"Your two tracking codes",
+    trackingCodeLabel:"Tracking code",
+    trackingSecretLabel:"Private code",
+    trackingCodeHelp:"This code identifies your report. It cannot open the report by itself.",
+    privateCodeLabel:"Private code (confidential)",
+    privateCodeHelp:"This code gives access to your report. Keep it separate and share it only with someone you trust.",
+    trackingSecretPlaceholder:"Your private code",
+    copyTrackingCode:"Copy both codes",
+    trackingCodeCopied:"Both codes were copied.",
+    trackingCodeCopyError:"Could not copy. Select both codes above to copy them manually.",
     trackNow:"View my report now",
-    shareTrackingCodeButton:"Share my tracking code",
-    trackingCodeShareTitle:"Dem Dikk report tracking code",
-    trackingCodeShareText:"Dem Dikk — Tracking code: {code}\nView the report: {url}\nWarning: this code gives access to the report. Share it only with someone you trust.",
-    trackingCodeShared:"Tracking code shared.",
-    trackingCodeShareCopied:"Tracking code and link copied. You can paste them into your message.",
-    trackingCodeShareError:"Sharing failed. Try again or copy the code shown.",
-    trackIntro:"Enter the tracking code you received after submitting your report to view it."
+    shareTrackingCodeButton:"Share both codes",
+    trackingCodeShareTitle:"Dem Dikk report tracking codes",
+    trackingCodeShareText:"Dem Dikk — Tracking code: {code}\nPrivate code: {privateCode}\nView the report: {url}\nKeep these codes confidential.",
+    trackingCodeShared:"Both codes were shared.",
+    trackingCodeShareCopied:"Both codes and the link were copied. You can paste them into your message.",
+    trackingCodeShareError:"Sharing failed. Try again or copy both codes shown.",
+    trackIntro:"Enter the tracking code and private code you received after submitting your report."
   });
   Object.assign(copy.wo,{
     created:"Kayit bi denc nañu ko. Jëfandikool kodu toppandoo bi ci suuf ngir seet sa kayit.",
@@ -78,19 +88,32 @@
     privateCodeHelp:"Kodu bii dafay may jot ci sa dosiye. Séddoo ko rekk ak nit ku nga wóolu.",
     copyTrackingCode:"Kopiye kodu toppandoo bi",
     trackingCodeCopied:"Kopiye nañu kodu bi. Denc ko ci sir.",
-    trackingCodeCopyError:"Mëneesula kopiye. Tànnal kodu bi ci kaw ngir kopiye ko.",
+    trackingCodeCopyError:"Mëneesula kopiye. Tànnal ñaari kode yi ci kaw ngir kopiye leen.",
     trackNow:"Seetal sama kayit léegi",
-    shareTrackingCodeButton:"Yónnee sama kodu toppandoo",
+    shareTrackingCodeButton:"Yónnee ñaari kode yi",
     trackingCodeShareTitle:"Kodu toppandoo sama kayitu Dem Dikk",
     trackingCodeShareText:"Dem Dikk — Kodu toppandoo: {code}\nSeetal dosiye bi: {url}\nMoytul: kodu bii dafay may jot ci dosiye bi. Séddoo ko rekk ak nit ku nga wóolu.",
-    trackingCodeShared:"Yónnee nañu kodu toppandoo bi.",
-    trackingCodeShareCopied:"Kopiye nañu kodu toppandoo ak link bi. Mën nga ko dugal ci sa bataaxal.",
-    trackingCodeShareError:"Yónnee bi antuwul. Jéemaatal walla kopiyel kodu bi.",
+    trackingCodeShared:"Yónnee nañu ñaari kode yi.",
+    trackingCodeShareCopied:"Kopiye nañu ñaari kode yi ak link bi. Mën nga leen dugal ci sa bataaxal.",
+    trackingCodeShareError:"Yónnee bi antuwul. Jéemaatal walla kopiyel ñaari kode yi.",
     trackIntro:"Dugalal kodu sir bi nga jot gannaaw bi nga yónnee kayit bi ngir gis ko."
+  });
+  Object.assign(copy.wo,{
+    codesTitle:"Sa ñaari kode toppandoo",
+    trackingCodeLabel:"Kodu toppandoo",
+    trackingSecretLabel:"Kodu sir",
+    trackingCodeHelp:"Kodu bii dafay xam sa dosiye. Mëneesula ubbi dosiye bi ak moom rekk.",
+    privateCodeLabel:"Kodu sir (bu sutura)",
+    privateCodeHelp:"Kodu bii dafay may jot ci sa dosiye. Denc ko ci sir te séddoo ko rekk ak nit ku nga wóolu.",
+    trackingSecretPlaceholder:"Sa kodu sir",
+    copyTrackingCode:"Kopiye ñaari kode yi",
+    trackingCodeCopied:"Kopiye nañu ñaari kode yi.",
+    trackingCodeShareText:"Dem Dikk — Kodu toppandoo: {code}\nKodu sir: {privateCode}\nSeetal dosiye bi: {url}\nDencal kode yi ci sir.",
+    trackIntro:"Dugalal kodu toppandoo ak kodu sir yi nga jot gannaaw bi nga yónnee kayit bi."
   });
   Object.assign(copy.fr,{trackingKicker:"Code de suivi",trackingCodePlaceholder:"Votre code de suivi"});
   Object.assign(copy.en,{trackingKicker:"Tracking code",trackingCodePlaceholder:"Your tracking code"});
-  Object.assign(copy.wo,{trackingKicker:"Kodu sir",trackingCodePlaceholder:"Sa kodu toppandoo"});
+  Object.assign(copy.wo,{trackingKicker:"Kodu toppandoo",trackingCodePlaceholder:"Sa kodu toppandoo"});
   Object.assign(copy.fr,{baggagePhotoUploadLabel:"Photo de votre bagage (facultatif)",takenBaggagePhotoUploadLabel:"Photo du bagage pris par erreur (facultatif)",imageUploadHelp:"Ajoutez une photo pour aider le service à reconnaître le bagage.",takenBaggagePhoto:"Photo du bagage pris par erreur"});
   Object.assign(copy.en,{baggagePhotoUploadLabel:"Photo of your baggage (optional)",takenBaggagePhotoUploadLabel:"Photo of the bag taken by mistake (optional)",imageUploadHelp:"Add a photo to help the service identify the bag.",takenBaggagePhoto:"Photo of the bag taken by mistake"});
   Object.assign(copy.wo,{baggagePhotoUploadLabel:"Nataalu sa yëkkatu (amul solo)",takenBaggagePhotoUploadLabel:"Nataalu yëkkatu bi ñu jël ci njuumte (amul solo)",imageUploadHelp:"Yokk nataal ngir sarwiis bi mën xam yëkkatu bi.",takenBaggagePhoto:"Nataalu yëkkatu bi ñu jël ci njuumte"});
@@ -111,11 +134,12 @@
     var language=window.siteLanguage||"fr";
     return (copy[language]&&copy[language][key])||copy.fr[key]||key;
   }
-  async function shareTrackingCode(trackingCode,status){
+  async function shareTrackingCode(trackingCode,accessSecret,status){
     var title=text("trackingCodeShareTitle");
     var shareUrl=window.location.origin==="null"?window.location.href.split("#")[0]:window.location.origin+"/";
     var message=text("trackingCodeShareText")
       .replace("{code}",trackingCode)
+      .replace("{privateCode}",accessSecret)
       .replace("{url}",shareUrl);
     try{
       if(typeof navigator.share==="function"){
@@ -134,16 +158,25 @@
       status.textContent=text("trackingCodeShareError");
     }
   }
-  function appendPrivateTrackingCode(container,trackingCode){
+  function appendPrivateTrackingCode(container,trackingCode,accessSecret){
     var section=document.createElement("section");
     section.className="private-tracking-code";
     var label=document.createElement("strong");
-    label.textContent=text("privateCodeLabel");
+    label.textContent=text("codesTitle");
     var help=document.createElement("p");
-    help.textContent=text("privateCodeHelp");
+    help.textContent=text("trackingCodeHelp");
+    var trackingLabel=document.createElement("strong");
+    trackingLabel.textContent=text("trackingCodeLabel");
     var code=document.createElement("code");
     code.textContent=trackingCode;
-    code.setAttribute("aria-label",text("privateCodeLabel"));
+    code.setAttribute("aria-label",text("trackingCodeLabel"));
+    var secretHelp=document.createElement("p");
+    secretHelp.textContent=text("privateCodeHelp");
+    var secretLabel=document.createElement("strong");
+    secretLabel.textContent=text("privateCodeLabel");
+    var secretCode=document.createElement("code");
+    secretCode.textContent=accessSecret;
+    secretCode.setAttribute("aria-label",text("privateCodeLabel"));
     var actions=document.createElement("div");
     actions.className="tracking-code-actions";
     var copyButton=document.createElement("button");
@@ -165,7 +198,7 @@
     copyButton.addEventListener("click",async function(){
       try{
         if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw new Error("Clipboard unavailable");
-        await navigator.clipboard.writeText(trackingCode);
+        await navigator.clipboard.writeText(text("trackingCodeLabel")+": "+trackingCode+"\n"+text("privateCodeLabel")+": "+accessSecret);
         status.classList.remove("error");
         status.textContent=text("trackingCodeCopied");
       }catch(error){
@@ -175,12 +208,13 @@
     });
     trackNowButton.addEventListener("click",function(){
       document.getElementById("tracking-code").value=trackingCode;
+      document.getElementById("tracking-secret").value=accessSecret;
       document.getElementById("suivi").scrollIntoView({behavior:"smooth",block:"start"});
       trackButton.click();
     });
-    shareButton.addEventListener("click",function(){shareTrackingCode(trackingCode,status)});
+    shareButton.addEventListener("click",function(){shareTrackingCode(trackingCode,accessSecret,status)});
     actions.append(copyButton,shareButton,trackNowButton);
-    section.append(label,help,code,actions,status);
+    section.append(label,help,trackingLabel,code,secretLabel,secretCode,secretHelp,actions,status);
     container.appendChild(section);
   }
   function applyLanguage(){
@@ -188,6 +222,7 @@
       element.textContent=text(element.getAttribute("data-track-key"));
     });
     document.getElementById("tracking-code").setAttribute("aria-label",text("trackingCodeLabel"));
+    document.getElementById("tracking-secret").setAttribute("aria-label",text("trackingSecretLabel"));
     document.querySelectorAll("[data-track-placeholder]").forEach(function(element){element.placeholder=text(element.getAttribute("data-track-placeholder"))});
   }
   window.addEventListener("aibd-language-changed",applyLanguage);
@@ -471,7 +506,7 @@
       var heading=document.createElement("h3");
       heading.textContent=text("created");
       createdResult.appendChild(heading);
-      appendPrivateTrackingCode(createdResult,result.trackingCode);
+      appendPrivateTrackingCode(createdResult,result.trackingCode,result.accessSecret);
       createdResult.hidden=false;
       declarationCreated=true;
       submitButton.disabled=true;
@@ -492,10 +527,11 @@
     trackResult.replaceChildren();
     try{
       var trackingCode=document.getElementById("tracking-code").value.trim();
+      var accessSecret=document.getElementById("tracking-secret").value.trim();
       var result=await api({
         action:"track",
         trackingCode:trackingCode,
-        accessSecret:trackingCode
+        accessSecret:accessSecret
       });
       renderTracking(result);
       trackStatus.textContent="";
