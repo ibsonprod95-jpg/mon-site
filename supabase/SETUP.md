@@ -51,13 +51,13 @@ Avant d’activer l’enregistrement de données personnelles, faites valider pa
 - les modalités de demande d’accès, de rectification ou de suppression ;
 - l’hébergement du projet Supabase et tout transfert de données éventuel.
 
-Traduisez l’avis en français, anglais et wolof. Ajoutez-le à Vercel sous `DECLARATION_PRIVACY_NOTICES`, au format JSON sur une seule ligne :
+Traduisez l’avis en français, anglais et wolof. Ajoutez le même JSON sur une seule ligne comme secret Supabase Edge `DECLARATION_PRIVACY_NOTICES` et comme variable Vercel `DECLARATION_PRIVACY_NOTICES` :
 
 ```json
 {"fr":"Avis français validé par le service","en":"Notice translated and validated by the service","wo":"Xibaar wu sarwiis bi tekki te nangu"}
 ```
 
-Remplacez ces exemples par les avis complets validés par le service. Chaque avis doit faire au moins 80 caractères. Le site l’affiche avant la case de consentement et bloque l’envoi si l’avis ou la base n’est pas configuré.
+Remplacez ces exemples par les avis complets validés par le service. Chaque avis doit faire au moins 80 caractères. Le site affiche l’avis avant la case de consentement. Les API Vercel et Supabase refusent les envois si l’avis ou la base n’est pas configuré.
 
 ## 5. Ajouter les variables Vercel
 

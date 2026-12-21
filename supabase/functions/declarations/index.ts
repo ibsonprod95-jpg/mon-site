@@ -128,9 +128,20 @@ async function signedPhoto(path: string | null) {
   return error ? null : data.signedUrl;
 }
 function privacyNotice(language: unknown) {
-  if (language === "en") return "Your name, phone number and report details are stored to process and follow up on this report. The tracking code identifies the report; the separate private code grants access, so keep it secret. The public ticket reference contains no personal information and does not grant access. Optional image files are stored privately.";
-  if (language === "wo") return "Sa tur, nimero telefon ak xibaaru kayit bi dañu leen di denc ngir liggéey ci kayit bi ak toppandoo ko. Kodu toppandoo bi dafay xam kayit bi; kodu sir bi moo may jot ci moom, dencal ko ci sir. Kodu tiket bu ñépp mën a gis amul xibaaru bopp te mëneesula ubbi kayit bi. Foto yi dañu leen di denc ci anam bu wóor.";
-  return "Votre nom, votre téléphone et les renseignements de la déclaration sont enregistrés pour traiter le dossier et en assurer le suivi. Le code de suivi identifie le dossier; le code privé distinct permet d’y accéder et doit rester confidentiel. La référence publique du ticket ne contient aucune donnée personnelle et ne permet pas d’ouvrir le dossier. Les images facultatives sont stockées dans un espace privé.";
+  let notices: Record<string, unknown>;
+  try {
+    const raw = Deno.env.get("DECLARATION_PRIVACY_NOTICES") || "";
+    notices = JSON.parse(raw);
+  } catch {
+    throw new HttpError(503, "Les informations de confidentialité ne sont pas configurées.");
+  }
+  if (!notices || typeof notices !== "object" || Array.isArray(notices) ||
+      ["fr", "en", "wo"].some((code) => typeof notices[code] !== "string" ||
+        (notices[code] as string).trim().length < 80 || (notices[code] as string).length > 2000)) {
+    throw new HttpError(503, "Les informations de confidentialité sont incomplètes.");
+  }
+  const code = language === "en" || language === "wo" ? language : "fr";
+  return (notices[code] as string).trim();
 }
 async function checkRateLimit(request: Request, action: string) {
   const limits: Record<string, [number, number]> = {
@@ -203,6 +214,7 @@ Deno.serve(async (request: Request) => {
 
     if (action === "submit") {
       trackingKeyBytes();
+      privacyNotice("fr");
       if (body.consent !== true) return json(400, { error: "Le consentement est requis." }, origin);
       const ownerName = typeof body.ownerName === "string" ? body.ownerName.trim() : "";
       const phone = typeof body.phone === "string" ? body.phone.trim() : "";
