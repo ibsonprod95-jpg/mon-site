@@ -29,6 +29,13 @@ const supabase = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 
+class HttpError extends Error {
+  constructor(public readonly status: number, message: string) {
+    super(message);
+    this.name = "HttpError";
+  }
+}
+
 function json(status: number, body: unknown, origin: string) {
   return new Response(JSON.stringify(body), { status, headers: corsHeaders(origin) });
 }
