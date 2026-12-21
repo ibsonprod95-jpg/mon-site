@@ -1,6 +1,6 @@
 # Configurer le suivi des déclarations
 
-Le suivi reste désactivé tant que Supabase, Upstash Redis et les informations de confidentialité ne sont pas configurés. Ne publiez jamais de clé privée, notamment `service_role`, dans le site, dans GitHub ou dans une conversation.
+Le suivi reste désactivé tant que Supabase et les informations de confidentialité ne sont pas configurés. Ne publiez jamais de clé privée, notamment `service_role`, dans le site, dans GitHub ou dans une conversation.
 
 ## 1. Créer la base et le stockage privé
 
@@ -35,13 +35,11 @@ Faites d’abord l’opération sur une base de test et sauvegardez la base avan
 
 N’exécutez pas la dernière migration avant le déploiement des deux API et le remplissage de toutes les empreintes. Elle s’arrête si une ligne n’a pas les deux empreintes HMAC. Ne lancez pas le remplissage en écriture sur la production sans validation du projet cible et sauvegarde récente.
 
-La fonction Edge Supabase utilise le limiteur de tentatives de la base. L’API Vercel utilise Upstash Redis. Si le limiteur du service concerné est indisponible, les requêtes sont refusées.
+La fonction Edge Supabase et l’API Vercel utilisent le limiteur de tentatives de la base. Si Supabase est indisponible, les requêtes sont refusées.
 
-## 3. Configurer la protection contre les abus
+## 3. Protection contre les abus
 
-1. Créez une base Redis dans Upstash et activez son API REST en HTTPS.
-2. Gardez son URL REST et son jeton privé dans un gestionnaire sécurisé.
-3. Vercel limite notamment les nouvelles déclarations à 5 par heure par adresse IP et les vérifications de suivi à 60 par heure. L’application hache l’adresse pour limiter le stockage des données techniques.
+Les API Vercel et la fonction Edge utilisent la fonction `consume_declaration_rate_limit` de Supabase. L’adresse IP est hachée avant son enregistrement dans `declaration_rate_limits`. Les nouvelles déclarations sont limitées à 5 par heure et les vérifications de suivi à 60 par heure; les appels d’administration ont aussi des plafonds dédiés. Aucun compte Redis séparé n’est nécessaire.
 
 ## 4. Définir les informations de confidentialité
 
@@ -71,12 +69,12 @@ Dans **Vercel → Project → Settings → Environment Variables**, ajoutez ces 
 | `SUPABASE_ANON_KEY` | clé publique utilisée côté serveur pour la connexion du personnel |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé privée, uniquement dans les variables serveur Vercel |
 | `TRACKING_KEY` | clé privée hexadécimale de 32 octets, identique à celle de la fonction Edge de cet environnement |
-| `SUPABASE_ADMIN_EMAIL` | adresse exacte du compte du personnel autorisé |
+| `SUPABASE_ADMIN_EMAIL` | adresse exacte du compte du personnel autorisé; les installations antérieures peuvent garder `ADMIN_USER` |
 | `SITE_ORIGIN` | origine exacte du site, par exemple `https://ibrahima-ndiaye.vercel.app` |
 | `CRON_SECRET` | secret aléatoire utilisé par Vercel Cron |
-| `UPSTASH_REDIS_REST_URL` | URL HTTPS de l’API REST Upstash |
-| `UPSTASH_REDIS_REST_TOKEN` | jeton privé de l’API REST Upstash |
 | `DECLARATION_PRIVACY_NOTICES` | avis validés en JSON comme décrit ci-dessus |
+
+Pour les installations antérieures, `URL_SUPABASE` peut remplacer `SUPABASE_URL`. Les nouvelles installations doivent utiliser les noms de variables indiqués ci-dessus.
 
 N’ajoutez pas de barre oblique finale à `SITE_ORIGIN`. Redéployez Vercel après chaque changement de variable.
 

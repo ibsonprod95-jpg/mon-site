@@ -1,7 +1,6 @@
 const crypto = require('crypto');
- const{
+const {
   HttpError,
-  checkRateLimitStorage,
   getConfig,
   rateLimit,
   supabase
@@ -178,7 +177,7 @@ async function adminLogin(config, body) {
     throw new HttpError(400, 'Mot de passe invalide.');
   }
   const password = body.password;
-  const adminEmail = process.env.SUPABASE_ADMIN_EMAIL;
+  const adminEmail = config.adminEmail;
   if (!adminEmail || email !== adminEmail.toLowerCase()) {
     throw new HttpError(401, 'Identifiants incorrects.');
   }
@@ -204,7 +203,7 @@ async function adminLogin(config, body) {
 }
 
 async function checkAdmin(config, token) {
-  if (typeof token !== 'string' || !token || !process.env.SUPABASE_ADMIN_EMAIL) {
+  if (typeof token !== 'string' || !token || !config.adminEmail) {
     throw new HttpError(401, 'Connexion au service requise.');
   }
   let response;
@@ -219,7 +218,7 @@ async function checkAdmin(config, token) {
   if (!response.ok) throw new HttpError(401, 'Session expirée. Reconnectez-vous.');
   const user = await response.json();
   if (typeof user.email !== 'string' ||
-      user.email.toLowerCase() !== process.env.SUPABASE_ADMIN_EMAIL.toLowerCase()) {
+      user.email.toLowerCase() !== config.adminEmail.toLowerCase()) {
     throw new HttpError(403, 'Accès réservé au compte de service autorisé.');
   }
 }
@@ -438,7 +437,6 @@ async function healthCheck(config, language) {
   try {
     await supabase(config, '/rest/v1/declarations?select=id&limit=1');
     await supabase(config, `/storage/v1/bucket/${BUCKET}`);
-    await checkRateLimitStorage(config);
     return {
       configured: true,
       privacyNotice: config.privacyNotices[language].trim()
