@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Administration – Dem Dikk</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --brand: #FEDC00;
+    --ink: #0B3B36;
+    --ink-2: #0E4A43;
+    --accent: #007A78;
+    --paper: #EEF1EA;
+    --surface: #FFFFFF;
+    --line: #E1E6DC;
+    --text: #12201C;
+    --text-muted: #5B6A62;
+    --text-faint: #8A9790;
+    --danger: #B23A2E;
+    --danger-bg: #FBEAE7;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(6, 59, 63, .06);
+    --shadow-md: 0 10px 28px rgba(6, 59, 63, .12);
+    --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --status-received-bg: #E4E7E9; --status-received-fg: #4B5A55;
+    --status-searching-bg: #DDEFEA; --status-searching-fg: #0E6E64;
+    --status-found-bg: #E3F6EC; --status-found-fg: #0F7A45;
+    --status-closed-bg: #FCEFB0; --status-closed-fg: #7A5B00;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0D1613; --surface: #122019; --line: #1F332C;
+      --text: #EAF2EE; --text-muted: #A9BDB5; --text-faint: #7E958B;
+      --danger-bg: #3A1512; color-scheme: dark;
+    }
+  }
+  [data-theme="dark"] {
+    --paper: #0D1613; --surface: #122019; --line: #1F332C;
+    --text: #EAF2EE; --text-muted: #A9BDB5; --text-faint: #7E958B;
+    --danger-bg: #3A1512; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: var(--font); background: var(--paper); color: var(--text);
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  button, input, select, textarea { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  .hidden { display: none !important; }
+
+  /* ---------- Connexion ---------- */
+  .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .login-card { width: 100%; max-width: 380px; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: clamp(28px, 5vw, 40px); }
+  .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 10px; flex: none; object-fit: cover; background: var(--ink); }
+  .login-brand strong { display: block; font-size: 17px; }
+  .login-brand span { display: block; font-size: 12.5px; color: var(--text-muted); }
+  .login-card h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .login-card p.lead { margin: 0 0 24px; color: var(--text-muted); font-size: 14.5px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .field input { width: 100%; padding: 11px 13px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--text); font-size: 15px; }
+  .field input:focus { border-color: var(--accent); }
+  .btn { appearance: none; border: none; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px; padding: 11px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s ease, box-shadow .12s ease; white-space: nowrap; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--brand); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { box-shadow: var(--shadow-md); }
+  .btn-primary:disabled { opacity: .6; cursor: progress; }
+  .btn-quiet { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); }
+  .login-screen .btn-primary { width: 100%; border-radius: var(--radius-sm); }
+  .login-error { background: var(--danger-bg); color: var(--danger); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; margin-bottom: 16px; }
+
+  /* ---------- App shell ---------- */
+  .app { min-height: 100vh; display: flex; flex-direction: column; }
+
+  .topbar {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: #fff; padding: 16px clamp(16px, 3vw, 32px);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
+  .topbar .brand strong { font-size: 16px; display: block; }
+  .topbar .brand span { font-size: 12px; color: #BFD8D2; display: block; }
+  .topbar .title { flex: 2; text-align: center; min-width: 220px; }
+  .topbar .title h1 { font-size: 19px; margin: 0; font-weight: 700; }
+  .topbar .title p { margin: 2px 0 0; font-weight: 500; font-size: 12.5px; color: #BFD8D2; }
+  .topbar .who { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #CFE3DE; flex: 1; justify-content: flex-end; min-width: 220px; }
+
+  .body-row { display: flex; flex: 1; min-height: 0; }
+  .sidebar {
+    width: 72px; flex: none; background: var(--ink);
+    display: flex; flex-direction: column; align-items: center; padding: 16px 0; gap: 6px;
+  }
+  .side-btn { width: 44px; height: 44px; border-radius: 12px; border: none; background: transparent; color: #8FB5AC; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .side-btn[aria-current="page"] { background: rgba(254, 220, 0, .18); color: var(--brand); }
+  .side-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .side-btn svg { width: 19px; height: 19px; }
+
+  .main { flex: 1; min-width: 0; }
+  .content { padding: clamp(16px, 2.5vw, 26px); }
+
+  .stats-row-1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 12px; }
+  .stats-row-2 { display: flex; align-items: stretch; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat-card { background: var(--surface); border-radius: var(--radius-md); padding: 16px 20px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 14px; }
+  .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .stat-icon svg { width: 21px; height: 21px; }
+  .stat-num { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .03em; }
+  .stat-sub { font-size: 11.5px; color: var(--text-faint); margin-top: 2px; }
+
+  .pill-stat { background: var(--surface); border-radius: 999px; padding: 10px 18px; box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; }
+  .pill-stat .dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .pill-stat .dot svg { width: 15px; height: 15px; }
+  .stats-row-2 .spacer { flex: 1; }
+  .export-btn { background: var(--brand); color: var(--ink); }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .search-field { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+  .search-field input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--text); }
+  .search-field svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-faint); }
+
+  .table-card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  thead th { text-align: left; font-size: 12px; color: var(--text-faint); font-weight: 700; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  tbody td { padding: 14px 18px; font-size: 14px; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--paper); }
+  .ref-code { font-weight: 700; }
+  .badge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+
+  .empty-state { padding: 52px 24px; text-align: center; color: var(--text-muted); }
+  .empty-state strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
+
+  .table-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--line); flex-wrap: wrap; font-size: 13px; color: var(--text-muted); }
+  .pager { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .pager button { min-width: 38px; height: 36px; border: none; border-right: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13.5px; padding: 0 12px; }
+  .pager button:last-child { border-right: none; }
+  .pager button[aria-current="true"] { background: var(--ink); color: #fff; }
+  .pager button:disabled { opacity: .4; cursor: not-allowed; }
+  .pager .dots { display: flex; align-items: center; justify-content: center; min-width: 30px; border-right: 1px solid var(--line); color: var(--text-faint); }
+
+  /* ---------- Tiroir de détail ---------- */
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(6, 20, 17, .45); z-index: 50; display: flex; justify-content: flex-end; }
+  .drawer { width: min(480px, 100%); height: 100%; background: var(--surface); overflow-y: auto; padding: 22px clamp(18px, 4vw, 28px); box-shadow: var(--shadow-md); }
+  .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .drawer-head h2 { margin: 0; font-size: 19px; }
+  .drawer-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
+  .drawer-close { background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 18px 0; }
+  .detail-grid div dt { font-size: 11.5px; color: var(--text-faint); margin-bottom: 3px; }
+  .detail-grid div dd { margin: 0; font-size: 14.5px; }
+  .detail-full { grid-column: 1 / -1; }
+  .photo-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .photo-row a img { width: 84px; height: 84px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  .status-update { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .status-update label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  select.status-select { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--text); font-size: 14.5px; margin-bottom: 10px; }
+  textarea.status-note { width: 100%; min-height: 64px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--text); font-size: 14px; resize: vertical; margin-bottom: 10px; }
+  .drawer-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .drawer-actions .btn { flex: 1; border-radius: var(--radius-sm); }
+  .status-msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+  .status-msg.ok { color: var(--accent); }
+  .status-msg.err { color: var(--danger); }
+
+  @media (max-width: 860px) {
+    .topbar { flex-direction: column; text-align: center; }
+    .topbar .who { justify-content: center; }
+    .stats-row-1 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 780px) {
+    .body-row { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 40; }
+    .content { padding-bottom: 86px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .stats-row-2 { flex-direction: column; align-items: stretch; }
+    .stats-row-2 .spacer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Écran de connexion ============ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img class="logo-mark" src="/icons/icon-192.png" alt="Logo Dem Dikk">
+      <div>
+        <strong>Dem Dikk</strong>
+        <span>Administration · Objets et bagages perdus</span>
+      </div>
+    </div>
+    <h1>Connexion</h1>
+    <p class="lead">Réservé au personnel autorisé du service objets et bagages perdus.</p>
+    <p class="login-error hidden" id="login-error" role="alert"></p>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-email">Adresse e-mail</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary" type="submit" id="login-submit">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Application ============ -->
+<div class="app hidden" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo-mark" src="/icons/icon-192.png" alt="Logo Dem Dikk">
+      <div>
+        <strong>Dem Dikk</strong>
+        <span>Administration · Objets et bagages perdus</span>
+      </div>
+    </div>
+    <div class="title">
+      <h1>Tableau de bord des bagages</h1>
+      <p>Vue d'ensemble des opérations Dem Dikk Baggage</p>
+    </div>
+    <div class="who">
+      <span id="who-email"></span>
+      <button class="btn btn-quiet" id="logout-btn" type="button">Se déconnecter</button>
+    </div>
+  </header>
+
+  <div class="body-row">
+    <nav class="sidebar" aria-label="Navigation administration">
+      <button class="side-btn" disabled title="Accueil (à venir)" aria-label="Accueil, bientôt disponible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <button class="side-btn" aria-current="page" title="Dossiers" aria-label="Dossiers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2 2h11v10a2 2 0 0 1-2 2H3z"/><path d="M3 7V5a2 2 0 0 1 2-2h3l2 2"/></svg>
+      </button>
+      <button class="side-btn" disabled title="Statistiques (à venir)" aria-label="Statistiques, bientôt disponible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M12 19V5M20 19v-6"/></svg>
+      </button>
+      <button class="side-btn" disabled title="Paramètres (à venir)" aria-label="Paramètres, bientôt disponible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      </button>
+    </nav>
+
+    <main class="main">
+      <div class="content">
+        <section class="stats-row-1" aria-label="Indicateurs principaux">
+          <div class="stat-card">
+            <span class="stat-icon" style="background:var(--status-received-bg);color:var(--status-received-fg)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2 2h11v10a2 2 0 0 1-2 2H3z"/></svg>
+            </span>
+            <div>
+              <div class="stat-num" id="stat-total">–</div>
+              <div class="stat-label">Tous les dossiers</div>
+              <div class="stat-sub" id="stat-today">0 aujourd'hui</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" style="background:#E8F0FE;color:#1D4ED8">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+            </span>
+            <div><div class="stat-num" id="stat-received">–</div><div class="stat-label">Reçu</div></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" style="background:var(--status-searching-bg);color:var(--status-searching-fg)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20.5 20.5-5.3-5.3"/></svg>
+            </span>
+            <div><div class="stat-num" id="stat-searching">–</div><div class="stat-label">Recherche en cours</div></div>
+          </div>
+        </section>
+
+        <section class="stats-row-2" aria-label="Indicateurs secondaires">
+          <span class="pill-stat">
+            <span class="dot" style="background:var(--status-found-bg);color:var(--status-found-fg)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span><span id="stat-found">0</span> bagage(s) retrouvé(s)</span>
+          </span>
+          <span class="pill-stat">
+            <span class="dot" style="background:var(--status-closed-bg);color:var(--status-closed-fg)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+            </span>
+            <span>Dossier(s) clôturé(s) × <span id="stat-closed">0</span></span>
+          </span>
+          <span class="spacer"></span>
+          <button class="btn export-btn" id="export-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            Exporter Excel
+          </button>
+        </section>
+
+        <div class="toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20.5 20.5-5.3-5.3"/></svg>
+            <input id="search-input" type="search" placeholder="Rechercher un dossier, un objet, un nom…" aria-label="Rechercher">
+          </div>
+          <button class="btn btn-quiet" id="refresh-btn" type="button" style="background:var(--surface);color:var(--text);border-color:var(--line);">Actualiser</button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>N° de dossier</th><th>Date</th><th>Objet</th><th>Propriétaire</th><th>Statut</th></tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <div id="empty-state" class="empty-state hidden">
+            <strong>Aucun dossier à afficher</strong>
+            Les déclarations envoyées par les usagers apparaîtront ici.
+          </div>
+          <div class="table-footer">
+            <span id="result-count"></span>
+            <div class="pager" id="pager"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_ANON_KEY = "sb_publishable_L6V88nAo_rLmAqs3mIIK0A__-i7YuKD";
+  var FUNCTION_URL = "https://yivapnpnitcrwcyuqqze.supabase.co/functions/v1/declarations";
+
+  var STATUS_LABELS = { received: "Reçu", searching: "Recherche en cours", found: "Retrouvé", closed: "Clôturé" };
+  var STATUS_ORDER = ["received", "searching", "found", "closed"];
+  var PAGE_SIZE = 6;
+
+  var state = { token: null, email: "", declarations: [], filtered: [], page: 1 };
+
+  function $(id) { return document.getElementById(id); }
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function maskName(name) {
+    if (!name) return "—";
+    var parts = name.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase() + "***";
+    var first = parts[0].slice(0, 1).toUpperCase();
+    var last = parts[parts.length - 1];
+    return first + ". " + last.slice(0, 1).toUpperCase() + "***";
+  }
+  function formatDate(value) {
+    if (!value) return "—";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return "—";
+    return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+  function isToday(value) {
+    if (!value) return false;
+    var d = new Date(value), now = new Date();
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  }
+
+  async function callFunction(payload, extraHeaders) {
+    var headers = Object.assign({ "Content-Type": "application/json" }, extraHeaders || {});
+    var res = await fetch(FUNCTION_URL, { method: "POST", headers: headers, body: JSON.stringify(payload) });
+    var data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      var message = (data && data.error) ? data.error : "Une erreur est survenue (" + res.status + ").";
+      var err = new Error(message); err.status = res.status; throw err;
+    }
+    return data;
+  }
+
+  $("login-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var errorEl = $("login-error");
+    errorEl.classList.add("hidden");
+    var submitBtn = $("login-submit");
+    submitBtn.disabled = true; submitBtn.textContent = "Connexion…";
+    try {
+      if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf("COLLEZ_ICI") === 0) {
+        throw new Error("La clé publique Supabase n'a pas été configurée dans ce fichier (variable SUPABASE_ANON_KEY).");
+      }
+      var email = $("login-email").value.trim();
+      var password = $("login-password").value;
+      var data = await callFunction({ action: "admin-login", email: email, password: password }, { apikey: SUPABASE_ANON_KEY });
+      state.token = data.token; state.email = email;
+      sessionStorage.setItem("ddAdminToken", data.token);
+      sessionStorage.setItem("ddAdminEmail", email);
+      showApp(); await loadDeclarations();
+    } catch (err) {
+      errorEl.textContent = err.message || "Connexion impossible.";
+      errorEl.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = "Se connecter";
+    }
+  });
+
+  $("logout-btn").addEventListener("click", function () {
+    sessionStorage.removeItem("ddAdminToken"); sessionStorage.removeItem("ddAdminEmail");
+    state.token = null;
+    $("app").classList.add("hidden");
+    $("login-screen").classList.remove("hidden");
+    $("login-password").value = "";
+  });
+
+  function showApp() {
+    $("login-screen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("who-email").textContent = "Connecté : " + state.email;
+  }
+
+  async function loadDeclarations() {
+    var tbody = $("table-body");
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:28px;text-align:center;color:var(--text-muted)">Chargement…</td></tr>';
+    try {
+      var data = await callFunction({ action: "admin-list", token: state.token });
+      state.declarations = Array.isArray(data) ? data : [];
+      state.page = 1;
+      applyFilter(); updateStats();
+    } catch (err) {
+      if (err.status === 401) { $("logout-btn").click(); return; }
+      tbody.innerHTML = '<tr><td colspan="5" style="padding:28px;text-align:center;color:var(--danger)">' + escapeHtml(err.message) + "</td></tr>";
+    }
+  }
+
+  function updateStats() {
+    var counts = { received: 0, searching: 0, found: 0, closed: 0 };
+    var todayCount = 0;
+    state.declarations.forEach(function (d) {
+      if (counts[d.status] != null) counts[d.status]++;
+      if (isToday(d.created_at)) todayCount++;
+    });
+    $("stat-total").textContent = state.declarations.length;
+    $("stat-today").textContent = todayCount + " aujourd'hui";
+    $("stat-received").textContent = counts.received;
+    $("stat-searching").textContent = counts.searching;
+    $("stat-found").textContent = counts.found;
+    $("stat-closed").textContent = counts.closed;
+  }
+
+  function applyFilter() {
+    var q = $("search-input").value.trim().toLowerCase();
+    state.filtered = !q ? state.declarations.slice() : state.declarations.filter(function (d) {
+      return [d.publicReference, d.owner_name, d.description, d.phone, d.lost_location]
+        .filter(Boolean).some(function (v) { return String(v).toLowerCase().indexOf(q) !== -1; });
+    });
+    state.page = 1; renderTable();
+  }
+  $("search-input").addEventListener("input", applyFilter);
+  $("refresh-btn").addEventListener("click", loadDeclarations);
+
+  function renderTable() {
+    var tbody = $("table-body");
+    var emptyState = $("empty-state");
+    var total = state.filtered.length;
+    var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    var start = (state.page - 1) * PAGE_SIZE;
+    var pageItems = state.filtered.slice(start, start + PAGE_SIZE);
+
+    if (total === 0) {
+      tbody.innerHTML = ""; emptyState.classList.remove("hidden");
+    } else {
+      emptyState.classList.add("hidden");
+      tbody.innerHTML = pageItems.map(function (d) {
+        return "<tr data-id=\"" + escapeHtml(d.id) + "\">" +
+          "<td class=\"ref-code\">" + escapeHtml(d.publicReference || "—") + "</td>" +
+          "<td>" + formatDate(d.created_at) + "</td>" +
+          "<td>" + escapeHtml((d.description || "—").slice(0, 40)) + "</td>" +
+          "<td>" + escapeHtml(maskName(d.owner_name)) + "</td>" +
+          "<td><span class=\"badge\" style=\"background:var(--status-" + d.status + "-bg);color:var(--status-" + d.status + "-fg)\">" +
+            escapeHtml(STATUS_LABELS[d.status] || d.status) + "</span></td>" +
+        "</tr>";
+      }).join("");
+      Array.prototype.forEach.call(tbody.querySelectorAll("tr"), function (row) {
+        row.addEventListener("click", function () { openDrawer(row.getAttribute("data-id")); });
+      });
+    }
+
+    $("result-count").textContent = total === 0 ? "0 déclaration" :
+      (start + 1) + "–" + Math.min(start + PAGE_SIZE, total) + " sur " + total + " déclaration" + (total > 1 ? "s" : "");
+
+    var pager = $("pager");
+    pager.innerHTML = "";
+    var prev = document.createElement("button");
+    prev.textContent = "Précédent"; prev.disabled = state.page <= 1;
+    prev.addEventListener("click", function () { state.page--; renderTable(); });
+    pager.appendChild(prev);
+    for (var p = 1; p <= totalPages; p++) {
+      if (totalPages > 7 && p !== 1 && p !== totalPages && Math.abs(p - state.page) > 1) {
+        if (p === 2 || p === totalPages - 1) {
+          var dots = document.createElement("span"); dots.textContent = "…"; dots.className = "dots";
+          pager.appendChild(dots);
+        }
+        continue;
+      }
+      (function (pageNum) {
+        var btn = document.createElement("button");
+        btn.textContent = String(pageNum);
+        btn.setAttribute("aria-current", String(pageNum === state.page));
+        btn.addEventListener("click", function () { state.page = pageNum; renderTable(); });
+        pager.appendChild(btn);
+      })(p);
+    }
+    var next = document.createElement("button");
+    next.textContent = "Suivant"; next.disabled = state.page >= totalPages;
+    next.addEventListener("click", function () { state.page++; renderTable(); });
+    pager.appendChild(next);
+  }
+
+  function openDrawer(id) {
+    var d = state.declarations.find(function (x) { return x.id === id; });
+    if (!d) return;
+    var backdrop = document.createElement("div");
+    backdrop.className = "drawer-backdrop";
+    backdrop.innerHTML =
+      '<div class="drawer" role="dialog" aria-modal="true" aria-label="Détail du dossier">' +
+        '<div class="drawer-head">' +
+          "<div><h2>" + escapeHtml(d.publicReference || "Dossier") + "</h2>" +
+          "<p>Créé le " + formatDate(d.created_at) + "</p></div>" +
+          '<button class="drawer-close" type="button" aria-label="Fermer">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+          "</button>" +
+        "</div>" +
+        '<dl class="detail-grid">' +
+          "<div><dt>Propriétaire</dt><dd>" + escapeHtml(d.owner_name || "—") + "</dd></div>" +
+          "<div><dt>Téléphone</dt><dd>" + escapeHtml(d.phone || "—") + "</dd></div>" +
+          "<div class=\"detail-full\"><dt>Description</dt><dd>" + escapeHtml(d.description || "—") + "</dd></div>" +
+          (d.declaration_type === "confused" ? "<div class=\"detail-full\"><dt>Bagage pris par erreur</dt><dd>" + escapeHtml(d.taken_description || "—") + "</dd></div>" : "") +
+          "<div><dt>Lieu</dt><dd>" + escapeHtml(d.lost_location || "—") + "</dd></div>" +
+          "<div><dt>Date de la perte</dt><dd>" + formatDate(d.lost_date) + "</dd></div>" +
+          "<div><dt>Créneau</dt><dd>" + escapeHtml(d.lost_time_slot || "—") + "</dd></div>" +
+          "<div><dt>N° de bus</dt><dd>" + escapeHtml(d.bus_number || "—") + "</dd></div>" +
+        "</dl>" +
+        '<div class="photo-row" id="drawer-photos"></div>' +
+        '<div class="status-update">' +
+          '<label for="status-select">Statut du dossier</label>' +
+          '<select id="status-select" class="status-select">' +
+            STATUS_ORDER.map(function (s) {
+              return "<option value=\"" + s + "\"" + (s === d.status ? " selected" : "") + ">" + STATUS_LABELS[s] + "</option>";
+            }).join("") +
+          "</select>" +
+          '<textarea id="status-note" class="status-note" placeholder="Note interne (visible par l’équipe uniquement)"></textarea>' +
+          '<div class="drawer-actions">' +
+            '<button class="btn btn-primary" id="status-save" type="button">Mettre à jour</button>' +
+            '<button class="btn btn-danger" id="status-delete" type="button">Supprimer</button>' +
+          "</div>" +
+          '<p class="status-msg" id="status-msg"></p>' +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(backdrop);
+    document.body.style.overflow = "hidden";
+
+    function close() { backdrop.remove(); document.body.style.overflow = ""; }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    backdrop.querySelector(".drawer-close").addEventListener("click", close);
+    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+
+    loadPhotos(d, backdrop.querySelector("#drawer-photos"));
+
+    backdrop.querySelector("#status-save").addEventListener("click", async function () {
+      var btn = this; var msg = backdrop.querySelector("#status-msg");
+      var newStatus = backdrop.querySelector("#status-select").value;
+      var note = backdrop.querySelector("#status-note").value.trim();
+      btn.disabled = true; msg.textContent = "Enregistrement…"; msg.className = "status-msg";
+      try {
+        await callFunction({ action: "admin-update", token: state.token, id: d.id, status: newStatus, note: note });
+        d.status = newStatus;
+        msg.textContent = "Dossier mis à jour."; msg.className = "status-msg ok";
+        renderTable(); updateStats();
+      } catch (err) {
+        msg.textContent = err.message; msg.className = "status-msg err";
+      } finally { btn.disabled = false; }
+    });
+
+    backdrop.querySelector("#status-delete").addEventListener("click", function () {
+      openDeleteConfirm(d, backdrop);
+    });
+  }
+
+  function openDeleteConfirm(d, parentBackdrop) {
+    var ref = d.publicReference || "";
+    var confirmBackdrop = document.createElement("div");
+    confirmBackdrop.className = "drawer-backdrop";
+    confirmBackdrop.style.zIndex = "60";
+    confirmBackdrop.style.alignItems = "center";
+    confirmBackdrop.style.justifyContent = "center";
+    confirmBackdrop.innerHTML =
+      '<div class="drawer" role="alertdialog" aria-modal="true" aria-label="Confirmer la suppression" style="width:min(420px,92vw);height:auto;border-radius:var(--radius-lg);">' +
+        '<div class="drawer-head">' +
+          "<div><h2>Supprimer ce dossier ?</h2>" +
+          "<p>Cette action est définitive et irréversible.</p></div>" +
+        "</div>" +
+        "<p style=\"font-size:14px;color:var(--text-muted);margin:0 0 14px;\">" +
+          "Pour confirmer, tapez le numéro de dossier <strong style=\"color:var(--text);\">" + escapeHtml(ref) + "</strong> ci-dessous." +
+        "</p>" +
+        '<div class="field">' +
+          '<label for="delete-confirm-input">Numéro de dossier</label>' +
+          '<input id="delete-confirm-input" type="text" autocomplete="off" placeholder="' + escapeHtml(ref) + '">' +
+        "</div>" +
+        '<div class="drawer-actions">' +
+          '<button class="btn btn-quiet" id="delete-cancel" type="button" style="background:var(--surface);color:var(--text);border-color:var(--line);">Annuler</button>' +
+          '<button class="btn btn-danger" id="delete-confirm" type="button" disabled>Supprimer définitivement</button>' +
+        "</div>" +
+        '<p class="status-msg" id="delete-confirm-msg"></p>' +
+      "</div>";
+    document.body.appendChild(confirmBackdrop);
+
+    var input = confirmBackdrop.querySelector("#delete-confirm-input");
+    var confirmBtn = confirmBackdrop.querySelector("#delete-confirm");
+    var msg = confirmBackdrop.querySelector("#delete-confirm-msg");
+
+    function closeConfirm() { confirmBackdrop.remove(); }
+    confirmBackdrop.addEventListener("click", function (e) { if (e.target === confirmBackdrop) closeConfirm(); });
+    confirmBackdrop.querySelector("#delete-cancel").addEventListener("click", closeConfirm);
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { closeConfirm(); document.removeEventListener("keydown", esc); }
+    });
+    input.addEventListener("input", function () {
+      confirmBtn.disabled = input.value.trim().toUpperCase() !== ref.toUpperCase();
+    });
+    input.focus();
+
+    confirmBtn.addEventListener("click", async function () {
+      confirmBtn.disabled = true;
+      msg.textContent = "Suppression…"; msg.className = "status-msg";
+      try {
+        await callFunction({ action: "admin-delete", token: state.token, id: d.id });
+        state.declarations = state.declarations.filter(function (x) { return x.id !== d.id; });
+        applyFilter(); updateStats();
+        closeConfirm();
+        parentBackdrop.remove();
+        document.body.style.overflow = "";
+      } catch (err) {
+        msg.textContent = err.message; msg.className = "status-msg err"; confirmBtn.disabled = false;
+      }
+    });
+  }
+
+  async function loadPhotos(d, container) {
+    var kinds = [];
+    if (d.photo_path) kinds.push(["baggage", "Photo du bagage"]);
+    if (d.taken_photo_path) kinds.push(["taken-baggage", "Bagage pris par erreur"]);
+    if (d.ticket_path) kinds.push(["ticket", "Justificatif"]);
+    for (var i = 0; i < kinds.length; i++) {
+      try {
+        var res = await callFunction({ action: "admin-photo", token: state.token, id: d.id, kind: kinds[i][0] });
+        var a = document.createElement("a");
+        a.href = res.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = kinds[i][1];
+        var img = document.createElement("img"); img.src = res.url; img.alt = kinds[i][1];
+        a.appendChild(img); container.appendChild(a);
+      } catch (e) {}
+    }
+  }
+
+  $("export-btn").addEventListener("click", function () {
+    var rows = [["N° de dossier", "Date", "Statut", "Propriétaire", "Téléphone", "Description", "Lieu", "Date de perte"]];
+    state.filtered.forEach(function (d) {
+      rows.push([d.publicReference || "", formatDate(d.created_at), STATUS_LABELS[d.status] || d.status,
+        d.owner_name || "", d.phone || "", d.description || "", d.lost_location || "", formatDate(d.lost_date)]);
+    });
+    var csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "dem-dikk-declarations-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  var savedToken = sessionStorage.getItem("ddAdminToken");
+  var savedEmail = sessionStorage.getItem("ddAdminEmail");
+  if (savedToken) {
+    state.token = savedToken; state.email = savedEmail || "";
+    showApp(); loadDeclarations();
+  }
+})();
+</script>
+</body>
+</html>
