@@ -1,12 +1,14 @@
 /* Service worker : permet l'installation et un affichage minimal sans connexion.
    Il ne met JAMAIS en cache l'API, Supabase ni les envois de formulaire. */
-const VERSION = "v5";
+const VERSION = "v6";
 const CACHE = "aibd-dem-dikk-" + VERSION;
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
+  "/assets/css/app.min.css",
+  "/assets/js/app.min.js",
   "/assets/dem-dikk-encore-plus-proche.jpg",
   "/assets/hero-banner.jpg",
   "/assets/navette-express-aibd.jpg",
@@ -40,11 +42,29 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("/", copy));
+          if (response.ok && (url.pathname === "/" || url.pathname === "/index.html")) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put("/", copy));
+          }
           return response;
         })
         .catch(() => caches.match("/").then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  // CSS et JS : réseau d'abord, copie en secours hors connexion
+  if (url.pathname.startsWith("/assets/css/") || url.pathname.startsWith("/assets/js/")) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || Response.error()))
     );
     return;
   }

@@ -11,9 +11,9 @@
 <title>Objets et bagages perdus – Dem Dikk</title>
 <meta name="description" content="Un bagage égaré dans un bus Dem Dikk ? Déclarez-le en quelques minutes et suivez votre dossier avec un code de suivi. Service objets et bagages perdus de Dem Dikk.">
 <meta name="theme-color" content="#173F32">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self'  https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' ; font-src 'self' data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="canonical" href="https://ibrahima-ndiaye.vercel.app/">
-<link rel="preload" as="image" href="/assets/hero-banner.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero-banner.jpg" imagesrcset="/assets/hero-banner-480.jpg 480w, /assets/hero-banner.jpg 820w" imagesizes="(max-width: 900px) 100vw, 560px" fetchpriority="high">
 
 <!-- Open Graph / réseaux sociaux -->
 <meta property="og:type" content="website">
@@ -31,32 +31,17 @@
 <meta name="twitter:title" content="Objets et bagages perdus – Dem Dikk">
 <meta name="twitter:description" content="Déclarez un bagage égaré en quelques minutes et suivez votre dossier avec un code de suivi.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/inline-01.css">
+<link rel="stylesheet" href="/assets/css/app.min.css">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/inline-02.css">
-<link rel="stylesheet" href="/assets/css/inline-03.css">
-<link rel="stylesheet" href="/assets/css/inline-04.css">
-<link rel="stylesheet" href="/assets/css/inline-05.css">
-<link rel="stylesheet" href="/assets/css/inline-06.css">
-<link rel="stylesheet" href="/assets/css/inline-07.css">
-<link rel="stylesheet" href="/assets/css/inline-08.css">
-<link rel="stylesheet" href="/assets/css/inline-09.css">
-<link rel="stylesheet" href="/assets/css/inline-10.css">
-<link rel="stylesheet" href="/assets/css/inline-11.css">
-<link rel="stylesheet" href="/assets/css/inline-12.css">
-<link rel="stylesheet" href="/assets/css/inline-13.css">
-<link rel="stylesheet" href="/assets/css/inline-14.css">
-<link rel="stylesheet" href="/assets/css/inline-15.css">
-<link rel="stylesheet" href="/assets/css/inline-16.css">
-<link rel="stylesheet" href="/assets/css/inline-17.css">
-<link rel="stylesheet" href="/assets/css/inline-18.css">
-<link rel="stylesheet" href="/assets/css/inline-19.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Objets et bagages perdus", "areaServed": {"@type": "Country", "name": "Sénégal"}, "url": "https://ibrahima-ndiaye.vercel.app/", "provider": {"@type": "Organization", "name": "Dem Dikk", "telephone": "+221338241010", "url": "https://www.demdikk.sn"}}</script>
+<link rel="alternate" hreflang="fr" href="https://ibrahima-ndiaye.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://ibrahima-ndiaye.vercel.app/?lang=en">
+<link rel="alternate" hreflang="wo" href="https://ibrahima-ndiaye.vercel.app/?lang=wo">
+<link rel="alternate" hreflang="x-default" href="https://ibrahima-ndiaye.vercel.app/">
 </head>
 <body>
+<a class="skip-link" href="#declaration">Aller au contenu</a>
 
 <!-- ============ Barre d'infos ============ -->
 <div class="topbar">
@@ -82,7 +67,7 @@
     <a class="brand" href="#accueil">
       <span class="logo" role="img" aria-label="Logo Dem Dikk"></span>
       <div>
-        <h1>Dem Dikk</h1>
+        <h1>Dem Dikk <span class="sr" data-i18n="brandSubtitle">Objets et bagages perdus</span></h1>
         <p data-i18n="brandSubtitle">Objets et bagages perdus</p>
       </div>
     </a>
@@ -98,7 +83,7 @@
     </button>
 
     <nav id="primary-navigation" aria-label="Navigation principale" data-i18n-aria="mainNav">
-      <a href="#accueil" data-i18n="navHome">Accueil</a>
+      <a href="#accueil" aria-current="page" data-i18n="navHome">Accueil</a>
       <a href="#declaration" data-track-key="navReport">Signaler un bagage</a>
       <a href="#suivi" data-track-key="navTracking">Suivre une déclaration</a>
       <a href="#contact" id="nav-contact" class="nav-help" data-i18n="navContact">Contact et paramètres</a>
@@ -212,7 +197,7 @@
       </div>
     </div>
   </div>
-  <div class="hero-banner"><img src="/assets/hero-banner.jpg" width="820" height="312" alt="Bannière Dem Dikk : Encore plus proche de vous ! Centre d’appel 33 824 10 10, application mobile Dem Dikk, www.demdikk.sn" loading="lazy" decoding="async"></div>
+  <div class="hero-banner"><img src="/assets/hero-banner.jpg" srcset="/assets/hero-banner-480.jpg 480w, /assets/hero-banner.jpg 820w" sizes="(max-width: 900px) 100vw, 560px" width="820" height="312" alt="Bannière Dem Dikk : Encore plus proche de vous ! Centre d’appel 33 824 10 10, application mobile Dem Dikk, www.demdikk.sn" fetchpriority="high" decoding="async"></div>
 </section>
 <!-- ============ Actions rapides ============ -->
 <div class="wrap actions-band">
@@ -422,7 +407,7 @@
       </div>
       <a class="navette-source" href="https://demdikk.sn/offres-de-transport/" target="_blank" rel="noopener noreferrer" data-i18n="shuttleSource">Consulter les offres officielles de Dem Dikk</a>
     </div>
-    <img class="navette-img" src="/assets/navette-express-aibd.jpg" width="600" height="726" loading="lazy" decoding="async" alt="Affiche officielle de la navette Express AIBD de Dem Dikk, entre Dakar et l’aéroport Blaise-Diagne">
+    <img class="navette-img" src="/assets/navette-express-aibd.jpg" srcset="/assets/navette-express-aibd-400.jpg 400w, /assets/navette-express-aibd.jpg 600w" sizes="(max-width: 600px) 100vw, 600px" width="600" height="726" loading="lazy" decoding="async" alt="Affiche officielle de la navette Express AIBD de Dem Dikk, entre Dakar et l’aéroport Blaise-Diagne">
   </div>
   </details>
 </section>
@@ -519,17 +504,7 @@
 </section>
 
 
-<script src="/assets/js/inline-01.js"></script>
-<script src="/assets/js/inline-02.js"></script>
-<script src="/assets/js/inline-03.js"></script>
-<script src="/assets/js/inline-04.js"></script>
-<script src="/assets/js/inline-05.js"></script>
-<script src="/assets/js/inline-06.js"></script>
-<script src="/assets/js/inline-07.js"></script>
-<script src="/assets/js/inline-08.js"></script>
-<script src="/assets/js/inline-09.js"></script>
-<script src="/assets/js/inline-10.js"></script>
-<script src="/assets/js/inline-11.js"></script>
+<script src="/assets/js/app.min.js" defer></script>
 </body>
 </html>
 

@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ibrahima-ndiaye.vercel.app/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ibrahima-ndiaye.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahima-ndiaye.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="wo" href="https://ibrahima-ndiaye.vercel.app/?lang=wo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahima-ndiaye.vercel.app/"/>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://ibrahima-ndiaye.vercel.app/mentions-legales.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
