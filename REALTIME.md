@@ -21,3 +21,4 @@ Ouvrez le site sur une origine HTTPS (ou localhost), ouvrez **Besoin d’aide ?*
 
 L’audio est transmis à OpenAI pour la conversation vocale. Informez les utilisateurs avant d’activer cette fonction et vérifiez les paramètres de confidentialité et de conservation applicables à votre compte OpenAI. Configurez également les limites de dépenses et surveillez l’usage de l’API.
 
+
