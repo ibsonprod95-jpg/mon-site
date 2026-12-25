@@ -1,0 +1,79 @@
+name: Application Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Préparer le projet Capacitor
+        run: |
+          mkdir -p "$RUNNER_TEMP/app/www" "$RUNNER_TEMP/app/assets"
+          cp icons/icon-512.png "$RUNNER_TEMP/app/icone.png"
+          cd "$RUNNER_TEMP/app"
+          npm init -y > /dev/null
+          npm install @capacitor/core@8 @capacitor/android@8
+          npm install -D @capacitor/cli@8 @capacitor/assets@3
+
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.ibrahimandiaye.demdikk",
+            "appName": "Objets perdus",
+            "webDir": "www",
+            "server": {
+              "url": "https://ibrahima-ndiaye.vercel.app",
+              "errorPath": "hors-ligne.html"
+            }
+          }
+          JSON
+
+          cat > www/hors-ligne.html <<'HTML'
+          <!doctype html>
+          <html lang="fr">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Hors connexion</title>
+          <body style="font-family:sans-serif;text-align:center;padding:64px 24px;background:#f4f7f6;color:#0a6a66">
+            <h1>Pas de connexion</h1>
+            <p>Vérifiez votre connexion internet, puis réessayez.</p>
+            <p><a href="https://ibrahima-ndiaye.vercel.app" style="color:#0a6a66">Réessayer</a></p>
+          </body>
+          </html>
+          HTML
+          cp www/hors-ligne.html www/index.html
+
+          npx cap add android
+
+          node -e 'require("sharp")("icone.png").resize(1024,1024).png().toFile("assets/icon-only.png")'
+          npx capacitor-assets generate --android --iconBackgroundColor '#0a6a66' --splashBackgroundColor '#f4f7f6'
+
+          MANIFESTE=android/app/src/main/AndroidManifest.xml
+          for p in CAMERA RECORD_AUDIO MODIFY_AUDIO_SETTINGS; do
+            sed -i "s|</manifest>|    <uses-permission android:name=\"android.permission.$p\" />\n</manifest>|" "$MANIFESTE"
+          done
+          npx cap sync android
+
+      - name: Fabriquer l'APK
+        run: |
+          cd "$RUNNER_TEMP/app/android"
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objets-perdus-apk
+          path: ${{ runner.temp }}/app/android/app/build/outputs/apk/debug/app-debug.apk
