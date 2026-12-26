@@ -25,6 +25,12 @@
           "key": "Access-Control-Allow-Origin",
           "value": "https://ibrahima-ndiaye.vercel.app"
         }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "ibrahima-ndiaye.vercel.app"
+        }
       ]
     },
     {
@@ -41,6 +47,12 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "https://ibrahima-ndiaye.vercel.app"
+        }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "ibrahima-ndiaye.vercel.app"
         }
       ]
     },
