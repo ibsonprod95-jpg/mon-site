@@ -119,6 +119,12 @@
   </div>
 </section>
 
+<!-- Articles qui défilent -->
+<section id="featured" class="mx-auto hidden max-w-6xl px-4 pt-8 sm:px-6" aria-label="À découvrir">
+  <h2 class="font-display text-xl font-extrabold tracking-tight">À découvrir</h2>
+  <div id="rail" class="no-scrollbar mt-3 flex gap-2 overflow-x-auto sm:gap-4"></div>
+</section>
+
 <!-- 5. Catalogue -->
 <section id="catalogue" class="mx-auto max-w-6xl scroll-mt-32 px-4 py-8 sm:px-6">
   <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -461,6 +467,28 @@
     });
   }
 
+  const rail = document.getElementById('rail');
+  let railPause = 0;
+  function renderRail() {
+    if (!products.length) return;
+    document.getElementById('featured').classList.remove('hidden');
+    rail.innerHTML = products.map(p => `
+      <button data-view="${esc(p.id)}" class="w-36 shrink-0 overflow-hidden rounded-xl border border-line bg-white text-left sm:w-48">
+        <img src="${esc(p.img)}" alt="" class="aspect-square w-full object-cover" />
+        <span class="block truncate px-2 pt-2 text-xs sm:text-sm">${esc(p.name)}</span>
+        <span class="block px-2 pb-2 font-display text-sm font-extrabold">${priceLabel(p)}</span>
+      </button>`).join('');
+  }
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => rail.addEventListener(ev, () => railPause = Date.now() + 5000, { passive: true }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!rail.children.length || Date.now() < railPause || sheet.open || rail.matches(':hover, :focus-within')) return;
+      const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      const step = rail.children[0].offsetWidth + parseFloat(getComputedStyle(rail).columnGap);
+      rail.scrollTo({ left: end ? 0 : rail.scrollLeft + step, behavior: 'smooth' });
+    }, 2500);
+  }
+
   const drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
   function openCart() { drawer.classList.remove('translate-x-full'); overlay.classList.remove('hidden'); document.getElementById('closeCart').focus(); }
   function closeCart() { drawer.classList.add('translate-x-full'); overlay.classList.add('hidden'); document.getElementById('openCart').focus(); }
@@ -518,7 +546,7 @@
 
   renderTabs(); renderCart();
   loadProducts()
-    .then(list => { products = list; renderMinPrices(); renderCatImages(); renderGrid(); })
+    .then(list => { products = list; renderMinPrices(); renderCatImages(); renderRail(); renderGrid(); })
     .catch(() => {
       grid.innerHTML = '';
       grid.setAttribute('aria-busy', 'false');
