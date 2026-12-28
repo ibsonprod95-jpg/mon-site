@@ -64,77 +64,68 @@
       <span id="cartCount" class="flex h-5 min-w-5 items-center justify-center rounded-full bg-copper px-1.5 text-xs font-bold text-cream">0</span>
     </button>
   </div>
+  <form id="searchForm" role="search" class="mx-auto flex max-w-6xl gap-2 px-4 pb-3 sm:px-6">
+    <label class="min-w-0 flex-1">
+      <span class="sr-only">Rechercher une valise</span>
+      <input id="search" type="search" enterkeyhint="search" placeholder="Rechercher (couleur, format…)" class="w-full rounded-xl border-2 border-line bg-white px-4 py-2.5 text-base outline-none focus:border-copper" />
+    </label>
+    <button type="submit" class="rounded-xl bg-copper px-4 text-sm font-semibold text-cream sm:px-8">Rechercher</button>
+  </form>
 </header>
 
 <main>
-<!-- 3. Hero -->
-<section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 md:grid-cols-2 md:py-16">
-  <div class="flex flex-col gap-6">
-    <span class="reveal inline-flex w-fit items-center gap-2 rounded-full bg-wa/10 px-3 py-1.5 text-xs font-semibold text-wa">
-      <span class="h-2 w-2 rounded-full bg-wa"></span>En stock à Dakar · Roulettes 360° silencieuses
-    </span>
-    <h1 class="reveal font-display text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" style="animation-delay:.08s">
-      Voyagez léger, arrivez avec style.
-    </h1>
-    <p class="reveal max-w-md text-base leading-relaxed text-muted sm:text-lg" style="animation-delay:.16s">
-      Valises rigides 4 roulettes 360° et ensembles complets avec vanity assorti. Livraison rapide à Dakar.
-    </p>
-    <div class="reveal flex flex-wrap gap-3" style="animation-delay:.24s">
-      <a href="#catalogue" data-jump="ensemble" class="rounded-2xl bg-copper px-6 py-3.5 text-sm font-semibold text-cream shadow-sm hover:bg-copper/90">Découvrir les ensembles</a>
-      <a href="https://wa.me/221763801947?text=Bonjour%20TD-SHOP%2C%20j%27aimerais%20un%20conseil%20pour%20choisir%20une%20valise." target="_blank" rel="noopener" class="flex items-center gap-2 rounded-2xl border border-line bg-cream px-6 py-3.5 text-sm font-semibold text-night hover:border-night/30">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="#059669" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
-        Conseil sur WhatsApp
-      </a>
+<!-- 3. Bannière -->
+<section class="mx-auto max-w-6xl px-4 pt-4 sm:px-6" aria-label="Offres">
+  <h1 class="sr-only">TD-SHOP, valises et bagagerie à Dakar</h1>
+  <div id="slider" class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-2xl">
+    <div class="slide flex w-full shrink-0 snap-start flex-col justify-center gap-3 p-6 sm:p-10 bg-night text-cream">
+      <p class="font-display text-2xl font-extrabold leading-tight sm:text-4xl">Voyagez léger, arrivez avec style.</p>
+      <p class="text-sm opacity-80 sm:text-base">Ensembles 3+1 avec vanity assorti · dès <span data-min="ensemble">35 000 FCFA</span></p>
+      <button data-jump="ensemble" class="w-fit rounded-xl bg-cream px-4 py-2.5 text-sm font-semibold text-night">Voir les ensembles</button>
+    </div>
+    <div class="slide flex w-full shrink-0 snap-start flex-col justify-center gap-3 p-6 sm:p-10 bg-copper text-cream">
+      <p class="font-display text-2xl font-extrabold leading-tight sm:text-4xl">Livraison à Dakar et partout au Sénégal</p>
+      <p class="text-sm opacity-80 sm:text-base">Frais et délais confirmés sur WhatsApp avant tout paiement.</p>
+      <a href="#catalogue" class="w-fit rounded-xl bg-cream px-4 py-2.5 text-sm font-semibold text-night">Voir les valises</a>
+    </div>
+    <div class="slide flex w-full shrink-0 snap-start flex-col justify-center gap-3 p-6 sm:p-10 bg-wa text-cream">
+      <p class="font-display text-2xl font-extrabold leading-tight sm:text-4xl">Payez par Wave ou Orange Money</p>
+      <p class="text-sm opacity-80 sm:text-base">Après confirmation de votre commande sur WhatsApp.</p>
+      <a href="https://wa.me/221763801947" target="_blank" rel="noopener" class="w-fit rounded-xl bg-cream px-4 py-2.5 text-sm font-semibold text-night">Nous écrire</a>
     </div>
   </div>
-  <div class="reveal relative" style="animation-delay:.2s">
-    <div class="overflow-hidden rounded-3xl border border-line bg-cream">
-      <img src="./hero-ensemble-noir.jpg" alt="Ensemble de valises rigides noires avec vanity assorti" fetchpriority="high" class="aspect-[4/5] w-full object-cover sm:aspect-square" />
-    </div>
-    <div class="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-cream/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-6 sm:w-80">
-      <div>
-        <p class="text-xs font-medium text-muted">Ensemble Voyage Complet (3+1)</p>
-        <p class="font-display text-xl font-extrabold text-copper"><span data-min="ensemble">35 000 FCFA</span></p>
-      </div>
-      <button data-jump="ensemble" class="rounded-xl bg-night px-3 py-2 text-xs font-semibold text-cream hover:bg-night/90">Voir les ensembles</button>
-    </div>
-  </div>
+  <div id="dots" class="mt-2 flex justify-center gap-2"></div>
 </section>
 
-<!-- 4. Formats -->
-<section id="formats" class="mx-auto mt-6 max-w-6xl px-4 sm:px-6" aria-label="Sélection rapide par format">
-  <div class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
-    <button data-jump="cabine" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
-      <span class="font-display text-base font-bold">Vanity & Cabine</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="cabine">4 000 FCFA</b></span>
+<!-- 4. Catégories -->
+<section id="formats" class="mx-auto max-w-6xl scroll-mt-32 px-4 pt-4 sm:px-6" aria-label="Catégories">
+  <div class="grid grid-cols-4 gap-2 sm:gap-4">
+    <button data-jump="ensemble" class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-2 hover:border-copper">
+      <img data-cat="ensemble" src="./hero-ensemble-noir.jpg" alt="" class="aspect-square w-full rounded-xl object-cover sm:aspect-[4/3]" />
+      <span class="text-center text-xs font-semibold sm:text-sm">Ensembles 3+1</span>
     </button>
-    <button data-jump="moyen" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
-      <span class="font-display text-base font-bold">Format Moyen</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="moyen">13 000 FCFA</b></span>
+    <button data-jump="cabine" class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-2 hover:border-copper">
+      <img data-cat="cabine" src="./logo-maguette-td-shop.png" alt="" class="aspect-square w-full rounded-xl object-cover sm:aspect-[4/3]" />
+      <span class="text-center text-xs font-semibold sm:text-sm">Vanity & Cabine</span>
     </button>
-    <button data-jump="grand" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl border border-line bg-cream p-5 text-left hover:border-night/40">
-      <span class="font-display text-base font-bold">Grand Format</span>
-      <span class="text-sm text-muted">Dès <b class="text-copper" data-min="grand">15 000 FCFA</b></span>
+    <button data-jump="moyen" class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-2 hover:border-copper">
+      <img data-cat="moyen" src="./logo-maguette-td-shop.png" alt="" class="aspect-square w-full rounded-xl object-cover sm:aspect-[4/3]" />
+      <span class="text-center text-xs font-semibold sm:text-sm">Format moyen</span>
     </button>
-    <button data-jump="ensemble" class="group flex min-w-[220px] snap-start flex-col gap-1 rounded-2xl bg-night p-5 text-left text-cream">
-      <span class="font-display text-base font-bold">Ensembles 3+1</span>
-      <span class="text-sm text-cream/70"><b class="text-cream" data-min="ensemble">35 000 FCFA</b> · le plus vendu</span>
+    <button data-jump="grand" class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-2 hover:border-copper">
+      <img data-cat="grand" src="./logo-maguette-td-shop.png" alt="" class="aspect-square w-full rounded-xl object-cover sm:aspect-[4/3]" />
+      <span class="text-center text-xs font-semibold sm:text-sm">Grand format</span>
     </button>
   </div>
 </section>
 
 <!-- 5. Catalogue -->
-<section id="catalogue" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+<section id="catalogue" class="mx-auto max-w-6xl scroll-mt-32 px-4 py-8 sm:px-6">
   <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
     <div>
       <h2 class="font-display text-3xl font-extrabold tracking-tight">Nos valises</h2>
       <p class="mt-2 text-muted">Coques rigides, roulettes 360°, cadenas intégré.</p>
     </div>
-    <label class="relative w-full md:w-72">
-      <span class="sr-only">Rechercher une valise</span>
-      <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="Rechercher (couleur, format…)" class="w-full rounded-2xl border border-line bg-cream py-3 pl-10 pr-4 text-sm outline-none focus:border-night" />
-    </label>
   </div>
   <div role="tablist" aria-label="Filtrer par format" id="tabs" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
     <button role="tab" data-filter="all" class="tab">Tout</button>
@@ -143,7 +134,7 @@
     <button role="tab" data-filter="moyen" class="tab">Moyen</button>
     <button role="tab" data-filter="grand" class="tab">Grand</button>
   </div>
-  <div id="grid" class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3" aria-live="polite" aria-busy="true">
+  <div id="grid" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" aria-live="polite" aria-busy="true">
     <div class="aspect-[3/4] animate-pulse rounded-3xl bg-line"></div>
     <div class="aspect-[3/4] animate-pulse rounded-3xl bg-line"></div>
     <div class="hidden aspect-[3/4] animate-pulse rounded-3xl bg-line lg:block"></div>
@@ -298,6 +289,19 @@
   </div>
 </aside>
 
+<dialog id="sheet" class="w-[calc(100%-1.5rem)] max-w-lg rounded-2xl bg-cream p-0 text-night backdrop:bg-night/60" aria-labelledby="sheetName">
+  <div class="flex justify-end p-2"><button id="closeSheet" class="rounded-full px-3 py-1 text-2xl leading-none" aria-label="Fermer">×</button></div>
+  <img id="sheetImg" src="./logo-maguette-td-shop.png" alt="" class="max-h-[55vh] w-full bg-white object-contain" />
+  <div class="flex flex-col gap-2 p-4">
+    <h2 id="sheetName" class="font-display text-lg font-bold"></h2>
+    <p id="sheetPrice" class="font-display text-2xl font-extrabold text-copper"></p>
+    <p id="sheetInfo" class="text-sm font-medium text-muted"></p>
+    <p id="sheetDesc" class="whitespace-pre-line text-sm leading-relaxed"></p>
+    <button id="sheetAdd" class="mt-2 rounded-xl bg-copper px-4 py-3 text-sm font-semibold text-cream disabled:opacity-40">Ajouter au panier</button>
+    <a id="sheetWa" target="_blank" rel="noopener" class="rounded-xl border border-wa/40 px-4 py-3 text-center text-sm font-semibold text-wa">Demander sur WhatsApp</a>
+  </div>
+</dialog>
+
 <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-night px-4 py-2 text-sm text-cream opacity-0 transition-all">Ajouté au panier</div>
 
 <script>
@@ -337,6 +341,7 @@
       stock: p.stock,
       img: safeUrl(p.image_url),
       badge: (p.badge || '').trim() || (p.stock > 0 ? '' : 'Rupture'),
+      desc: (p.description || '').trim(),
       tags: `${p.size} ${p.description || ''}`,
     }));
   }
@@ -370,25 +375,17 @@
     grid.innerHTML = list.map(p => {
       const inStock = p.stock > 0;
       const size = sizeLabel[p.cat] || esc(p.size);
-      const waText = encodeURIComponent(`Bonjour TD-SHOP, je suis intéressé(e) par : ${p.name} (${size}, ${priceLabel(p)})`);
       return `
-      <article class="flex flex-col overflow-hidden rounded-3xl border border-line bg-cream">
-        <div class="relative">
-          <img src="${esc(p.img)}" alt="${esc(p.name)}" class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <span class="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-1 text-[11px] font-semibold text-night">${esc(p.badge || size)}</span>
-        </div>
-        <div class="flex flex-1 flex-col gap-2 p-3 sm:p-5">
-          <h3 class="clamp-2 font-display text-sm font-bold leading-snug sm:text-base" title="${esc(p.name)}">${esc(p.name)}</h3>
-          <div class="flex flex-wrap items-center justify-between gap-1">
-            <p class="font-display text-base font-extrabold text-copper sm:text-lg">${priceLabel(p)}</p>
-            ${inStock
-              ? '<p class="flex items-center gap-1 text-xs font-medium text-wa"><span class="h-1.5 w-1.5 rounded-full bg-wa"></span>En stock</p>'
-              : '<p class="text-xs font-medium text-muted">Rupture</p>'}
-          </div>
-          <div class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row">
-            <button data-add="${esc(p.id)}" ${inStock ? '' : 'disabled'} class="flex-1 rounded-xl bg-copper px-3 py-2.5 text-xs font-semibold text-cream hover:bg-copper/90 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm">Ajouter au panier</button>
-            <a href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-wa/30 px-3 py-2.5 text-xs font-semibold text-wa hover:bg-wa/5 sm:text-sm" aria-label="Demander ce modèle sur WhatsApp">WhatsApp</a>
-          </div>
+      <article class="flex flex-col overflow-hidden rounded-xl border border-line bg-white hover:shadow-lg">
+        <button data-view="${esc(p.id)}" class="relative block text-left" aria-label="Voir la fiche : ${esc(p.name)}">
+          <img src="${esc(p.img)}" alt="${esc(p.name)}" class="aspect-square w-full object-cover" loading="lazy" />
+          <span class="absolute left-2 top-2 rounded-md bg-cream/95 px-2 py-0.5 text-[11px] font-semibold text-night">${esc(p.badge || size)}</span>
+        </button>
+        <div class="flex flex-1 flex-col gap-1 p-2 sm:p-3">
+          <h3 class="text-sm leading-snug"><button data-view="${esc(p.id)}" class="clamp-2 text-left">${esc(p.name)}</button></h3>
+          <p class="font-display text-base font-extrabold text-night">${priceLabel(p)}</p>
+          <p class="text-xs font-medium ${inStock ? 'text-wa' : 'text-muted'}">${inStock ? 'En stock' : 'Rupture'}</p>
+          <button data-add="${esc(p.id)}" ${inStock ? '' : 'disabled'} class="mt-auto w-full rounded-lg bg-copper px-3 py-2.5 text-sm font-semibold text-cream shadow hover:bg-copper/90 disabled:cursor-not-allowed disabled:opacity-40">Ajouter</button>
         </div>
       </article>`;
     }).join('');
@@ -397,7 +394,7 @@
   function renderCart() {
     const ids = Object.keys(cart);
     const count = ids.reduce((s, id) => s + cart[id], 0);
-    const total = ids.reduce((s, id) => s + cart[id] * (products.find(p => p.id === id).price || 0), 0);
+    const total = ids.reduce((s, id) => s + cart[id] * (products.find(p => String(p.id) === id).price || 0), 0);
     document.getElementById('cartCount').textContent = count;
     document.getElementById('cartTotal').textContent = fmt(total);
     const empty = ids.length === 0;
@@ -406,7 +403,7 @@
     document.getElementById('orderForm').classList.toggle('flex', !empty);
     document.getElementById('cartFooter').classList.toggle('hidden', empty);
     document.getElementById('cartItems').innerHTML = ids.map(id => {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === id);
       return `<li class="flex items-center gap-3 rounded-2xl border border-line p-2">
         <img src="${esc(p.img)}" alt="" class="h-16 w-16 rounded-xl object-cover" />
         <div class="min-w-0 flex-1">
@@ -422,6 +419,48 @@
     }).join('');
   }
 
+  const sheet = document.getElementById('sheet');
+  function openSheet(id) {
+    const p = products.find(x => String(x.id) === id);
+    if (!p) return;
+    const size = sizeLabel[p.cat] || p.size || '';
+    const $ = i => document.getElementById(i);
+    $('sheetImg').src = p.img; $('sheetImg').alt = p.name;
+    $('sheetName').textContent = p.name;
+    $('sheetPrice').textContent = priceLabel(p);
+    $('sheetInfo').textContent = [size, p.stock > 0 ? 'En stock' : 'Rupture'].filter(Boolean).join(' · ');
+    $('sheetDesc').textContent = p.desc;
+    $('sheetAdd').dataset.add = p.id;
+    $('sheetAdd').disabled = !(p.stock > 0);
+    $('sheetWa').href = `https://wa.me/${WA}?text=` + encodeURIComponent(`Bonjour TD-SHOP, je suis intéressé(e) par : ${p.name} (${size}, ${priceLabel(p)})`);
+    sheet.showModal();
+  }
+  document.getElementById('closeSheet').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+
+  const slider = document.getElementById('slider'), dots = document.getElementById('dots');
+  const nSlides = slider.children.length;
+  const current = () => Math.round(slider.scrollLeft / slider.clientWidth);
+  const goTo = i => slider.scrollTo({ left: i * slider.clientWidth, behavior: 'smooth' });
+  for (let i = 0; i < nSlides; i++) {
+    const d = document.createElement('button');
+    d.setAttribute('aria-label', `Offre ${i + 1}`);
+    d.addEventListener('click', () => goTo(i));
+    dots.appendChild(d);
+  }
+  function renderDots() { [...dots.children].forEach((d, i) => d.className = 'h-2 rounded-full ' + (i === current() ? 'w-6 bg-copper' : 'w-2 bg-line')); }
+  slider.addEventListener('scroll', renderDots); renderDots();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (!slider.matches(':hover, :focus-within')) goTo((current() + 1) % nSlides); }, 5000);
+  }
+
+  function renderCatImages() {
+    document.querySelectorAll('img[data-cat]').forEach(img => {
+      const p = products.find(x => x.cat === img.dataset.cat && !x.img.includes('logo-'));
+      if (p) img.src = p.img;
+    });
+  }
+
   const drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
   function openCart() { drawer.classList.remove('translate-x-full'); overlay.classList.remove('hidden'); document.getElementById('closeCart').focus(); }
   function closeCart() { drawer.classList.add('translate-x-full'); overlay.classList.add('hidden'); document.getElementById('openCart').focus(); }
@@ -435,8 +474,10 @@
   }
 
   document.addEventListener('click', e => {
+    const view = e.target.closest('[data-view]');
+    if (view) { openSheet(view.dataset.view); return; }
     const add = e.target.closest('[data-add]');
-    if (add) { const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; renderCart(); if (!add.hasAttribute('data-silent')) toast(); return; }
+    if (add) { if (sheet.open) sheet.close(); const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; renderCart(); if (!add.hasAttribute('data-silent')) toast(); return; }
     const dec = e.target.closest('[data-dec]');
     if (dec) { const id = dec.dataset.dec; cart[id]--; if (cart[id] <= 0) delete cart[id]; renderCart(); return; }
     const tab = e.target.closest('#tabs [data-filter]');
@@ -444,7 +485,12 @@
     const jump = e.target.closest('[data-jump]');
     if (jump) { filter = jump.dataset.jump; renderTabs(); renderGrid(); if (jump.tagName === 'BUTTON') document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' }); }
   });
-  document.getElementById('search').addEventListener('input', renderGrid);
+  document.getElementById('search').addEventListener('input', () => { filter = 'all'; renderTabs(); renderGrid(); });
+  document.getElementById('searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('search').blur();
+    document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+  });
   document.getElementById('openCart').addEventListener('click', openCart);
   document.getElementById('closeCart').addEventListener('click', closeCart);
   overlay.addEventListener('click', closeCart);
@@ -459,7 +505,7 @@
     err.classList.add('hidden');
     let total = 0;
     const lines = Object.keys(cart).map(id => {
-      const p = products.find(x => x.id === id); total += (p.price || 0) * cart[id];
+      const p = products.find(x => String(x.id) === id); total += (p.price || 0) * cart[id];
       const short = p.name.length > 70 ? p.name.slice(0, 70).trim() + '…' : p.name;
       const sub = p.price == null ? 'prix à confirmer' : fmt(p.price * cart[id]);
       return `• ${cart[id]} × ${short} [${sizeLabel[p.cat] || p.size}] — ${sub}`;
@@ -472,7 +518,7 @@
 
   renderTabs(); renderCart();
   loadProducts()
-    .then(list => { products = list; renderMinPrices(); renderGrid(); })
+    .then(list => { products = list; renderMinPrices(); renderCatImages(); renderGrid(); })
     .catch(() => {
       grid.innerHTML = '';
       grid.setAttribute('aria-busy', 'false');
