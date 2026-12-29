@@ -56,6 +56,42 @@ function errorMessage(language, key) {
   return ERROR_MESSAGES[language][key] || ERROR_MESSAGES.fr[key];
 }
 
+const LOST_REPLIES = {
+  "fr": {
+    "lost": "Voici comment déclarer votre bagage ou objet perdu :\n1. Vos coordonnées : nom et téléphone.\n2. Le bagage : description, couleur et photo si possible.\n3. La perte : lieu, date et heure.\n4. Vérifiez, acceptez, puis envoyez.\nNotez bien le code de suivi et le code privé.",
+    "code": "Les codes de suivi et privé ne peuvent pas être récupérés depuis ce chat. Si vous les avez perdus, contactez le service avec les boutons WhatsApp ou Appeler."
+  },
+  "en": {
+    "lost": "How to report a lost bag or item:\n1. Your details: name and phone number.\n2. The bag: description, colour and a photo if possible.\n3. The loss: place, date and time.\n4. Check, agree, then send.\nKeep your tracking code and private code.",
+    "code": "Tracking and private codes cannot be recovered from this chat. If you have lost them, contact the service with the WhatsApp or call buttons."
+  },
+  "wo": {
+    "lost": "Ni ngay yéglee sa yëkkatu walla sa mbir mu réer :\n1. Sa xibaar : tur ak nimero telefon.\n2. Yëkkatu bi : ni mu mel, melo wi, ak nataal su ko amee.\n3. Réer gi : barab, bés ak waxtu.\n4. Xoolaatal, nangu, nga yónnee.\nDencal bu baax kodu toppandoo ak kodu sir bi.",
+    "code": "Mënuñu la delloo say kode ci waxtaan wi. Su réeree, jokkool ak sarwiis bi ci WhatsApp walla nga woo leen."
+  }
+};
+
+const LOST_WORDS = /\b(perdu|perdue|perdus|egare|egaree|oublie|oubliee|lost|forgot|forgotten|reer|fatte)\b/;
+const FORM_WORDS = /\b(fiche|declarer|declaration|formulaire|report|form)\b/;
+const WOLOF_WORDS = /\b(dama|damaa|sama|naka|nanga|reer|dimbali|bagaas)\b/;
+
+function normalize(message) {
+  return message.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+// Réponses avec étapes pour une perte. Renvoie null pour les autres questions.
+function lostReply(message, language) {
+  const text = normalize(message);
+  const lang = language === 'fr' && WOLOF_WORDS.test(text) ? 'wo' : language;
+  const lost = LOST_WORDS.test(text);
+  if (lost && /\b(code|codes|kode|kodu)\b/.test(text)) return { reply: LOST_REPLIES[lang].code };
+  const asksStatus = /\b(suivi|suivre|retrouve|retrouver|statut|status|track|tracking|found|toppandoo)\b/.test(text);
+  if (!asksStatus && (lost || FORM_WORDS.test(text))) {
+    return { reply: LOST_REPLIES[lang].lost, action: 'form' };
+  }
+  return null;
+}
+
 function automaticReply(message, language) {
   const normalized = message.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const asksAboutShuttle = /\b(navette|navettes|navet|shuttle|shuttles|aibd|aeroport|airport)\b/.test(normalized);
@@ -142,10 +178,12 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    return res.status(200).json({
-      reply: automaticReply(messages[messages.length - 1].content, language),
-      mode: 'automatic'
-    });
+    const question = messages[messages.length - 1].content;
+    const lost = lostReply(question, language);
+    return res.status(200).json(Object.assign(
+      { mode: 'automatic' },
+      lost || { reply: automaticReply(question, language) }
+    ));
   }
 
   let upstream;
