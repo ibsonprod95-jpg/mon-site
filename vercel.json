@@ -16,20 +16,6 @@
         {
           "key": "Accept-Ranges",
           "value": "none"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' ; style-src 'self' ; font-src 'self' data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://ibrahima-ndiaye.vercel.app"
-        }
-      ],
-      "has": [
-        {
-          "type": "host",
-          "value": "ibrahima-ndiaye.vercel.app"
         }
       ]
     },
@@ -39,20 +25,6 @@
         {
           "key": "Accept-Ranges",
           "value": "none"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' ; style-src 'self' ; font-src 'self' data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://ibrahima-ndiaye.vercel.app"
-        }
-      ],
-      "has": [
-        {
-          "type": "host",
-          "value": "ibrahima-ndiaye.vercel.app"
         }
       ]
     },
@@ -100,6 +72,33 @@
         {
           "key": "Permissions-Policy",
           "value": "microphone=(self), camera=(self), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!admin|boutique|api/|index-vieux).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ibrahima-ndiaye.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' ; style-src 'self' 'sha256-VTWXi4O6YhCVObpte+854xXS7++NfhmbzzD+ZNIpLaY=' 'sha256-Q+AiaKwe7OL3hcvK7TuUgjQHqLDVHIB5AsxACycfcpk='; font-src 'self' data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://ibrahima-ndiaye.vercel.app"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), camera=(), geolocation=()"
         }
       ]
     }
