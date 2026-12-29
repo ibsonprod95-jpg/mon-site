@@ -6,3 +6,6 @@
 .site-footer p:has(>a){margin-block:0}
 .lang-quick{padding:0 6px;min-height:44px}
 @media(min-width:821px) and (max-width:1099px){.site-header .bar{gap:10px}#primary-navigation a{padding:10px 7px;font-size:.84rem;white-space:nowrap}#primary-navigation a.nav-help{margin-left:2px}}
+
+.assistant-message{white-space:pre-line}
+.assistant-open-form{align-self:flex-start;flex:none;margin:4px 0 8px}
