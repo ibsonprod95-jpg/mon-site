@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Objets et bagages perdus – Dem Dikk</title>
 <meta name="description" content="Un bagage égaré dans un bus Dem Dikk ? Déclarez-le en quelques minutes et suivez votre dossier avec un code de suivi. Service objets et bagages perdus de Dem Dikk.">
-<meta name="theme-color" content="#173F32">
+<meta name="theme-color" content="#007A78">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' ; font-src 'self' data:; img-src 'self' data: blob: https://yivapnpnitcrwcyuqqze.supabase.co; connect-src 'self' https://yivapnpnitcrwcyuqqze.supabase.co https://api.openai.com; media-src 'self' blob: mediastream:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <link rel="canonical" href="https://ibrahima-ndiaye.vercel.app/">
 <link rel="preload" as="image" href="/assets/hero-banner.jpg" imagesrcset="/assets/hero-banner-480.jpg 480w, /assets/hero-banner.jpg 820w" imagesizes="(max-width: 900px) 100vw, 560px" fetchpriority="high">
@@ -41,7 +41,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ibrahima-ndiaye.vercel.app/">
 </head>
 <body>
-<a class="skip-link" href="#declaration">Aller au contenu</a>
+<a class="skip-link" href="#declaration" data-i18n="skipLink">Aller au contenu</a>
 
 <!-- ============ Barre d'infos ============ -->
 <div class="topbar">
@@ -93,7 +93,7 @@
 
 <details class="utility-drawer" id="utility-drawer">
     <summary class="utility-menu-button" aria-label="Ouvrir les paramètres et le contact" data-i18n-aria="utilityTitle">
-      <span class="utility-menu-label" aria-hidden="true">Paramètres et contact</span>
+      <span class="utility-menu-label" aria-hidden="true" data-i18n="utilityLabel">Paramètres et contact</span>
       <span class="utility-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
     </summary>
     <button class="utility-backdrop" type="button" aria-label="Fermer le panneau" data-i18n-aria="close"></button>
@@ -271,7 +271,7 @@
       <div class="field"><label for="nom" data-i18n="ownerLabel">Nom du propriétaire</label>
         <input id="nom" data-i18n-placeholder="namePlaceholder" placeholder="Prénom et nom" autocomplete="name" maxlength="120" required></div>
       <div class="field"><label for="tel" data-i18n="phoneLabel">Téléphone</label>
-        <input id="tel" placeholder="Ex. : 77 123 45 67" type="tel" inputmode="tel" autocomplete="tel" minlength="7" maxlength="40" required></div>
+        <input id="tel" placeholder="Ex. : 77 123 45 67" type="tel" inputmode="tel" autocomplete="tel" minlength="7" maxlength="40" pattern="\+?(?:[ \(\)\.\-]*[0-9]){7,15}[ \(\)\.\-]*" title="77 123 45 67 / +33 6 12 34 56 78" required></div>
       <div class="step-actions"><button type="button" class="btn primary" data-next data-i18n="next">Continuer</button></div>
     </div>
 
