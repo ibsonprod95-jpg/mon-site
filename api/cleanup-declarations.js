@@ -24,7 +24,7 @@ async function removeExpiredDeclarations(config) {
 
   for (let batchNumber = 0; batchNumber < MAX_BATCHES; batchNumber++) {
     const params = new URLSearchParams({
-      select: 'id,photo_path,ticket_path',
+      select: 'id,photo_path,taken_photo_path,ticket_path',
       created_at: `lt.${cutoff}`,
       order: 'created_at.asc',
       limit: String(BATCH_SIZE)
@@ -32,7 +32,7 @@ async function removeExpiredDeclarations(config) {
     const rows = await supabase(config, `/rest/v1/declarations?${params}`);
     if (!rows.length) break;
 
-    const photoPaths = rows.flatMap(row => [row.photo_path, row.ticket_path].filter(Boolean));
+    const photoPaths = rows.flatMap(row => [row.photo_path, row.taken_photo_path, row.ticket_path].filter(Boolean));
     if (photoPaths.length) {
       await supabase(config, '/storage/v1/object/declaration-photos', {
         method: 'DELETE',

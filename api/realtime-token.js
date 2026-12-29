@@ -4,6 +4,30 @@ const INSTRUCTIONS = {
   wo: 'Yaw nga di dimbali ci site bu AIBD DEM DIKK ngir yëkkatu yi ñu réer. Tontul ci wolof bu leer te gàtt. Dimbali nit ñi xam site bi ak waajal kayit. Bul laaj tur, nimero telefon, kodu sutura, walla xibaaru bopp. Mëneesula xool kayit yi; ngir topp kayit, waxal ci « Suivre ma déclaration ». Bul sos yoon, waxtu, walla garanti.',
 };
 
+// Limite de la conversation vocale (payante). Comptée en mémoire : elle freine
+// les abus, mais repart à zéro quand Vercel redémarre la fonction.
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_PER_IP = 5;
+const MAX_TOTAL = 40;
+const hits = new Map();
+
+function tooMany(req) {
+  const now = Date.now();
+  for (const [key, times] of hits) {
+    const recent = times.filter(time => now - time < WINDOW_MS);
+    if (recent.length) hits.set(key, recent);
+    else hits.delete(key);
+  }
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'inconnu')
+    .split(',')[0].trim();
+  const mine = hits.get(ip) || [];
+  let total = 0;
+  for (const times of hits.values()) total += times.length;
+  if (mine.length >= MAX_PER_IP || total >= MAX_TOTAL) return true;
+  hits.set(ip, mine.concat(now));
+  return false;
+}
+
 function respond(res, status, body) {
   return res.status(status).json(body);
 }
@@ -62,6 +86,11 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return respond(res, 503, { error: 'Le service vocal n’est pas encore configuré.' });
+  }
+
+  if (tooMany(req)) {
+    res.setHeader('Retry-After', '3600');
+    return respond(res, 429, { error: 'Trop de conversations vocales. Réessayez dans une heure.' });
   }
 
   const language = body.language || 'fr';
