@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { validatePhone } from "./validate-phone.ts";
 
 const allowedOrigins = new Set([
   "https://ibrahima-ndiaye.vercel.app",
@@ -45,12 +46,21 @@ function randomHex(bytes: number) {
 }
 function randomTrackingCode() {
   let suffix = "";
-  while (suffix.length < 12) {
-    for (const byte of crypto.getRandomValues(new Uint8Array(12 - suffix.length))) {
+  while (suffix.length < 6) {
+    for (const byte of crypto.getRandomValues(new Uint8Array(6 - suffix.length))) {
       if (byte < 224) suffix += trackingCodeAlphabet[byte % trackingCodeAlphabet.length];
     }
   }
   return `BG-${suffix}`;
+}
+function randomAccessSecret(length = 6) {
+  let code = "";
+  while (code.length < length) {
+    for (const byte of crypto.getRandomValues(new Uint8Array(length - code.length))) {
+      if (byte < 224) code += trackingCodeAlphabet[byte % trackingCodeAlphabet.length];
+    }
+  }
+  return code;
 }
 function trackingKeyBytes() {
   const value = Deno.env.get("TRACKING_KEY") || "";
@@ -77,7 +87,7 @@ function publicReference(id: unknown) {
   if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
     throw new HttpError(500, "Impossible de créer la référence publique.");
   }
-  return `DD-${id.toUpperCase()}`;
+  return `DD-${id.slice(0, 8).toUpperCase()}`;
 }
 function validDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -88,7 +98,7 @@ function decodeImage(value: unknown): { bytes: Uint8Array; type: string; ext: st
   if (value == null || value === "") return null;
   if (typeof value !== "string") throw new HttpError(400, "Image invalide.");
   const match = value.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
-  if (!match) throw new HttpError(400, "Format d’image invalide.");
+  if (!match) throw new HttpError(400, "Format d'image invalide.");
   const binary = atob(match[2]);
   if (binary.length > maxImageBytes) throw new HttpError(400, "Chaque image doit faire 1 Mo maximum.");
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
@@ -154,7 +164,7 @@ async function checkRateLimit(request: Request, action: string) {
   const limits: Record<string, [number, number]> = {
     health: [120, 3600],
     submit: [5, 3600],
-    track: [60, 3600],
+    track: [5, 3600],
     "admin-login": [10, 3600],
     "admin-list": [60, 3600],
     "admin-update": [30, 3600],
@@ -165,9 +175,10 @@ async function checkRateLimit(request: Request, action: string) {
   if (!limit) return null;
 
   const forwarded = request.headers.get("x-forwarded-for") || "";
-  const clientIp = request.headers.get("cf-connecting-ip") || forwarded.split(",")[0].trim();
+  const forwardedParts = forwarded.split(",").map((part) => part.trim()).filter(Boolean);
+  const clientIp = request.headers.get("cf-connecting-ip") || forwardedParts[forwardedParts.length - 1] || "";
   if (!clientIp || clientIp.length > 100) {
-    throw new HttpError(503, "Impossible d’identifier la connexion pour limiter les tentatives.");
+    throw new HttpError(503, "Impossible d'identifier la connexion pour limiter les tentatives.");
   }
 
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clientIp));
@@ -224,8 +235,8 @@ Deno.serve(async (request: Request) => {
       privacyNotice("fr");
       if (body.consent !== true) return json(400, { error: "Le consentement est requis." }, origin);
       const ownerName = typeof body.ownerName === "string" ? body.ownerName.trim() : "";
-      const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-      const phoneDigits = phone.replace(/\D/g, "");
+      const phoneCheck = validatePhone(body.phone);
+      const phone = phoneCheck.ok ? phoneCheck.e164 : "";
       const description = typeof body.description === "string" ? body.description.trim() : "";
       const declarationType = typeof body.declarationType === "string" ? body.declarationType : "lost";
       const takenDescription = typeof body.takenDescription === "string" ? body.takenDescription.trim() : "";
@@ -234,9 +245,8 @@ Deno.serve(async (request: Request) => {
       const lostDate = body.lostDate;
       const lostTimeSlot = typeof body.lostTimeSlot === "string" ? body.lostTimeSlot : "";
       const busNumber = typeof body.busNumber === "string" ? body.busNumber.trim() : "";
-      if (!ownerName || ownerName.length > 120 || !phone || phone.length > 40 ||
-          phoneDigits.length < 7 || phoneDigits.length > 15 ||
-          !description || description.length > 1200 || !["lost", "confused"].includes(declarationType) ||
+      if (!ownerName || ownerName.length > 120 || !phoneCheck.ok ||
+    !description || description.length > 1200 || !["lost", "confused"].includes(declarationType) ||
           (declarationType === "confused" && (!takenDescription || takenDescription.length > 1200)) ||
           (color !== "Non précisée" && !/^#[0-9a-f]{6}$/i.test(color)) ||
           !location || location.length > 120 || !validDate(lostDate) ||
@@ -258,7 +268,7 @@ Deno.serve(async (request: Request) => {
         if (uploaded.length) await supabase.storage.from(bucket).remove(uploaded);
         throw error;
       }
-      const accessSecret = randomHex(16).toUpperCase();
+      const accessSecret = randomAccessSecret(6);
       const accessSecretKey = await keyedFingerprint("access", accessSecret);
       let created: Record<string, unknown> | null = null;
       let finalCode = "";
@@ -301,7 +311,7 @@ Deno.serve(async (request: Request) => {
         const paths = [photoPath, takenPhotoPath, ticketPath].filter(Boolean) as string[];
         if (paths.length) await supabase.storage.from(bucket).remove(paths);
         console.error("create_lost_declaration failed", dbError);
-        return json(500, { error: "Impossible d’enregistrer la déclaration pour le moment." }, origin);
+        return json(500, { error: "Impossible d'enregistrer la déclaration pour le moment." }, origin);
       }
       return json(200, {
         trackingCode: finalCode,
