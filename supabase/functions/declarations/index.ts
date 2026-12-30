@@ -396,7 +396,7 @@ Deno.serve(async (request: Request) => {
       if (!allowedAdmin) return json(403, { error: "Accès réservé au compte autorisé." }, origin);
       const { data: records, error } = await supabase.from("declarations")
         .select("id,declaration_type,taken_description,owner_name,phone,description,color,lost_location,lost_date,lost_time_slot,bus_number,photo_path,taken_photo_path,ticket_path,status,created_at,updated_at")
-        .order("created_at", { ascending: false }).limit(100);
+        .order("created_at", { ascending: false }).limit(1000);
       if (error) throw error;
       return json(200, (records || []).map((record) => ({
         ...record,
